@@ -19,9 +19,6 @@ test = ["pytest>=7"]
 [project.scripts]
 backbone-elasticity = "backbone_elasticity.cli:main"
 
-[tool.setuptools]
-license-files = ["THIRD_PARTY_LICENSES.txt"]
-
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["backbone_elasticity*"]

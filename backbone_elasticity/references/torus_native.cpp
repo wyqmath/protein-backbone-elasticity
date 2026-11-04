@@ -2,7 +2,6 @@
 // Copyright (C) 2006-2008 Wouter Boomsma.
 // Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/
 // Modified bridge: stable normalization/sampling and corrected backbone geometry.
-// Retains original LGPL-3.0-or-later licensing; see THIRD_PARTY_LICENSES.txt.
 #include <algorithm>
 #include <cerrno>
 #include <cmath>
