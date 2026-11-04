@@ -20,7 +20,7 @@ test = ["pytest>=7"]
 backbone-elasticity = "backbone_elasticity.cli:main"
 
 [tool.setuptools]
-license-files = ["third_party/COPYING", "third_party/COPYING.LESSER", "third_party/CEPHES-NOTICE.txt"]
+license-files = ["licenses/COPYING", "licenses/COPYING.LESSER", "licenses/CEPHES-NOTICE.txt"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

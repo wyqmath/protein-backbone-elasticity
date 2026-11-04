@@ -38,7 +38,7 @@ def main(argv=None):
         manifest["tasks"] = []
         for original in protocol["tasks"]:
             task = dict(original, legacy_task_dir=None, legacy_manifest=None, legacy_task_id=None)
-            for key in ("topology_pdb", "start_npz", "source_metadata"):
+            for key in ("topology_pdb", "start_npz"):
                 task[key] = str((protocol_path.parent / task[key]).resolve())
             manifest["tasks"].append(task)
         runner.validate(manifest, args.task)

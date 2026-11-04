@@ -48,6 +48,5020 @@
   "original_worker_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
   "data_doi": "10.5281/zenodo.23895045",
   "replay_policy": "Fresh preparation produces a new stochastic realization. Published inherited16 trajectories require original native checkpoints, serialized System/Integrator/Topology and compatible runtime for exact continuation. These restarts are separate from Zenodo.",
+  "initial_structure_sources": {
+    "fs/low_helix": {
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "protein_atom_count": 264,
+      "protein_heavy_atom_count": 128,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Byte-for-byte original NPZ; unchanged ordered original topology/chemistry; PDB rewritten at start coordinates, full precision retained in NPZ; no hydrogen rebuilding",
+      "source_pdb": "fs_peptide/fs-peptide.pdb",
+      "source_npz": "starts/low_helix.npz",
+      "source_lineage": [
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 0,
+          "source_trajectory": 5,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 1,
+          "source_trajectory": 5,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 6,
+          "source_trajectory": 5,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 7,
+          "source_trajectory": 5,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        }
+      ],
+      "protonation": "Preserved exactly from original Fs topology, including ACE/NME caps",
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "fs",
+        "start_id": "low_helix",
+        "source_npz": "starts/low_helix.npz",
+        "source_pdb": "fs_peptide/fs-peptide.pdb"
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "fs/middle_helix": {
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "protein_atom_count": 264,
+      "protein_heavy_atom_count": 128,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Byte-for-byte original NPZ; unchanged ordered original topology/chemistry; PDB rewritten at start coordinates, full precision retained in NPZ; no hydrogen rebuilding",
+      "source_pdb": "fs_peptide/fs-peptide.pdb",
+      "source_npz": "starts/middle_helix.npz",
+      "source_lineage": [
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 2,
+          "source_trajectory": 21,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 3,
+          "source_trajectory": 21,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 8,
+          "source_trajectory": 21,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 9,
+          "source_trajectory": 21,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        }
+      ],
+      "protonation": "Preserved exactly from original Fs topology, including ACE/NME caps",
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "fs",
+        "start_id": "middle_helix",
+        "source_npz": "starts/middle_helix.npz",
+        "source_pdb": "fs_peptide/fs-peptide.pdb"
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "fs/high_helix": {
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "protein_atom_count": 264,
+      "protein_heavy_atom_count": 128,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Byte-for-byte original NPZ; unchanged ordered original topology/chemistry; PDB rewritten at start coordinates, full precision retained in NPZ; no hydrogen rebuilding",
+      "source_pdb": "fs_peptide/fs-peptide.pdb",
+      "source_npz": "starts/high_helix.npz",
+      "source_lineage": [
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 4,
+          "source_trajectory": 27,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 5,
+          "source_trajectory": 27,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 10,
+          "source_trajectory": 27,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "explicit_16_16_20261024_a1/manifest.json",
+          "legacy_task_id": 11,
+          "source_trajectory": 27,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        }
+      ],
+      "protonation": "Preserved exactly from original Fs topology, including ACE/NME caps",
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "fs",
+        "start_id": "high_helix",
+        "source_npz": "starts/high_helix.npz",
+        "source_pdb": "fs_peptide/fs-peptide.pdb"
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "fs/new_source_01": {
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "protein_atom_count": 264,
+      "protein_heavy_atom_count": 128,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Byte-for-byte original NPZ; unchanged ordered original topology/chemistry; PDB rewritten at start coordinates, full precision retained in NPZ; no hydrogen rebuilding",
+      "source_pdb": "fs_peptide/fs-peptide.pdb",
+      "source_npz": "starts/source_01.npz",
+      "source_lineage": [
+        {
+          "legacy_manifest": "md/manifest.json",
+          "legacy_task_id": 0,
+          "source_trajectory": 1,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "md/manifest.json",
+          "legacy_task_id": 1,
+          "source_trajectory": 1,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "md/manifest.json",
+          "legacy_task_id": 2,
+          "source_trajectory": 1,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        },
+        {
+          "legacy_manifest": "md/manifest.json",
+          "legacy_task_id": 3,
+          "source_trajectory": 1,
+          "source_frame": 4999,
+          "source_stored_time_ps": 249950.0
+        }
+      ],
+      "protonation": "Preserved exactly from original Fs topology, including ACE/NME caps",
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "fs",
+        "start_id": "new_source_01",
+        "source_npz": "starts/source_01.npz",
+        "source_pdb": "fs_peptide/fs-peptide.pdb"
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "aaqaa/right_helix": {
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "protein_atom_count": 180,
+      "protein_heavy_atom_count": 91,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Fixed internal coordinates; all L-Ala/L-Gln heavy atoms and explicit ACE/NH2 bonds; trans peptide omega=180 degrees",
+      "phi_deg": [
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0
+      ],
+      "psi_deg": [
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0
+      ],
+      "glutamine_chi_deg": [
+        -60,
+        180,
+        0
+      ],
+      "source_lineage": "Constructed a priori; no experimental structural source and no selection by generated outcomes",
+      "source_files": [
+        "code/hd_multisystem_prepare.py"
+      ],
+      "protonation": {
+        "seed": 30261025,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [
+          {
+            "residue_index": 16,
+            "before": "NH2",
+            "after": "NHE"
+          }
+        ],
+        "cap_atoms_after_pdbfile": [
+          {
+            "residue_index": 16,
+            "residue_name": "NH2",
+            "atom_names": [
+              "N",
+              "HN1",
+              "HN2"
+            ]
+          }
+        ],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "aaqaa",
+        "start_id": "right_helix",
+        "phi_deg": [
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0
+        ],
+        "psi_deg": [
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0
+        ],
+        "hydrogen_seed": 30261025
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "aaqaa/extended": {
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "protein_atom_count": 180,
+      "protein_heavy_atom_count": 91,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Fixed internal coordinates; all L-Ala/L-Gln heavy atoms and explicit ACE/NH2 bonds; trans peptide omega=180 degrees",
+      "phi_deg": [
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0,
+        -135.0
+      ],
+      "psi_deg": [
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        135.0
+      ],
+      "glutamine_chi_deg": [
+        -60,
+        180,
+        0
+      ],
+      "source_lineage": "Constructed a priori; no experimental structural source and no selection by generated outcomes",
+      "source_files": [
+        "code/hd_multisystem_prepare.py"
+      ],
+      "protonation": {
+        "seed": 30261026,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [
+          {
+            "residue_index": 16,
+            "before": "NH2",
+            "after": "NHE"
+          }
+        ],
+        "cap_atoms_after_pdbfile": [
+          {
+            "residue_index": 16,
+            "residue_name": "NH2",
+            "atom_names": [
+              "N",
+              "HN1",
+              "HN2"
+            ]
+          }
+        ],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "aaqaa",
+        "start_id": "extended",
+        "phi_deg": [
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0,
+          -135.0
+        ],
+        "psi_deg": [
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0
+        ],
+        "hydrogen_seed": 30261026
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "aaqaa/local_relaxation": {
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "protein_atom_count": 180,
+      "protein_heavy_atom_count": 91,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Fixed internal coordinates; all L-Ala/L-Gln heavy atoms and explicit ACE/NH2 bonds; trans peptide omega=180 degrees",
+      "phi_deg": [
+        -57.0,
+        -57.0,
+        -57.0,
+        -75.0,
+        -75.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -75.0,
+        -75.0,
+        -57.0,
+        -57.0,
+        -57.0
+      ],
+      "psi_deg": [
+        -47.0,
+        -47.0,
+        -47.0,
+        -25.0,
+        -25.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -25.0,
+        -25.0,
+        -47.0,
+        -47.0,
+        -47.0
+      ],
+      "glutamine_chi_deg": [
+        -60,
+        180,
+        0
+      ],
+      "source_lineage": "Constructed a priori; no experimental structural source and no selection by generated outcomes",
+      "source_files": [
+        "code/hd_multisystem_prepare.py"
+      ],
+      "protonation": {
+        "seed": 30261027,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [
+          {
+            "residue_index": 16,
+            "before": "NH2",
+            "after": "NHE"
+          }
+        ],
+        "cap_atoms_after_pdbfile": [
+          {
+            "residue_index": 16,
+            "residue_name": "NH2",
+            "atom_names": [
+              "N",
+              "HN1",
+              "HN2"
+            ]
+          }
+        ],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "aaqaa",
+        "start_id": "local_relaxation",
+        "phi_deg": [
+          -57.0,
+          -57.0,
+          -57.0,
+          -75.0,
+          -75.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -75.0,
+          -75.0,
+          -57.0,
+          -57.0,
+          -57.0
+        ],
+        "psi_deg": [
+          -47.0,
+          -47.0,
+          -47.0,
+          -25.0,
+          -25.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -25.0,
+          -25.0,
+          -47.0,
+          -47.0,
+          -47.0
+        ],
+        "hydrogen_seed": 30261027
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "aaqaa/central_bend": {
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "protein_atom_count": 180,
+      "protein_heavy_atom_count": 91,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Fixed internal coordinates; all L-Ala/L-Gln heavy atoms and explicit ACE/NH2 bonds; trans peptide omega=180 degrees",
+      "phi_deg": [
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -80.0,
+        -100.0,
+        -75.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0,
+        -57.0
+      ],
+      "psi_deg": [
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -20.0,
+        10.0,
+        -30.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0,
+        -47.0
+      ],
+      "glutamine_chi_deg": [
+        -60,
+        180,
+        0
+      ],
+      "source_lineage": "Constructed a priori; no experimental structural source and no selection by generated outcomes",
+      "source_files": [
+        "code/hd_multisystem_prepare.py"
+      ],
+      "protonation": {
+        "seed": 30261028,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "HN1",
+              "N"
+            ],
+            [
+              "HN2",
+              "N"
+            ]
+          ]
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [
+          {
+            "residue_index": 16,
+            "before": "NH2",
+            "after": "NHE"
+          }
+        ],
+        "cap_atoms_after_pdbfile": [
+          {
+            "residue_index": 16,
+            "residue_name": "NH2",
+            "atom_names": [
+              "N",
+              "HN1",
+              "HN2"
+            ]
+          }
+        ],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "aaqaa",
+        "start_id": "central_bend",
+        "phi_deg": [
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -80.0,
+          -100.0,
+          -75.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0,
+          -57.0
+        ],
+        "psi_deg": [
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -20.0,
+          10.0,
+          -30.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0,
+          -47.0
+        ],
+        "hydrogen_seed": 30261028
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "hp35/source_derived_00": {
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "caps": [],
+      "protein_atom_count": 582,
+      "protein_heavy_atom_count": 289,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Experimental heavy coordinates with deterministic small backbone perturbation if needed; remove crystal solvent/ligands and rebuild all hydrogens with Amber",
+      "source_lineage": {
+        "raw_pdb": "raw/1YRF.pdb",
+        "pdb_id": "1YRF",
+        "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+        "model": 1,
+        "chain": "A",
+        "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+        "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+        "altloc_choices": [
+          {
+            "residue_id": "42",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "43",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "44",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "45",
+            "insertion_code": " ",
+            "altloc": "B"
+          },
+          {
+            "residue_id": "46",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "47",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "48",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "49",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "50",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "51",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "52",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "53",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "54",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "55",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "56",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "57",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "58",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "59",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "60",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "61",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "62",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "63",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "64",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "65",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "66",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "67",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "68",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "69",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "70",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "71",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "72",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "73",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "74",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "75",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "76",
+            "insertion_code": " ",
+            "altloc": "A"
+          }
+        ],
+        "terminal_oxt_constructed": false,
+        "terminal_oxt_method": null
+      },
+      "perturbation": {
+        "amplitude_deg": 0.0,
+        "rotations": [],
+        "method": "Unperturbed experimental heavy coordinates (except documented terminal OXT construction)"
+      },
+      "experimental_model_chain_count": 1,
+      "experimental_start_without_backbone_perturbation": true,
+      "structural_independence": "All starts originate from one PDB experiment; perturbed starts are derived conformations, not independent experimental sources",
+      "protonation": {
+        "seed": 40261025,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "hp35",
+        "start_id": "source_derived_00",
+        "lineage": {
+          "raw_pdb": "raw/1YRF.pdb",
+          "pdb_id": "1YRF",
+          "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+          "model": 1,
+          "chain": "A",
+          "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+          "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+          "altloc_choices": [
+            {
+              "residue_id": "42",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "43",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "44",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "45",
+              "insertion_code": " ",
+              "altloc": "B"
+            },
+            {
+              "residue_id": "46",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "47",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "48",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "49",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "50",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "51",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "52",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "53",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "54",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "55",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "56",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "57",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "58",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "59",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "60",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "61",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "62",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "63",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "64",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "65",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "66",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "67",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "68",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "69",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "70",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "71",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "72",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "73",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "74",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "75",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "76",
+              "insertion_code": " ",
+              "altloc": "A"
+            }
+          ],
+          "terminal_oxt_constructed": false,
+          "terminal_oxt_method": null
+        },
+        "perturbation": {
+          "amplitude_deg": 0.0,
+          "rotations": [],
+          "method": "Unperturbed experimental heavy coordinates (except documented terminal OXT construction)"
+        },
+        "hydrogen_seed": 40261025
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "hp35/source_derived_01": {
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "caps": [],
+      "protein_atom_count": 582,
+      "protein_heavy_atom_count": 289,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Experimental heavy coordinates with deterministic small backbone perturbation if needed; remove crystal solvent/ligands and rebuild all hydrogens with Amber",
+      "source_lineage": {
+        "raw_pdb": "raw/1YRF.pdb",
+        "pdb_id": "1YRF",
+        "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+        "model": 1,
+        "chain": "A",
+        "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+        "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+        "altloc_choices": [
+          {
+            "residue_id": "42",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "43",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "44",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "45",
+            "insertion_code": " ",
+            "altloc": "B"
+          },
+          {
+            "residue_id": "46",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "47",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "48",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "49",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "50",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "51",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "52",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "53",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "54",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "55",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "56",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "57",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "58",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "59",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "60",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "61",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "62",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "63",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "64",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "65",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "66",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "67",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "68",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "69",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "70",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "71",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "72",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "73",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "74",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "75",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "76",
+            "insertion_code": " ",
+            "altloc": "A"
+          }
+        ],
+        "terminal_oxt_constructed": false,
+        "terminal_oxt_method": null
+      },
+      "perturbation": {
+        "amplitude_deg": 1.0,
+        "rotations": [
+          {
+            "residue": 1,
+            "torsion": "psi",
+            "delta_deg": -0.3016676759619062
+          },
+          {
+            "residue": 2,
+            "torsion": "phi",
+            "delta_deg": -0.734191658542497
+          },
+          {
+            "residue": 2,
+            "torsion": "psi",
+            "delta_deg": -0.938104838441734
+          },
+          {
+            "residue": 3,
+            "torsion": "phi",
+            "delta_deg": -0.6435163171510684
+          },
+          {
+            "residue": 3,
+            "torsion": "psi",
+            "delta_deg": 0.39026247749790105
+          },
+          {
+            "residue": 4,
+            "torsion": "phi",
+            "delta_deg": 0.7949654634168811
+          },
+          {
+            "residue": 4,
+            "torsion": "psi",
+            "delta_deg": 0.9012483749378205
+          },
+          {
+            "residue": 5,
+            "torsion": "phi",
+            "delta_deg": 0.5684396257480265
+          },
+          {
+            "residue": 5,
+            "torsion": "psi",
+            "delta_deg": -0.47537654752538994
+          },
+          {
+            "residue": 6,
+            "torsion": "phi",
+            "delta_deg": -0.8486490111022295
+          },
+          {
+            "residue": 6,
+            "torsion": "psi",
+            "delta_deg": -0.8563537222752918
+          },
+          {
+            "residue": 7,
+            "torsion": "phi",
+            "delta_deg": -0.4882930497670197
+          },
+          {
+            "residue": 7,
+            "torsion": "psi",
+            "delta_deg": 0.5562507579128065
+          },
+          {
+            "residue": 8,
+            "torsion": "phi",
+            "delta_deg": 0.8947635007229989
+          },
+          {
+            "residue": 8,
+            "torsion": "psi",
+            "delta_deg": 0.8038212936147686
+          },
+          {
+            "residue": 9,
+            "torsion": "phi",
+            "delta_deg": 0.4037914125087763
+          },
+          {
+            "residue": 9,
+            "torsion": "psi",
+            "delta_deg": -0.6321637956245617
+          },
+          {
+            "residue": 10,
+            "torsion": "phi",
+            "delta_deg": -0.9328976394537808
+          },
+          {
+            "residue": 10,
+            "torsion": "psi",
+            "delta_deg": -0.7441196230588073
+          },
+          {
+            "residue": 11,
+            "torsion": "phi",
+            "delta_deg": -0.31568837984763404
+          },
+          {
+            "residue": 11,
+            "torsion": "psi",
+            "delta_deg": 0.7024385960759101
+          },
+          {
+            "residue": 12,
+            "torsion": "phi",
+            "delta_deg": 0.9627113108194233
+          },
+          {
+            "residue": 12,
+            "torsion": "psi",
+            "delta_deg": 0.6777811868196965
+          },
+          {
+            "residue": 13,
+            "torsion": "phi",
+            "delta_deg": 0.22476973832332417
+          },
+          {
+            "residue": 13,
+            "torsion": "psi",
+            "delta_deg": -0.7664483818380926
+          },
+          {
+            "residue": 14,
+            "torsion": "phi",
+            "delta_deg": -0.9839386081768596
+          },
+          {
+            "residue": 14,
+            "torsion": "psi",
+            "delta_deg": -0.6053976540907497
+          },
+          {
+            "residue": 15,
+            "torsion": "phi",
+            "delta_deg": -0.13184638675013374
+          },
+          {
+            "residue": 15,
+            "torsion": "psi",
+            "delta_deg": 0.8236222528348772
+          },
+          {
+            "residue": 16,
+            "torsion": "phi",
+            "delta_deg": 0.996390206323149
+          },
+          {
+            "residue": 16,
+            "torsion": "psi",
+            "delta_deg": 0.527614609978386
+          },
+          {
+            "residue": 17,
+            "torsion": "phi",
+            "delta_deg": 0.03774710385096391
+          },
+          {
+            "residue": 17,
+            "torsion": "psi",
+            "delta_deg": -0.8734502781717595
+          },
+          {
+            "residue": 18,
+            "torsion": "phi",
+            "delta_deg": -0.9999550500774885
+          },
+          {
+            "residue": 18,
+            "torsion": "psi",
+            "delta_deg": -0.44512579756086734
+          },
+          {
+            "residue": 19,
+            "torsion": "phi",
+            "delta_deg": 0.05668884357863001
+          },
+          {
+            "residue": 19,
+            "torsion": "psi",
+            "delta_deg": 0.9154880441840985
+          },
+          {
+            "residue": 20,
+            "torsion": "phi",
+            "delta_deg": 0.9946013447768142
+          },
+          {
+            "residue": 20,
+            "torsion": "psi",
+            "delta_deg": 0.358666930428498
+          },
+          {
+            "residue": 21,
+            "torsion": "psi",
+            "delta_deg": -0.9493606181403526
+          },
+          {
+            "residue": 22,
+            "torsion": "phi",
+            "delta_deg": -0.9803768398508091
+          },
+          {
+            "residue": 22,
+            "torsion": "psi",
+            "delta_deg": -0.26900913089092715
+          },
+          {
+            "residue": 23,
+            "torsion": "phi",
+            "delta_deg": 0.2432061635357982
+          },
+          {
+            "residue": 23,
+            "torsion": "psi",
+            "delta_deg": 0.9747658922483514
+          },
+          {
+            "residue": 24,
+            "torsion": "phi",
+            "delta_deg": 0.9574084029471303
+          },
+          {
+            "residue": 24,
+            "torsion": "psi",
+            "delta_deg": 0.17695205237585476
+          },
+          {
+            "residue": 25,
+            "torsion": "phi",
+            "delta_deg": -0.3336239974197916
+          },
+          {
+            "residue": 25,
+            "torsion": "psi",
+            "delta_deg": -0.9914772781395772
+          },
+          {
+            "residue": 26,
+            "torsion": "phi",
+            "delta_deg": -0.9259008884052067
+          },
+          {
+            "residue": 26,
+            "torsion": "psi",
+            "delta_deg": -0.083316747360124
+          },
+          {
+            "residue": 27,
+            "torsion": "phi",
+            "delta_deg": 0.4210662555649678
+          },
+          {
+            "residue": 27,
+            "torsion": "psi",
+            "delta_deg": 0.9993457277994852
+          },
+          {
+            "residue": 28,
+            "torsion": "phi",
+            "delta_deg": 0.8861353101706372
+          },
+          {
+            "residue": 28,
+            "torsion": "psi",
+            "delta_deg": -0.011061655556235287
+          },
+          {
+            "residue": 29,
+            "torsion": "phi",
+            "delta_deg": -0.5047530448464425
+          },
+          {
+            "residue": 29,
+            "torsion": "psi",
+            "delta_deg": -0.9983010629192868
+          },
+          {
+            "residue": 30,
+            "torsion": "phi",
+            "delta_deg": -0.838466335445871
+          },
+          {
+            "residue": 30,
+            "torsion": "psi",
+            "delta_deg": 0.10534140012020132
+          },
+          {
+            "residue": 31,
+            "torsion": "phi",
+            "delta_deg": 0.5839379669782069
+          },
+          {
+            "residue": 31,
+            "torsion": "psi",
+            "delta_deg": 0.9883526008127749
+          },
+          {
+            "residue": 32,
+            "torsion": "phi",
+            "delta_deg": 0.7833191214311764
+          },
+          {
+            "residue": 32,
+            "torsion": "psi",
+            "delta_deg": -0.1986816100076606
+          },
+          {
+            "residue": 33,
+            "torsion": "phi",
+            "delta_deg": -0.6579147756020924
+          },
+          {
+            "residue": 33,
+            "torsion": "psi",
+            "delta_deg": -0.9695890713156674
+          },
+          {
+            "residue": 34,
+            "torsion": "phi",
+            "delta_deg": -0.7211855233688459
+          },
+          {
+            "residue": 34,
+            "torsion": "psi",
+            "delta_deg": 0.2902497885572661
+          },
+          {
+            "residue": 35,
+            "torsion": "phi",
+            "delta_deg": 0.726023675263699
+          }
+        ],
+        "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+      },
+      "experimental_model_chain_count": 1,
+      "experimental_start_without_backbone_perturbation": false,
+      "structural_independence": "All starts originate from one PDB experiment; perturbed starts are derived conformations, not independent experimental sources",
+      "protonation": {
+        "seed": 40261026,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "hp35",
+        "start_id": "source_derived_01",
+        "lineage": {
+          "raw_pdb": "raw/1YRF.pdb",
+          "pdb_id": "1YRF",
+          "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+          "model": 1,
+          "chain": "A",
+          "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+          "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+          "altloc_choices": [
+            {
+              "residue_id": "42",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "43",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "44",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "45",
+              "insertion_code": " ",
+              "altloc": "B"
+            },
+            {
+              "residue_id": "46",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "47",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "48",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "49",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "50",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "51",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "52",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "53",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "54",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "55",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "56",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "57",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "58",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "59",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "60",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "61",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "62",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "63",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "64",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "65",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "66",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "67",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "68",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "69",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "70",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "71",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "72",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "73",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "74",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "75",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "76",
+              "insertion_code": " ",
+              "altloc": "A"
+            }
+          ],
+          "terminal_oxt_constructed": false,
+          "terminal_oxt_method": null
+        },
+        "perturbation": {
+          "amplitude_deg": 1.0,
+          "rotations": [
+            {
+              "residue": 1,
+              "torsion": "psi",
+              "delta_deg": -0.3016676759619062
+            },
+            {
+              "residue": 2,
+              "torsion": "phi",
+              "delta_deg": -0.734191658542497
+            },
+            {
+              "residue": 2,
+              "torsion": "psi",
+              "delta_deg": -0.938104838441734
+            },
+            {
+              "residue": 3,
+              "torsion": "phi",
+              "delta_deg": -0.6435163171510684
+            },
+            {
+              "residue": 3,
+              "torsion": "psi",
+              "delta_deg": 0.39026247749790105
+            },
+            {
+              "residue": 4,
+              "torsion": "phi",
+              "delta_deg": 0.7949654634168811
+            },
+            {
+              "residue": 4,
+              "torsion": "psi",
+              "delta_deg": 0.9012483749378205
+            },
+            {
+              "residue": 5,
+              "torsion": "phi",
+              "delta_deg": 0.5684396257480265
+            },
+            {
+              "residue": 5,
+              "torsion": "psi",
+              "delta_deg": -0.47537654752538994
+            },
+            {
+              "residue": 6,
+              "torsion": "phi",
+              "delta_deg": -0.8486490111022295
+            },
+            {
+              "residue": 6,
+              "torsion": "psi",
+              "delta_deg": -0.8563537222752918
+            },
+            {
+              "residue": 7,
+              "torsion": "phi",
+              "delta_deg": -0.4882930497670197
+            },
+            {
+              "residue": 7,
+              "torsion": "psi",
+              "delta_deg": 0.5562507579128065
+            },
+            {
+              "residue": 8,
+              "torsion": "phi",
+              "delta_deg": 0.8947635007229989
+            },
+            {
+              "residue": 8,
+              "torsion": "psi",
+              "delta_deg": 0.8038212936147686
+            },
+            {
+              "residue": 9,
+              "torsion": "phi",
+              "delta_deg": 0.4037914125087763
+            },
+            {
+              "residue": 9,
+              "torsion": "psi",
+              "delta_deg": -0.6321637956245617
+            },
+            {
+              "residue": 10,
+              "torsion": "phi",
+              "delta_deg": -0.9328976394537808
+            },
+            {
+              "residue": 10,
+              "torsion": "psi",
+              "delta_deg": -0.7441196230588073
+            },
+            {
+              "residue": 11,
+              "torsion": "phi",
+              "delta_deg": -0.31568837984763404
+            },
+            {
+              "residue": 11,
+              "torsion": "psi",
+              "delta_deg": 0.7024385960759101
+            },
+            {
+              "residue": 12,
+              "torsion": "phi",
+              "delta_deg": 0.9627113108194233
+            },
+            {
+              "residue": 12,
+              "torsion": "psi",
+              "delta_deg": 0.6777811868196965
+            },
+            {
+              "residue": 13,
+              "torsion": "phi",
+              "delta_deg": 0.22476973832332417
+            },
+            {
+              "residue": 13,
+              "torsion": "psi",
+              "delta_deg": -0.7664483818380926
+            },
+            {
+              "residue": 14,
+              "torsion": "phi",
+              "delta_deg": -0.9839386081768596
+            },
+            {
+              "residue": 14,
+              "torsion": "psi",
+              "delta_deg": -0.6053976540907497
+            },
+            {
+              "residue": 15,
+              "torsion": "phi",
+              "delta_deg": -0.13184638675013374
+            },
+            {
+              "residue": 15,
+              "torsion": "psi",
+              "delta_deg": 0.8236222528348772
+            },
+            {
+              "residue": 16,
+              "torsion": "phi",
+              "delta_deg": 0.996390206323149
+            },
+            {
+              "residue": 16,
+              "torsion": "psi",
+              "delta_deg": 0.527614609978386
+            },
+            {
+              "residue": 17,
+              "torsion": "phi",
+              "delta_deg": 0.03774710385096391
+            },
+            {
+              "residue": 17,
+              "torsion": "psi",
+              "delta_deg": -0.8734502781717595
+            },
+            {
+              "residue": 18,
+              "torsion": "phi",
+              "delta_deg": -0.9999550500774885
+            },
+            {
+              "residue": 18,
+              "torsion": "psi",
+              "delta_deg": -0.44512579756086734
+            },
+            {
+              "residue": 19,
+              "torsion": "phi",
+              "delta_deg": 0.05668884357863001
+            },
+            {
+              "residue": 19,
+              "torsion": "psi",
+              "delta_deg": 0.9154880441840985
+            },
+            {
+              "residue": 20,
+              "torsion": "phi",
+              "delta_deg": 0.9946013447768142
+            },
+            {
+              "residue": 20,
+              "torsion": "psi",
+              "delta_deg": 0.358666930428498
+            },
+            {
+              "residue": 21,
+              "torsion": "psi",
+              "delta_deg": -0.9493606181403526
+            },
+            {
+              "residue": 22,
+              "torsion": "phi",
+              "delta_deg": -0.9803768398508091
+            },
+            {
+              "residue": 22,
+              "torsion": "psi",
+              "delta_deg": -0.26900913089092715
+            },
+            {
+              "residue": 23,
+              "torsion": "phi",
+              "delta_deg": 0.2432061635357982
+            },
+            {
+              "residue": 23,
+              "torsion": "psi",
+              "delta_deg": 0.9747658922483514
+            },
+            {
+              "residue": 24,
+              "torsion": "phi",
+              "delta_deg": 0.9574084029471303
+            },
+            {
+              "residue": 24,
+              "torsion": "psi",
+              "delta_deg": 0.17695205237585476
+            },
+            {
+              "residue": 25,
+              "torsion": "phi",
+              "delta_deg": -0.3336239974197916
+            },
+            {
+              "residue": 25,
+              "torsion": "psi",
+              "delta_deg": -0.9914772781395772
+            },
+            {
+              "residue": 26,
+              "torsion": "phi",
+              "delta_deg": -0.9259008884052067
+            },
+            {
+              "residue": 26,
+              "torsion": "psi",
+              "delta_deg": -0.083316747360124
+            },
+            {
+              "residue": 27,
+              "torsion": "phi",
+              "delta_deg": 0.4210662555649678
+            },
+            {
+              "residue": 27,
+              "torsion": "psi",
+              "delta_deg": 0.9993457277994852
+            },
+            {
+              "residue": 28,
+              "torsion": "phi",
+              "delta_deg": 0.8861353101706372
+            },
+            {
+              "residue": 28,
+              "torsion": "psi",
+              "delta_deg": -0.011061655556235287
+            },
+            {
+              "residue": 29,
+              "torsion": "phi",
+              "delta_deg": -0.5047530448464425
+            },
+            {
+              "residue": 29,
+              "torsion": "psi",
+              "delta_deg": -0.9983010629192868
+            },
+            {
+              "residue": 30,
+              "torsion": "phi",
+              "delta_deg": -0.838466335445871
+            },
+            {
+              "residue": 30,
+              "torsion": "psi",
+              "delta_deg": 0.10534140012020132
+            },
+            {
+              "residue": 31,
+              "torsion": "phi",
+              "delta_deg": 0.5839379669782069
+            },
+            {
+              "residue": 31,
+              "torsion": "psi",
+              "delta_deg": 0.9883526008127749
+            },
+            {
+              "residue": 32,
+              "torsion": "phi",
+              "delta_deg": 0.7833191214311764
+            },
+            {
+              "residue": 32,
+              "torsion": "psi",
+              "delta_deg": -0.1986816100076606
+            },
+            {
+              "residue": 33,
+              "torsion": "phi",
+              "delta_deg": -0.6579147756020924
+            },
+            {
+              "residue": 33,
+              "torsion": "psi",
+              "delta_deg": -0.9695890713156674
+            },
+            {
+              "residue": 34,
+              "torsion": "phi",
+              "delta_deg": -0.7211855233688459
+            },
+            {
+              "residue": 34,
+              "torsion": "psi",
+              "delta_deg": 0.2902497885572661
+            },
+            {
+              "residue": 35,
+              "torsion": "phi",
+              "delta_deg": 0.726023675263699
+            }
+          ],
+          "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+        },
+        "hydrogen_seed": 40261026
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "hp35/source_derived_02": {
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "caps": [],
+      "protein_atom_count": 582,
+      "protein_heavy_atom_count": 289,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Experimental heavy coordinates with deterministic small backbone perturbation if needed; remove crystal solvent/ligands and rebuild all hydrogens with Amber",
+      "source_lineage": {
+        "raw_pdb": "raw/1YRF.pdb",
+        "pdb_id": "1YRF",
+        "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+        "model": 1,
+        "chain": "A",
+        "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+        "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+        "altloc_choices": [
+          {
+            "residue_id": "42",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "43",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "44",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "45",
+            "insertion_code": " ",
+            "altloc": "B"
+          },
+          {
+            "residue_id": "46",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "47",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "48",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "49",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "50",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "51",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "52",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "53",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "54",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "55",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "56",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "57",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "58",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "59",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "60",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "61",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "62",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "63",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "64",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "65",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "66",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "67",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "68",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "69",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "70",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "71",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "72",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "73",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "74",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "75",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "76",
+            "insertion_code": " ",
+            "altloc": "A"
+          }
+        ],
+        "terminal_oxt_constructed": false,
+        "terminal_oxt_method": null
+      },
+      "perturbation": {
+        "amplitude_deg": 1.5,
+        "rotations": [
+          {
+            "residue": 1,
+            "torsion": "psi",
+            "delta_deg": -1.2908959530541495
+          },
+          {
+            "residue": 2,
+            "torsion": "phi",
+            "delta_deg": -1.4998002230833212
+          },
+          {
+            "residue": 2,
+            "torsion": "psi",
+            "delta_deg": -0.702120692325258
+          },
+          {
+            "residue": 3,
+            "torsion": "phi",
+            "delta_deg": 0.0463676011153239
+          },
+          {
+            "residue": 3,
+            "torsion": "psi",
+            "delta_deg": 1.3572043664018496
+          },
+          {
+            "residue": 4,
+            "torsion": "phi",
+            "delta_deg": 1.4954212579078128
+          },
+          {
+            "residue": 4,
+            "torsion": "psi",
+            "delta_deg": 0.5739460506883081
+          },
+          {
+            "residue": 5,
+            "torsion": "phi",
+            "delta_deg": -0.1875954725940827
+          },
+          {
+            "residue": 5,
+            "torsion": "psi",
+            "delta_deg": -1.411407941918593
+          },
+          {
+            "residue": 6,
+            "torsion": "phi",
+            "delta_deg": -1.4777047053622239
+          },
+          {
+            "residue": 6,
+            "torsion": "psi",
+            "delta_deg": -0.44065241294488466
+          },
+          {
+            "residue": 7,
+            "torsion": "phi",
+            "delta_deg": 0.3271501894398416
+          },
+          {
+            "residue": 7,
+            "torsion": "psi",
+            "delta_deg": 1.453023240626632
+          },
+          {
+            "residue": 8,
+            "torsion": "phi",
+            "delta_deg": 1.4468085784921927
+          },
+          {
+            "residue": 8,
+            "torsion": "psi",
+            "delta_deg": 0.30342861838015744
+          },
+          {
+            "residue": 9,
+            "torsion": "phi",
+            "delta_deg": -0.4637870701162144
+          },
+          {
+            "residue": 9,
+            "torsion": "psi",
+            "delta_deg": -1.481679097759173
+          },
+          {
+            "residue": 10,
+            "torsion": "phi",
+            "delta_deg": -1.4030084383072632
+          },
+          {
+            "residue": 10,
+            "torsion": "psi",
+            "delta_deg": -0.16349855915131684
+          },
+          {
+            "residue": 11,
+            "torsion": "phi",
+            "delta_deg": 0.5962874571216095
+          },
+          {
+            "residue": 11,
+            "torsion": "psi",
+            "delta_deg": 1.4971199331603564
+          },
+          {
+            "residue": 12,
+            "torsion": "phi",
+            "delta_deg": 1.3466949360660387
+          },
+          {
+            "residue": 12,
+            "torsion": "psi",
+            "delta_deg": 0.022110264454697617
+          },
+          {
+            "residue": 13,
+            "torsion": "phi",
+            "delta_deg": -0.7234695861344862
+          },
+          {
+            "residue": 13,
+            "torsion": "psi",
+            "delta_deg": -1.4992080307918814
+          },
+          {
+            "residue": 14,
+            "torsion": "phi",
+            "delta_deg": -1.2783703290771424
+          },
+          {
+            "residue": 14,
+            "torsion": "psi",
+            "delta_deg": 0.11947523058422026
+          },
+          {
+            "residue": 15,
+            "torsion": "phi",
+            "delta_deg": 0.8441991261102346
+          },
+          {
+            "residue": 15,
+            "torsion": "psi",
+            "delta_deg": 1.487924767015459
+          },
+          {
+            "residue": 16,
+            "torsion": "phi",
+            "delta_deg": 1.198644001091422
+          },
+          {
+            "residue": 16,
+            "torsion": "psi",
+            "delta_deg": -0.25999513201996377
+          },
+          {
+            "residue": 17,
+            "torsion": "phi",
+            "delta_deg": -0.9573992963229816
+          },
+          {
+            "residue": 17,
+            "torsion": "psi",
+            "delta_deg": -1.4633707766961093
+          },
+          {
+            "residue": 18,
+            "torsion": "phi",
+            "delta_deg": -1.1082270272387666
+          },
+          {
+            "residue": 18,
+            "torsion": "psi",
+            "delta_deg": 0.3981961498830855
+          },
+          {
+            "residue": 19,
+            "torsion": "phi",
+            "delta_deg": 1.0620604701190053
+          },
+          {
+            "residue": 19,
+            "torsion": "psi",
+            "delta_deg": 1.4257650556448378
+          },
+          {
+            "residue": 20,
+            "torsion": "phi",
+            "delta_deg": 1.0079258319845994
+          },
+          {
+            "residue": 20,
+            "torsion": "psi",
+            "delta_deg": -0.5328456762106929
+          },
+          {
+            "residue": 21,
+            "torsion": "psi",
+            "delta_deg": -1.375443007405946
+          },
+          {
+            "residue": 22,
+            "torsion": "phi",
+            "delta_deg": -0.8986349966704417
+          },
+          {
+            "residue": 22,
+            "torsion": "psi",
+            "delta_deg": 0.662742778615171
+          },
+          {
+            "residue": 23,
+            "torsion": "phi",
+            "delta_deg": 1.2421164418071784
+          },
+          {
+            "residue": 23,
+            "torsion": "psi",
+            "delta_deg": 1.3128534518096266
+          },
+          {
+            "residue": 24,
+            "torsion": "phi",
+            "delta_deg": 0.7813292807876655
+          },
+          {
+            "residue": 24,
+            "torsion": "psi",
+            "delta_deg": -0.7867289113400843
+          },
+          {
+            "residue": 25,
+            "torsion": "phi",
+            "delta_deg": -1.3159053294976286
+          },
+          {
+            "residue": 25,
+            "torsion": "psi",
+            "delta_deg": -1.238554621970329
+          },
+          {
+            "residue": 26,
+            "torsion": "phi",
+            "delta_deg": -0.6570549281463838
+          },
+          {
+            "residue": 26,
+            "torsion": "psi",
+            "delta_deg": 0.9036982482717861
+          },
+          {
+            "residue": 27,
+            "torsion": "phi",
+            "delta_deg": 1.3779577234007139
+          },
+          {
+            "residue": 27,
+            "torsion": "psi",
+            "delta_deg": 1.1532091854335595
+          },
+          {
+            "residue": 28,
+            "torsion": "phi",
+            "delta_deg": 0.5269203354792547
+          },
+          {
+            "residue": 28,
+            "torsion": "psi",
+            "delta_deg": -1.0126075457471968
+          },
+          {
+            "residue": 29,
+            "torsion": "phi",
+            "delta_deg": -1.427720181320244
+          },
+          {
+            "residue": 29,
+            "torsion": "psi",
+            "delta_deg": -1.0575783338772
+          },
+          {
+            "residue": 30,
+            "torsion": "phi",
+            "delta_deg": -0.39208616670648755
+          },
+          {
+            "residue": 30,
+            "torsion": "psi",
+            "delta_deg": 1.1124854471918322
+          },
+          {
+            "residue": 31,
+            "torsion": "phi",
+            "delta_deg": 1.4647488743840928
+          },
+          {
+            "residue": 31,
+            "torsion": "psi",
+            "delta_deg": 0.9525149940810211
+          },
+          {
+            "residue": 32,
+            "torsion": "phi",
+            "delta_deg": 0.25375500103241644
+          },
+          {
+            "residue": 32,
+            "torsion": "psi",
+            "delta_deg": -1.2024411466004854
+          },
+          {
+            "residue": 33,
+            "torsion": "phi",
+            "delta_deg": -1.4887135455316978
+          },
+          {
+            "residue": 33,
+            "torsion": "psi",
+            "delta_deg": -0.8389562207154138
+          },
+          {
+            "residue": 34,
+            "torsion": "phi",
+            "delta_deg": -0.11316060720175247
+          },
+          {
+            "residue": 34,
+            "torsion": "psi",
+            "delta_deg": 1.2816723335914126
+          },
+          {
+            "residue": 35,
+            "torsion": "phi",
+            "delta_deg": 1.4994004550602584
+          }
+        ],
+        "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+      },
+      "experimental_model_chain_count": 1,
+      "experimental_start_without_backbone_perturbation": false,
+      "structural_independence": "All starts originate from one PDB experiment; perturbed starts are derived conformations, not independent experimental sources",
+      "protonation": {
+        "seed": 40261027,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "hp35",
+        "start_id": "source_derived_02",
+        "lineage": {
+          "raw_pdb": "raw/1YRF.pdb",
+          "pdb_id": "1YRF",
+          "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+          "model": 1,
+          "chain": "A",
+          "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+          "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+          "altloc_choices": [
+            {
+              "residue_id": "42",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "43",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "44",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "45",
+              "insertion_code": " ",
+              "altloc": "B"
+            },
+            {
+              "residue_id": "46",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "47",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "48",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "49",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "50",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "51",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "52",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "53",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "54",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "55",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "56",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "57",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "58",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "59",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "60",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "61",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "62",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "63",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "64",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "65",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "66",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "67",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "68",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "69",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "70",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "71",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "72",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "73",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "74",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "75",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "76",
+              "insertion_code": " ",
+              "altloc": "A"
+            }
+          ],
+          "terminal_oxt_constructed": false,
+          "terminal_oxt_method": null
+        },
+        "perturbation": {
+          "amplitude_deg": 1.5,
+          "rotations": [
+            {
+              "residue": 1,
+              "torsion": "psi",
+              "delta_deg": -1.2908959530541495
+            },
+            {
+              "residue": 2,
+              "torsion": "phi",
+              "delta_deg": -1.4998002230833212
+            },
+            {
+              "residue": 2,
+              "torsion": "psi",
+              "delta_deg": -0.702120692325258
+            },
+            {
+              "residue": 3,
+              "torsion": "phi",
+              "delta_deg": 0.0463676011153239
+            },
+            {
+              "residue": 3,
+              "torsion": "psi",
+              "delta_deg": 1.3572043664018496
+            },
+            {
+              "residue": 4,
+              "torsion": "phi",
+              "delta_deg": 1.4954212579078128
+            },
+            {
+              "residue": 4,
+              "torsion": "psi",
+              "delta_deg": 0.5739460506883081
+            },
+            {
+              "residue": 5,
+              "torsion": "phi",
+              "delta_deg": -0.1875954725940827
+            },
+            {
+              "residue": 5,
+              "torsion": "psi",
+              "delta_deg": -1.411407941918593
+            },
+            {
+              "residue": 6,
+              "torsion": "phi",
+              "delta_deg": -1.4777047053622239
+            },
+            {
+              "residue": 6,
+              "torsion": "psi",
+              "delta_deg": -0.44065241294488466
+            },
+            {
+              "residue": 7,
+              "torsion": "phi",
+              "delta_deg": 0.3271501894398416
+            },
+            {
+              "residue": 7,
+              "torsion": "psi",
+              "delta_deg": 1.453023240626632
+            },
+            {
+              "residue": 8,
+              "torsion": "phi",
+              "delta_deg": 1.4468085784921927
+            },
+            {
+              "residue": 8,
+              "torsion": "psi",
+              "delta_deg": 0.30342861838015744
+            },
+            {
+              "residue": 9,
+              "torsion": "phi",
+              "delta_deg": -0.4637870701162144
+            },
+            {
+              "residue": 9,
+              "torsion": "psi",
+              "delta_deg": -1.481679097759173
+            },
+            {
+              "residue": 10,
+              "torsion": "phi",
+              "delta_deg": -1.4030084383072632
+            },
+            {
+              "residue": 10,
+              "torsion": "psi",
+              "delta_deg": -0.16349855915131684
+            },
+            {
+              "residue": 11,
+              "torsion": "phi",
+              "delta_deg": 0.5962874571216095
+            },
+            {
+              "residue": 11,
+              "torsion": "psi",
+              "delta_deg": 1.4971199331603564
+            },
+            {
+              "residue": 12,
+              "torsion": "phi",
+              "delta_deg": 1.3466949360660387
+            },
+            {
+              "residue": 12,
+              "torsion": "psi",
+              "delta_deg": 0.022110264454697617
+            },
+            {
+              "residue": 13,
+              "torsion": "phi",
+              "delta_deg": -0.7234695861344862
+            },
+            {
+              "residue": 13,
+              "torsion": "psi",
+              "delta_deg": -1.4992080307918814
+            },
+            {
+              "residue": 14,
+              "torsion": "phi",
+              "delta_deg": -1.2783703290771424
+            },
+            {
+              "residue": 14,
+              "torsion": "psi",
+              "delta_deg": 0.11947523058422026
+            },
+            {
+              "residue": 15,
+              "torsion": "phi",
+              "delta_deg": 0.8441991261102346
+            },
+            {
+              "residue": 15,
+              "torsion": "psi",
+              "delta_deg": 1.487924767015459
+            },
+            {
+              "residue": 16,
+              "torsion": "phi",
+              "delta_deg": 1.198644001091422
+            },
+            {
+              "residue": 16,
+              "torsion": "psi",
+              "delta_deg": -0.25999513201996377
+            },
+            {
+              "residue": 17,
+              "torsion": "phi",
+              "delta_deg": -0.9573992963229816
+            },
+            {
+              "residue": 17,
+              "torsion": "psi",
+              "delta_deg": -1.4633707766961093
+            },
+            {
+              "residue": 18,
+              "torsion": "phi",
+              "delta_deg": -1.1082270272387666
+            },
+            {
+              "residue": 18,
+              "torsion": "psi",
+              "delta_deg": 0.3981961498830855
+            },
+            {
+              "residue": 19,
+              "torsion": "phi",
+              "delta_deg": 1.0620604701190053
+            },
+            {
+              "residue": 19,
+              "torsion": "psi",
+              "delta_deg": 1.4257650556448378
+            },
+            {
+              "residue": 20,
+              "torsion": "phi",
+              "delta_deg": 1.0079258319845994
+            },
+            {
+              "residue": 20,
+              "torsion": "psi",
+              "delta_deg": -0.5328456762106929
+            },
+            {
+              "residue": 21,
+              "torsion": "psi",
+              "delta_deg": -1.375443007405946
+            },
+            {
+              "residue": 22,
+              "torsion": "phi",
+              "delta_deg": -0.8986349966704417
+            },
+            {
+              "residue": 22,
+              "torsion": "psi",
+              "delta_deg": 0.662742778615171
+            },
+            {
+              "residue": 23,
+              "torsion": "phi",
+              "delta_deg": 1.2421164418071784
+            },
+            {
+              "residue": 23,
+              "torsion": "psi",
+              "delta_deg": 1.3128534518096266
+            },
+            {
+              "residue": 24,
+              "torsion": "phi",
+              "delta_deg": 0.7813292807876655
+            },
+            {
+              "residue": 24,
+              "torsion": "psi",
+              "delta_deg": -0.7867289113400843
+            },
+            {
+              "residue": 25,
+              "torsion": "phi",
+              "delta_deg": -1.3159053294976286
+            },
+            {
+              "residue": 25,
+              "torsion": "psi",
+              "delta_deg": -1.238554621970329
+            },
+            {
+              "residue": 26,
+              "torsion": "phi",
+              "delta_deg": -0.6570549281463838
+            },
+            {
+              "residue": 26,
+              "torsion": "psi",
+              "delta_deg": 0.9036982482717861
+            },
+            {
+              "residue": 27,
+              "torsion": "phi",
+              "delta_deg": 1.3779577234007139
+            },
+            {
+              "residue": 27,
+              "torsion": "psi",
+              "delta_deg": 1.1532091854335595
+            },
+            {
+              "residue": 28,
+              "torsion": "phi",
+              "delta_deg": 0.5269203354792547
+            },
+            {
+              "residue": 28,
+              "torsion": "psi",
+              "delta_deg": -1.0126075457471968
+            },
+            {
+              "residue": 29,
+              "torsion": "phi",
+              "delta_deg": -1.427720181320244
+            },
+            {
+              "residue": 29,
+              "torsion": "psi",
+              "delta_deg": -1.0575783338772
+            },
+            {
+              "residue": 30,
+              "torsion": "phi",
+              "delta_deg": -0.39208616670648755
+            },
+            {
+              "residue": 30,
+              "torsion": "psi",
+              "delta_deg": 1.1124854471918322
+            },
+            {
+              "residue": 31,
+              "torsion": "phi",
+              "delta_deg": 1.4647488743840928
+            },
+            {
+              "residue": 31,
+              "torsion": "psi",
+              "delta_deg": 0.9525149940810211
+            },
+            {
+              "residue": 32,
+              "torsion": "phi",
+              "delta_deg": 0.25375500103241644
+            },
+            {
+              "residue": 32,
+              "torsion": "psi",
+              "delta_deg": -1.2024411466004854
+            },
+            {
+              "residue": 33,
+              "torsion": "phi",
+              "delta_deg": -1.4887135455316978
+            },
+            {
+              "residue": 33,
+              "torsion": "psi",
+              "delta_deg": -0.8389562207154138
+            },
+            {
+              "residue": 34,
+              "torsion": "phi",
+              "delta_deg": -0.11316060720175247
+            },
+            {
+              "residue": 34,
+              "torsion": "psi",
+              "delta_deg": 1.2816723335914126
+            },
+            {
+              "residue": 35,
+              "torsion": "phi",
+              "delta_deg": 1.4994004550602584
+            }
+          ],
+          "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+        },
+        "hydrogen_seed": 40261027
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    },
+    "hp35/source_derived_03": {
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "caps": [],
+      "protein_atom_count": 582,
+      "protein_heavy_atom_count": 289,
+      "atom_count_includes_caps": true,
+      "solvent_atom_count": 0,
+      "method": "Experimental heavy coordinates with deterministic small backbone perturbation if needed; remove crystal solvent/ligands and rebuild all hydrogens with Amber",
+      "source_lineage": {
+        "raw_pdb": "raw/1YRF.pdb",
+        "pdb_id": "1YRF",
+        "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+        "model": 1,
+        "chain": "A",
+        "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+        "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+        "altloc_choices": [
+          {
+            "residue_id": "42",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "43",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "44",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "45",
+            "insertion_code": " ",
+            "altloc": "B"
+          },
+          {
+            "residue_id": "46",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "47",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "48",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "49",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "50",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "51",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "52",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "53",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "54",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "55",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "56",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "57",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "58",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "59",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "60",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "61",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "62",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "63",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "64",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "65",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "66",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "67",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "68",
+            "insertion_code": " ",
+            "altloc": "A"
+          },
+          {
+            "residue_id": "69",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "70",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "71",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "72",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "73",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "74",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "75",
+            "insertion_code": " ",
+            "altloc": ""
+          },
+          {
+            "residue_id": "76",
+            "insertion_code": " ",
+            "altloc": "A"
+          }
+        ],
+        "terminal_oxt_constructed": false,
+        "terminal_oxt_method": null
+      },
+      "perturbation": {
+        "amplitude_deg": 2.0,
+        "rotations": [
+          {
+            "residue": 1,
+            "torsion": "psi",
+            "delta_deg": -1.9618449688936213
+          },
+          {
+            "residue": 2,
+            "torsion": "phi",
+            "delta_deg": -1.5119173092425182
+          },
+          {
+            "residue": 2,
+            "torsion": "psi",
+            "delta_deg": 0.4810033641436265
+          },
+          {
+            "residue": 3,
+            "torsion": "phi",
+            "delta_deg": 1.3791711661668749
+          },
+          {
+            "residue": 3,
+            "torsion": "psi",
+            "delta_deg": 1.9164189185864546
+          },
+          {
+            "residue": 4,
+            "torsion": "phi",
+            "delta_deg": 1.381668118806953
+          },
+          {
+            "residue": 4,
+            "torsion": "psi",
+            "delta_deg": -0.6619903357426851
+          },
+          {
+            "residue": 5,
+            "torsion": "phi",
+            "delta_deg": -1.5096561692904535
+          },
+          {
+            "residue": 5,
+            "torsion": "psi",
+            "delta_deg": -1.8539004238398649
+          },
+          {
+            "residue": 6,
+            "torsion": "phi",
+            "delta_deg": -1.23909589955687
+          },
+          {
+            "residue": 6,
+            "torsion": "psi",
+            "delta_deg": 0.8370730486625073
+          },
+          {
+            "residue": 7,
+            "torsion": "phi",
+            "delta_deg": 1.626676624581629
+          },
+          {
+            "residue": 7,
+            "torsion": "psi",
+            "delta_deg": 1.7748470839801413
+          },
+          {
+            "residue": 8,
+            "torsion": "phi",
+            "delta_deg": 1.085472245981606
+          },
+          {
+            "residue": 8,
+            "torsion": "psi",
+            "delta_deg": -1.0046899489475065
+          },
+          {
+            "residue": 9,
+            "torsion": "phi",
+            "delta_deg": -1.7291888324552316
+          },
+          {
+            "residue": 9,
+            "torsion": "psi",
+            "delta_deg": -1.679963971789751
+          },
+          {
+            "residue": 10,
+            "torsion": "phi",
+            "delta_deg": -0.9221673197602371
+          },
+          {
+            "residue": 10,
+            "torsion": "psi",
+            "delta_deg": 1.1633460698514015
+          },
+          {
+            "residue": 11,
+            "torsion": "phi",
+            "delta_deg": 1.8162784916588353
+          },
+          {
+            "residue": 11,
+            "torsion": "psi",
+            "delta_deg": 1.5700973449984748
+          },
+          {
+            "residue": 12,
+            "torsion": "phi",
+            "delta_deg": 0.7506376293581493
+          },
+          {
+            "residue": 12,
+            "torsion": "psi",
+            "delta_deg": -1.311626365370816
+          },
+          {
+            "residue": 13,
+            "torsion": "phi",
+            "delta_deg": -1.887168853879865
+          },
+          {
+            "residue": 13,
+            "torsion": "psi",
+            "delta_deg": -1.4462270985530679
+          },
+          {
+            "residue": 14,
+            "torsion": "phi",
+            "delta_deg": -0.5724130395008796
+          },
+          {
+            "residue": 14,
+            "torsion": "psi",
+            "delta_deg": 1.4482083309697977
+          },
+          {
+            "residue": 15,
+            "torsion": "phi",
+            "delta_deg": 1.9412276515249494
+          },
+          {
+            "residue": 15,
+            "torsion": "psi",
+            "delta_deg": 1.309458024983245
+          },
+          {
+            "residue": 16,
+            "torsion": "phi",
+            "delta_deg": 0.38908312638720693
+          },
+          {
+            "residue": 16,
+            "torsion": "psi",
+            "delta_deg": -1.5718737989315776
+          },
+          {
+            "residue": 17,
+            "torsion": "phi",
+            "delta_deg": -1.9779727368829332
+          },
+          {
+            "residue": 17,
+            "torsion": "psi",
+            "delta_deg": -1.1610099608124052
+          },
+          {
+            "residue": 18,
+            "torsion": "phi",
+            "delta_deg": -0.20228300033856925
+          },
+          {
+            "residue": 18,
+            "torsion": "psi",
+            "delta_deg": 1.6815198031354854
+          },
+          {
+            "residue": 19,
+            "torsion": "phi",
+            "delta_deg": 1.9970763823761915
+          },
+          {
+            "residue": 19,
+            "torsion": "psi",
+            "delta_deg": 1.0022069068967132
+          },
+          {
+            "residue": 20,
+            "torsion": "phi",
+            "delta_deg": 0.013678722331925904
+          },
+          {
+            "residue": 20,
+            "torsion": "psi",
+            "delta_deg": -1.7761684163565894
+          },
+          {
+            "residue": 21,
+            "torsion": "psi",
+            "delta_deg": -0.834465219727717
+          },
+          {
+            "residue": 22,
+            "torsion": "phi",
+            "delta_deg": 0.17504755551472798
+          },
+          {
+            "residue": 22,
+            "torsion": "psi",
+            "delta_deg": 1.854975472349681
+          },
+          {
+            "residue": 23,
+            "torsion": "phi",
+            "delta_deg": 1.9818366787054664
+          },
+          {
+            "residue": 23,
+            "torsion": "psi",
+            "delta_deg": 0.6592809790196714
+          },
+          {
+            "residue": 24,
+            "torsion": "phi",
+            "delta_deg": -0.362212592972929
+          },
+          {
+            "residue": 24,
+            "torsion": "psi",
+            "delta_deg": -1.917238094925774
+          },
+          {
+            "residue": 25,
+            "torsion": "phi",
+            "delta_deg": -1.9476292516959446
+          },
+          {
+            "residue": 25,
+            "torsion": "psi",
+            "delta_deg": -0.4782166442494287
+          },
+          {
+            "residue": 26,
+            "torsion": "phi",
+            "delta_deg": 0.5461470744391156
+          },
+          {
+            "residue": 26,
+            "torsion": "psi",
+            "delta_deg": 1.962400966869664
+          },
+          {
+            "residue": 27,
+            "torsion": "phi",
+            "delta_deg": 1.896051016847726
+          },
+          {
+            "residue": 27,
+            "torsion": "psi",
+            "delta_deg": 0.2928871191585489
+          },
+          {
+            "residue": 28,
+            "torsion": "phi",
+            "delta_deg": -0.7252104974769658
+          },
+          {
+            "residue": 28,
+            "torsion": "psi",
+            "delta_deg": -1.990061282786383
+          },
+          {
+            "residue": 29,
+            "torsion": "phi",
+            "delta_deg": -1.8275619978565052
+          },
+          {
+            "residue": 29,
+            "torsion": "psi",
+            "delta_deg": -0.10494534850763641
+          },
+          {
+            "residue": 30,
+            "torsion": "phi",
+            "delta_deg": 0.8978058043765372
+          },
+          {
+            "residue": 30,
+            "torsion": "psi",
+            "delta_deg": 1.999972341702361
+          },
+          {
+            "residue": 31,
+            "torsion": "phi",
+            "delta_deg": 1.742773044855551
+          },
+          {
+            "residue": 31,
+            "torsion": "psi",
+            "delta_deg": -0.0839324244552684
+          },
+          {
+            "residue": 32,
+            "torsion": "phi",
+            "delta_deg": -1.0623936262320681
+          },
+          {
+            "residue": 32,
+            "torsion": "psi",
+            "delta_deg": -1.9920457473790643
+          },
+          {
+            "residue": 33,
+            "torsion": "phi",
+            "delta_deg": -1.6424403862739352
+          },
+          {
+            "residue": 33,
+            "torsion": "psi",
+            "delta_deg": 0.2720616083243409
+          },
+          {
+            "residue": 34,
+            "torsion": "phi",
+            "delta_deg": 1.2175060124962185
+          },
+          {
+            "residue": 34,
+            "torsion": "psi",
+            "delta_deg": 1.9663521967146247
+          },
+          {
+            "residue": 35,
+            "torsion": "phi",
+            "delta_deg": 1.5274588840730134
+          }
+        ],
+        "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+      },
+      "experimental_model_chain_count": 1,
+      "experimental_start_without_backbone_perturbation": false,
+      "structural_independence": "All starts originate from one PDB experiment; perturbed starts are derived conformations, not independent experimental sources",
+      "protonation": {
+        "seed": 40261028,
+        "pH": 7.0,
+        "forcefield": "amber99sbildn.xml",
+        "openmm": "8.3.1",
+        "platform": "Reference",
+        "method": "Modeller.addHydrogens; internal hydrogen-only energy minimization; heavy atoms fixed",
+        "requested_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "actual_variants": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "HIE",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "histidine": "HIE (neutral epsilon-protonated), fixed for all HP35 starts",
+        "terminal_chemistry": "AAQAA: neutral ACE/NH2 (NHE); HP35: free charged NH3+/COO-",
+        "acid_base": "ASP/GLU deprotonated; LYS/ARG protonated at preparation pH 7.0"
+      },
+      "pdb_roundtrip": {
+        "normalized_signature_matches": true,
+        "residue_renames": [],
+        "cap_atoms_after_pdbfile": [],
+        "pdb_coordinate_tolerance_nm": 5.1e-05,
+        "normalization": "PDBFile maps NHE to NH2 and preserves HN1/HN2; rename residue NH2 to NHE before Amber use"
+      },
+      "input_spec": {
+        "builder_version": 2,
+        "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+        "system": "hp35",
+        "start_id": "source_derived_03",
+        "lineage": {
+          "raw_pdb": "raw/1YRF.pdb",
+          "pdb_id": "1YRF",
+          "pdb_title": "CHICKEN VILLIN SUBDOMAIN HP-35, N68H, PH6.7",
+          "model": 1,
+          "chain": "A",
+          "variant": "N68H in villin numbering; N27H in the 35-residue peptide; not wild type",
+          "altloc_rule": "Largest summed heavy-atom occupancy per residue, lexicographic tie; common blank atoms retained",
+          "altloc_choices": [
+            {
+              "residue_id": "42",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "43",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "44",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "45",
+              "insertion_code": " ",
+              "altloc": "B"
+            },
+            {
+              "residue_id": "46",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "47",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "48",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "49",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "50",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "51",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "52",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "53",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "54",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "55",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "56",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "57",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "58",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "59",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "60",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "61",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "62",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "63",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "64",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "65",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "66",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "67",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "68",
+              "insertion_code": " ",
+              "altloc": "A"
+            },
+            {
+              "residue_id": "69",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "70",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "71",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "72",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "73",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "74",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "75",
+              "insertion_code": " ",
+              "altloc": ""
+            },
+            {
+              "residue_id": "76",
+              "insertion_code": " ",
+              "altloc": "A"
+            }
+          ],
+          "terminal_oxt_constructed": false,
+          "terminal_oxt_method": null
+        },
+        "perturbation": {
+          "amplitude_deg": 2.0,
+          "rotations": [
+            {
+              "residue": 1,
+              "torsion": "psi",
+              "delta_deg": -1.9618449688936213
+            },
+            {
+              "residue": 2,
+              "torsion": "phi",
+              "delta_deg": -1.5119173092425182
+            },
+            {
+              "residue": 2,
+              "torsion": "psi",
+              "delta_deg": 0.4810033641436265
+            },
+            {
+              "residue": 3,
+              "torsion": "phi",
+              "delta_deg": 1.3791711661668749
+            },
+            {
+              "residue": 3,
+              "torsion": "psi",
+              "delta_deg": 1.9164189185864546
+            },
+            {
+              "residue": 4,
+              "torsion": "phi",
+              "delta_deg": 1.381668118806953
+            },
+            {
+              "residue": 4,
+              "torsion": "psi",
+              "delta_deg": -0.6619903357426851
+            },
+            {
+              "residue": 5,
+              "torsion": "phi",
+              "delta_deg": -1.5096561692904535
+            },
+            {
+              "residue": 5,
+              "torsion": "psi",
+              "delta_deg": -1.8539004238398649
+            },
+            {
+              "residue": 6,
+              "torsion": "phi",
+              "delta_deg": -1.23909589955687
+            },
+            {
+              "residue": 6,
+              "torsion": "psi",
+              "delta_deg": 0.8370730486625073
+            },
+            {
+              "residue": 7,
+              "torsion": "phi",
+              "delta_deg": 1.626676624581629
+            },
+            {
+              "residue": 7,
+              "torsion": "psi",
+              "delta_deg": 1.7748470839801413
+            },
+            {
+              "residue": 8,
+              "torsion": "phi",
+              "delta_deg": 1.085472245981606
+            },
+            {
+              "residue": 8,
+              "torsion": "psi",
+              "delta_deg": -1.0046899489475065
+            },
+            {
+              "residue": 9,
+              "torsion": "phi",
+              "delta_deg": -1.7291888324552316
+            },
+            {
+              "residue": 9,
+              "torsion": "psi",
+              "delta_deg": -1.679963971789751
+            },
+            {
+              "residue": 10,
+              "torsion": "phi",
+              "delta_deg": -0.9221673197602371
+            },
+            {
+              "residue": 10,
+              "torsion": "psi",
+              "delta_deg": 1.1633460698514015
+            },
+            {
+              "residue": 11,
+              "torsion": "phi",
+              "delta_deg": 1.8162784916588353
+            },
+            {
+              "residue": 11,
+              "torsion": "psi",
+              "delta_deg": 1.5700973449984748
+            },
+            {
+              "residue": 12,
+              "torsion": "phi",
+              "delta_deg": 0.7506376293581493
+            },
+            {
+              "residue": 12,
+              "torsion": "psi",
+              "delta_deg": -1.311626365370816
+            },
+            {
+              "residue": 13,
+              "torsion": "phi",
+              "delta_deg": -1.887168853879865
+            },
+            {
+              "residue": 13,
+              "torsion": "psi",
+              "delta_deg": -1.4462270985530679
+            },
+            {
+              "residue": 14,
+              "torsion": "phi",
+              "delta_deg": -0.5724130395008796
+            },
+            {
+              "residue": 14,
+              "torsion": "psi",
+              "delta_deg": 1.4482083309697977
+            },
+            {
+              "residue": 15,
+              "torsion": "phi",
+              "delta_deg": 1.9412276515249494
+            },
+            {
+              "residue": 15,
+              "torsion": "psi",
+              "delta_deg": 1.309458024983245
+            },
+            {
+              "residue": 16,
+              "torsion": "phi",
+              "delta_deg": 0.38908312638720693
+            },
+            {
+              "residue": 16,
+              "torsion": "psi",
+              "delta_deg": -1.5718737989315776
+            },
+            {
+              "residue": 17,
+              "torsion": "phi",
+              "delta_deg": -1.9779727368829332
+            },
+            {
+              "residue": 17,
+              "torsion": "psi",
+              "delta_deg": -1.1610099608124052
+            },
+            {
+              "residue": 18,
+              "torsion": "phi",
+              "delta_deg": -0.20228300033856925
+            },
+            {
+              "residue": 18,
+              "torsion": "psi",
+              "delta_deg": 1.6815198031354854
+            },
+            {
+              "residue": 19,
+              "torsion": "phi",
+              "delta_deg": 1.9970763823761915
+            },
+            {
+              "residue": 19,
+              "torsion": "psi",
+              "delta_deg": 1.0022069068967132
+            },
+            {
+              "residue": 20,
+              "torsion": "phi",
+              "delta_deg": 0.013678722331925904
+            },
+            {
+              "residue": 20,
+              "torsion": "psi",
+              "delta_deg": -1.7761684163565894
+            },
+            {
+              "residue": 21,
+              "torsion": "psi",
+              "delta_deg": -0.834465219727717
+            },
+            {
+              "residue": 22,
+              "torsion": "phi",
+              "delta_deg": 0.17504755551472798
+            },
+            {
+              "residue": 22,
+              "torsion": "psi",
+              "delta_deg": 1.854975472349681
+            },
+            {
+              "residue": 23,
+              "torsion": "phi",
+              "delta_deg": 1.9818366787054664
+            },
+            {
+              "residue": 23,
+              "torsion": "psi",
+              "delta_deg": 0.6592809790196714
+            },
+            {
+              "residue": 24,
+              "torsion": "phi",
+              "delta_deg": -0.362212592972929
+            },
+            {
+              "residue": 24,
+              "torsion": "psi",
+              "delta_deg": -1.917238094925774
+            },
+            {
+              "residue": 25,
+              "torsion": "phi",
+              "delta_deg": -1.9476292516959446
+            },
+            {
+              "residue": 25,
+              "torsion": "psi",
+              "delta_deg": -0.4782166442494287
+            },
+            {
+              "residue": 26,
+              "torsion": "phi",
+              "delta_deg": 0.5461470744391156
+            },
+            {
+              "residue": 26,
+              "torsion": "psi",
+              "delta_deg": 1.962400966869664
+            },
+            {
+              "residue": 27,
+              "torsion": "phi",
+              "delta_deg": 1.896051016847726
+            },
+            {
+              "residue": 27,
+              "torsion": "psi",
+              "delta_deg": 0.2928871191585489
+            },
+            {
+              "residue": 28,
+              "torsion": "phi",
+              "delta_deg": -0.7252104974769658
+            },
+            {
+              "residue": 28,
+              "torsion": "psi",
+              "delta_deg": -1.990061282786383
+            },
+            {
+              "residue": 29,
+              "torsion": "phi",
+              "delta_deg": -1.8275619978565052
+            },
+            {
+              "residue": 29,
+              "torsion": "psi",
+              "delta_deg": -0.10494534850763641
+            },
+            {
+              "residue": 30,
+              "torsion": "phi",
+              "delta_deg": 0.8978058043765372
+            },
+            {
+              "residue": 30,
+              "torsion": "psi",
+              "delta_deg": 1.999972341702361
+            },
+            {
+              "residue": 31,
+              "torsion": "phi",
+              "delta_deg": 1.742773044855551
+            },
+            {
+              "residue": 31,
+              "torsion": "psi",
+              "delta_deg": -0.0839324244552684
+            },
+            {
+              "residue": 32,
+              "torsion": "phi",
+              "delta_deg": -1.0623936262320681
+            },
+            {
+              "residue": 32,
+              "torsion": "psi",
+              "delta_deg": -1.9920457473790643
+            },
+            {
+              "residue": 33,
+              "torsion": "phi",
+              "delta_deg": -1.6424403862739352
+            },
+            {
+              "residue": 33,
+              "torsion": "psi",
+              "delta_deg": 0.2720616083243409
+            },
+            {
+              "residue": 34,
+              "torsion": "phi",
+              "delta_deg": 1.2175060124962185
+            },
+            {
+              "residue": 34,
+              "torsion": "psi",
+              "delta_deg": 1.9663521967146247
+            },
+            {
+              "residue": 35,
+              "torsion": "phi",
+              "delta_deg": 1.5274588840730134
+            }
+          ],
+          "method": "Deterministic small backbone bond rotations, fixed sine prescription; phi of PRO and undefined terminal torsions excluded; no dynamics or output-based selection"
+        },
+        "hydrogen_seed": 40261028
+      },
+      "code_commit": "68e126700b89425d5ab1469c7d59fef8369efb84"
+    }
+  },
   "tasks": [
     {
       "task_id": 0,
@@ -65,7 +5079,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 0,
@@ -89,7 +5102,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 1,
@@ -113,7 +5125,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -137,7 +5148,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 2,
@@ -161,7 +5171,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 3,
@@ -185,7 +5194,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -209,7 +5217,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 4,
@@ -233,7 +5240,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 5,
@@ -257,7 +5263,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -281,7 +5286,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 0,
@@ -305,7 +5309,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 1,
@@ -329,7 +5332,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -353,7 +5355,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 6,
@@ -377,7 +5378,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 7,
@@ -401,7 +5401,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/low_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -425,7 +5424,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 8,
@@ -449,7 +5447,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 9,
@@ -473,7 +5470,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/middle_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -497,7 +5493,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 10,
@@ -521,7 +5516,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 11,
@@ -545,7 +5539,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/high_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -569,7 +5562,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 2,
@@ -593,7 +5585,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "inherited16",
         "source_task_id": 3,
@@ -617,7 +5608,6 @@
         "ACE",
         "NME"
       ],
-      "source_metadata": "starts/fs/new_source_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -641,7 +5631,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -665,7 +5654,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -689,7 +5677,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -713,7 +5700,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -737,7 +5723,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -761,7 +5746,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -785,7 +5769,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -809,7 +5792,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -833,7 +5815,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -857,7 +5838,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -881,7 +5861,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -905,7 +5884,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -929,7 +5907,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -953,7 +5930,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -977,7 +5953,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/right_helix/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1001,7 +5976,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1025,7 +5999,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1049,7 +6022,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/extended/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1073,7 +6045,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1097,7 +6068,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1121,7 +6091,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1145,7 +6114,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1169,7 +6137,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1193,7 +6160,6 @@
         "ACE",
         "NHE"
       ],
-      "source_metadata": "starts/aaqaa/central_bend/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1214,7 +6180,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1235,7 +6200,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1256,7 +6220,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1277,7 +6240,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1298,7 +6260,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1319,7 +6280,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1340,7 +6300,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1361,7 +6320,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1382,7 +6340,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1403,7 +6360,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1424,7 +6380,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1445,7 +6400,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1466,7 +6420,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1487,7 +6440,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1508,7 +6460,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_00/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1529,7 +6480,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1550,7 +6500,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1571,7 +6520,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_01/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1592,7 +6540,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1613,7 +6560,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1634,7 +6580,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_02/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1655,7 +6600,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1676,7 +6620,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
@@ -1697,7 +6640,6 @@
       "n_residues": 35,
       "protein_atom_count": 582,
       "caps": [],
-      "source_metadata": "starts/hp35/source_derived_03/source.json",
       "published_lineage": {
         "kind": "fresh",
         "source_task_id": null,
