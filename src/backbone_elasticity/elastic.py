@@ -1,8 +1,3 @@
-"""Conditional circular elastic models, with densities relative to dτ.
-
-Raw beta order is a0,b0,c0,d0,a1,b1,c2,d2. The last two terms use
-x_left*x_right for linear8 and x_right**2 for anisotropic models.
-"""
 from __future__ import annotations
 
 import numpy as np

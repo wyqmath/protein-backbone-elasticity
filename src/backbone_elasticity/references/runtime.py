@@ -1,4 +1,3 @@
-"""Build the CPU C++ bridges against BackboneDBN 0.24 on Linux/WSL/POSIX."""
 import argparse
 import json
 import os
@@ -77,7 +76,7 @@ def build_native(source, build, output, *, jobs=1, compiler="g++", fortran="gfor
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Build native reference-model samplers.')
     parser.add_argument("--source", type=Path, default=source_directory())
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

@@ -1,4 +1,3 @@
-"""Array-only CPU comparisons: continuous FB5 density and common 36-bin losses."""
 from __future__ import annotations
 from collections import OrderedDict
 from copy import deepcopy

@@ -1,4 +1,3 @@
-"""Acquire only official reference parameters and BackboneDBN source; no trajectories."""
 from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
@@ -90,7 +89,6 @@ def acquire(args):
                 raise ValueError("Expected complete published 55-state Torus parameters from version 0.23")
             with targets["torus"].open("xb") as out, parameters.open("rb") as inp:
                 shutil.copyfileobj(inp, out, length=65536)
-            # Retain the source release and every upstream notice without selecting a new license.
             archives = cache / "archives"
             archives.mkdir(exist_ok=True)
             archive_copy = archives / "backboneDBN-0.23.tar.gz"
@@ -112,7 +110,6 @@ def acquire(args):
             shutil.copytree(unpacked, targets["library"])
             receipt["files"]["backboneDBN-0.24"] = {"source_url": UPSTREAM.format(version="0.24"),
                                                     "identity": "original_0.24_source_unmodified"}
-    # Separate receipts retain earlier setup records when acquisitions are split.
     name = "source_receipt_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
     (cache / name).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"data_directory": str(data), "source_directory": str(targets["library"]),
@@ -120,7 +117,7 @@ def acquire(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Download reference-model parameters and BackboneDBN source.')
     parser.add_argument("--only", choices=("all", "fb5", "torus", "library"), default="all")
     parser.add_argument("--cache-dir", type=Path, default=default_cache())
     parser.add_argument("--data-dir", type=Path)

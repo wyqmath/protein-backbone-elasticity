@@ -1,5 +1,3 @@
-"""Frozen ATLAS coefficients; angles are turns divided by pi and radians."""
-
 import copy
 import json
 from importlib.resources import files

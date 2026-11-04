@@ -1,4 +1,3 @@
-"""Geometry conventions, chirality, units, and original-kernel regressions."""
 import ast
 import importlib.util
 import os

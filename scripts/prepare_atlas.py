@@ -1,5 +1,3 @@
-"""Extract and sample the fixed ATLAS train or test cohort."""
-
 import argparse
 from pathlib import Path
 
@@ -9,7 +7,7 @@ from backbone_elasticity.atlas import cohort, extract_chain, sample_features
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Prepare features from the ATLAS training or test cohort.')
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=("train", "test"), default="test")

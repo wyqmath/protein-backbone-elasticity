@@ -1,9 +1,3 @@
-"""Open-chain Ising pair priors and analytic first derivatives.
-
-State axes are (-1,+1); parameter columns follow ALPHABET, then J.
-A four-Cα window j0 uses states (j0+1,j0+2) in its complete sequence.
-Unknown residues have zero field.
-"""
 from __future__ import annotations
 
 ALPHABET = 'ACDEFGHIKLMNPQRSTVWY'

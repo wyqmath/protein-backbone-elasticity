@@ -1,4 +1,3 @@
-"""Four-Cα Frenet geometry; bends/pi, signed torsions in radians, distances in Å."""
 from __future__ import annotations
 
 import numpy as np

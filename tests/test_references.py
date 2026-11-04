@@ -1,4 +1,3 @@
-"""Numerical tests: main runs these in an approved existing compute allocation."""
 import itertools
 import os
 from pathlib import Path

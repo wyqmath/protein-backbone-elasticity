@@ -1,10 +1,3 @@
-"""Portable OpenMM worker; coordinates nm, time ps, energies kJ/mol.
-
-Preserves the original physical protocol, ordered full-H inputs, transactional
-chunk commits and native checkpoint/RNG restoration. Partial directories remain
-uncredited; each report boundary is 10 ps and each production chunk at most 1 ns.
-"""
-
 import argparse
 import datetime as dt
 import json
@@ -952,7 +945,7 @@ def main(argv=None):
     for name in ('SIGTERM', 'SIGINT', 'SIGUSR1'):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), request_stop)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Run an OpenMM simulation from a task manifest.')
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--task", type=int, required=True)
     parser.add_argument("--mode", choices=("pilot", "run"), default="run")

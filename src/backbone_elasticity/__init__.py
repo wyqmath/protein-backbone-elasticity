@@ -1,5 +1,3 @@
-"""Conditional torsion statistics of protein backbones."""
-
 from .parameters import available_models, load_model
 
 __version__ = "0.1.0"

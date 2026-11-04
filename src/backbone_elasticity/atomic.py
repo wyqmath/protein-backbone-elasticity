@@ -1,9 +1,3 @@
-"""Atomic API: backbone_plan, phi_psi, hydrogen_bonds, bend_match, material_angle.
-
-Coordinates/distances are nm; angles radians. Occupancy: H--O < 0.25 nm and
-N--H--O > 120 degrees, without periodic wrapping. Material moments describe the
-projected CA-to-N orientation; torsion moments describe CA shape separately.
-"""
 from collections import defaultdict
 import numpy as np
 

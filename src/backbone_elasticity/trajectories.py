@@ -1,9 +1,3 @@
-"""Streaming API for the Zenodo protein-only NPZ archives.
-
-Coordinates are float32 nm; both stored clocks are ps. Selection uses the
-production clock, never the absolute clock that includes equilibration. Stride
-uses original global frame indices and continues across chunks.
-"""
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json

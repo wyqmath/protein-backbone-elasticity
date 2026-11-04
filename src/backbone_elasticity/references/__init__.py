@@ -1,4 +1,3 @@
-"""CPU reference methods; published data and native runtime are explicit opt-ins."""
 from importlib import import_module
 
 __all__ = ["fb5", "torus", "lifson_roig", "runtime", "evaluation"]

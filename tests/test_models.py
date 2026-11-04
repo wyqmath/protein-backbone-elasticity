@@ -1,4 +1,3 @@
-"""Numerical regressions against frozen coefficients and independent integrals."""
 import importlib.util
 from importlib.resources import files
 import itertools

@@ -1,5 +1,3 @@
-"""Command-line access to frozen models and trajectory analysis."""
-
 import argparse
 import csv
 import json
@@ -137,7 +135,7 @@ def _summaries(data, answer):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Predict and evaluate protein backbone torsion distributions.')
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("models", help="List frozen model names")
     trajectory = sub.add_parser("score-trajectory", help="Score a saved protein trajectory")

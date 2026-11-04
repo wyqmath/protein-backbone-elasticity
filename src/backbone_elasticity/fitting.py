@@ -1,4 +1,3 @@
-"""Weighted elastic likelihood fits; fixed coefficient-function penalty λ=1e-4."""
 from __future__ import annotations
 
 import time

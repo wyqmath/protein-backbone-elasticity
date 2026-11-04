@@ -1,13 +1,3 @@
-"""Fixed-parameter conditional scores for all eligible internal four-CA windows.
-
-API: analyze_trajectory(source, fits, *, data_root, output, stride, order, device).
-Fits are supplied unchanged to elastic.predict; no fitting or scale estimation
-occurs here. A row is one model and one trajectory/window (plus an all-window
-row). Every valid window/report contributes its original report-interval overlap
-in ns. Thus pooled windows have equal time exposure, and directional circular
-moments are summed jointly before division by half-circle mass. Repeats are never
-silently combined. At stride > 1 exposure describes retained reports only.
-"""
 import csv
 import json
 from pathlib import Path

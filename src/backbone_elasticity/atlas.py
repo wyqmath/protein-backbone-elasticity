@@ -1,5 +1,3 @@
-"""ATLAS feature extraction and repeat/window/time-balanced sampling."""
-
 import csv
 import json
 from importlib.resources import files

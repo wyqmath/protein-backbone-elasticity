@@ -1,4 +1,3 @@
-"""Download selected public trajectory ZIPs; defaults to metadata listing only."""
 import argparse
 import hashlib
 import json
@@ -65,7 +64,7 @@ def fetch(data_root, *, names=(), download_all=False, overwrite=False):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='List or download Zenodo trajectory archives.')
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--name", action="append", default=[])
     parser.add_argument("--all", action="store_true", dest="download_all")

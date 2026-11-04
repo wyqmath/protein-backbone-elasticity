@@ -1,4 +1,3 @@
-"""Reference data discovery; importing never creates files or downloads data."""
 import os
 from pathlib import Path
 

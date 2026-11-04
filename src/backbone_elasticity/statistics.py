@@ -1,5 +1,3 @@
-"""Weighted angular scores and sequence-group resampling."""
-
 import numpy as np
 
 

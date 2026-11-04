@@ -1,4 +1,3 @@
-"""Configure a fresh run or resume its native checkpoint; never submits jobs."""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +7,7 @@ import runner
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Start a new simulation or resume an existing run.')
     parser.add_argument("--protocol", type=Path, default=Path(__file__).with_name("protocol.json"))
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--task", type=int, required=True)
