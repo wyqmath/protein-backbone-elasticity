@@ -79,7 +79,7 @@ def acquire(args):
             else:
                 download(FB5_URL, downloaded)
             xml = ET.parse(downloaded).getroot()
-            if xml.findtext("Size") != "75" or xml.find("FB5_Emission") is None:
+            if (xml.findtext("Size") or "").strip() != "75" or xml.find("FB5_Emission") is None:
                 raise ValueError("FB5 download is not the 75-state Dataset S1 XML")
             with targets["fb5"].open("xb") as out, downloaded.open("rb") as inp:
                 shutil.copyfileobj(inp, out, length=65536)
