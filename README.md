@@ -1,8 +1,10 @@
 # Protein Backbone Elasticity
 
-Code for protein backbone elastic models, trajectory analysis and comparisons with FB5-HMM, TorusDBN and Lifson–Roig. The 72 trajectories are available on [Zenodo](https://doi.org/10.5281/zenodo.23895045).
+Protein conformational dynamics contributes to molecular recognition, catalysis and regulation through changes in structural states. This project connects the geometry of the protein backbone with a statistical description of the conformations sampled during these fluctuations. An elastic model relates the bending of adjacent backbone segments to the distribution of torsion using four consecutive alpha-carbon (Cα) atoms. A two-state extension represents different elastic environments and improves predictions of torsional distributions and helical populations. We test the models on protein trajectories from the ATLAS database and apply fixed parameters to 72 molecular dynamics trajectories of the Fs and (AAQAA)₃ peptides and the HP35 miniprotein, spanning different starting conformations and force fields. Comparisons with established backbone models assess predictive performance, while atomic analyses associate different torsional arrangements at similar backbone bends with differences in hydrogen bonding and local atomic structure. The 72 trajectories are available on [Zenodo](https://doi.org/10.5281/zenodo.23895045).
 
-All code and its packaged input data are in `backbone_elasticity/`. The elastic-model parameters are in `parameters.py`, the fitted Lifson–Roig parameters are in `references/lifson_roig.py`, and the default simulation settings are in `simulation/run.py`. The `data/` directory contains the ATLAS chain lists, training features and starting structures. Tests are in `tests/`.
+![Protein backbone geometry and neighboring bends](figures/figure1.jpg)
+
+*Four Cα atoms define the local backbone geometry used by the elastic model.*
 
 ## Install
 
