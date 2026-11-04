@@ -2,7 +2,7 @@
 
 Code for protein backbone elastic models, trajectory analysis and comparisons with FB5-HMM, TorusDBN and Lifson–Roig. The 72 trajectories are available on [Zenodo](https://doi.org/10.5281/zenodo.23895045).
 
-All code and its packaged input data are in `backbone_elasticity/`. The `data/` directory contains the fitted parameters, ATLAS chain lists, training features and simulation inputs. Tests are in `tests/`.
+All code and its packaged input data are in `backbone_elasticity/`. The elastic-model parameters are in `parameters.py`, the fitted Lifson–Roig parameters are in `references/lifson_roig.py`, and the default simulation settings are in `simulation/run.py`. The `data/` directory contains the ATLAS chain lists, training features and starting structures. Tests are in `tests/`.
 
 ## Install
 

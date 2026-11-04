@@ -124,6 +124,75 @@ def test_saved_lr_fitted_weights(tmp_path):
     assert loaded.metadata == model.metadata and loaded_diagnostics == diagnostics
 
 
+def test_lr_embedded_fitted_defaults_are_independent(monkeypatch):
+    def unexpected_archive_read(*args, **kwargs):
+        pytest.fail("Default fitted LR weights must not read an archive")
+
+    monkeypatch.setattr(lr.np, "load", unexpected_archive_read)
+    first, first_diagnostics = lr.load_fitted(None)
+    second, second_diagnostics = lr.load_fitted()
+    assert first is not second
+    for name in ("log_v", "log_w"):
+        a, b = getattr(first, name), getattr(second, name)
+        assert a.dtype == b.dtype == np.dtype("float64")
+        assert_array_equal(a.view(np.uint64), b.view(np.uint64))
+        assert not np.shares_memory(a, b)
+
+    def assert_independent(a, b):
+        assert type(a) is type(b) and a == b
+        if isinstance(a, (dict, list)):
+            assert a is not b
+            pairs = ((a[k], b[k]) for k in a) if isinstance(a, dict) else zip(a, b)
+            for left, right in pairs:
+                assert_independent(left, right)
+
+    assert_independent(first.metadata, second.metadata)
+    assert_independent(first_diagnostics, second_diagnostics)
+    first.log_v[:] = 0
+    first.log_w[:] = 0
+    first.metadata["training_protein_ids"].clear()
+    first.metadata["classification_bounds_deg"][0][0] = 0
+    first_diagnostics["converged"] = False
+    third, third_diagnostics = lr.load_fitted()
+    assert_array_equal(third.log_v.view(np.uint64), second.log_v.view(np.uint64))
+    assert_array_equal(third.log_w.view(np.uint64), second.log_w.view(np.uint64))
+    assert third.metadata == second.metadata
+    assert third_diagnostics == second_diagnostics
+
+
+def test_lr_embedded_fitted_external_roundtrip(tmp_path):
+    model, diagnostics = lr.load_fitted()
+    path = tmp_path / "fitted.npz"
+    lr.save_parameters(model, path, diagnostics=diagnostics)
+    loaded, loaded_diagnostics = lr.load_fitted(path)
+    assert_array_equal(loaded.log_v.view(np.uint64), model.log_v.view(np.uint64))
+    assert_array_equal(loaded.log_w.view(np.uint64), model.log_w.view(np.uint64))
+    assert loaded.mode == model.mode
+    assert loaded.metadata == model.metadata and loaded_diagnostics == diagnostics
+
+
+@pytest.mark.parametrize("target,key,value,message", [
+    ("envelope", "schema", "unknown", "incompatible"),
+    ("envelope", "amino_acids", "unknown", "incompatible"),
+    ("model_metadata", "origin", "published_illustrative", "expected fitted"),
+    ("model_metadata", "converged", False, "not converged"),
+    ("diagnostics", "converged", False, "not converged"),
+])
+def test_lr_external_fitted_validation(tmp_path, target, key, value, message):
+    import json
+    model, diagnostics = lr.load_fitted()
+    path = tmp_path / "invalid.npz"
+    lr.save_parameters(model, path, diagnostics=diagnostics)
+    with np.load(path, allow_pickle=False) as archive:
+        arrays = {name: archive[name].copy() for name in archive.files}
+    metadata = json.loads(arrays["metadata_json"].item())
+    (metadata if target == "envelope" else metadata[target])[key] = value
+    arrays["metadata_json"] = np.array(json.dumps(metadata))
+    np.savez_compressed(path, **arrays)
+    with pytest.raises(ValueError, match=message):
+        lr.load_fitted(path)
+
+
 def test_lr_example_and_unfinished_fit_are_not_fitted_defaults(tmp_path):
     example = lr.load_doig_example()
     assert example.metadata["origin"] == "published_illustrative"

@@ -1,5 +1,6 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,67 @@ AMINO_ACIDS = 'ACDEFGHIKLMNPQRSTVWY'
 SCHEMA = 'standard-residue-lifson-roig/v1'
 REFERENCE_BOUNDS_DEG = ((-90.0, -30.0), (-77.0, -17.0))
 PAIRS = ((0, 0), (0, 1), (1, 0), (1, 1))
+
+_FITTED_LOG_V = (-1.7945396877022612, -2.6949211247628986, -2.1851388688366074, -1.7182679671233814,
+ -2.454342555834974, -3.1519068728007196, -2.49947692900934, -2.3130369682882947,
+ -1.9905540979528256, -2.0235505394948152, -2.1014593769730134, -2.607412171432745,
+ -1.9291630531296822, -1.9741790850855176, -1.988933375231804, -2.3153423686841323,
+ -2.489039793219591, -2.616915580266376, -2.3766091609105024, -2.6290942387759255)
+_FITTED_LOG_W = (0.6379689502508286, -0.08493694142301147, -0.3188373970817774, 0.43533248205615327,
+ 0.11082056804172352, -1.2241325410556363, -0.25069588725448855, 0.3734113401643485,
+ 0.22564662292465237, 0.6614705786528522, 0.365658110129082, -0.4236744373076431,
+ -1.8063352163546655, 0.4698019688696519, 0.401411761116773, -0.34932409077342697,
+ -0.30911099925237656, -0.037689869929489715, 0.28396278905891614, -0.14536544529546877)
+_FITTED_METADATA = {'schema': 'standard-residue-lifson-roig/v1',
+ 'mode': 'residue_type',
+ 'amino_acids': 'ACDEFGHIKLMNPQRSTVWY',
+ 'model_metadata': {'origin': 'train194_adaptation',
+                    'converged': True,
+                    'training_protein_ids': ['1ab1_A', '1ail_A', '1aol_A', '1bxy_A', '1bxy_B',
+                                             '1ctf_A', '1d3y_A', '1d3y_B', '1dfu_P', '1dtd_B',
+                                             '1ef1_C', '1ef1_D', '1egw_B', '1egw_C', '1f3u_E',
+                                             '1f3u_G', '1f5n_A', '1fk5_A', '1fs1_A', '1fs1_C',
+                                             '1gnt_A', '1h02_B', '1hc9_B', '1hoe_A', '1i2t_A',
+                                             '1ifg_A', '1ig0_B', '1ijt_A', '1io1_A', '1jif_A',
+                                             '1jo0_A', '1k5n_A', '1k8k_E', '1kgq_A', '1l2p_A',
+                                             '1l9l_A', '1lln_A', '1n8o_E', '1o75_A', '1oao_C',
+                                             '1ojh_C', '1ojh_D', '1ok0_A', '1qgi_A', '1qhv_A',
+                                             '1qnx_A', '1qw2_A', '1rm6_B', '1s9r_A', '1t7v_A',
+                                             '1u55_A', '1uwk_B', '1ux6_A', '1v1h_C', '1wd5_A',
+                                             '1wui_L', '1wui_S', '1yib_A', '1yqw_B', '1yqw_Q',
+                                             '2b0a_A', '2cxi_A', '2cxi_B', '2e5y_B', '2f60_K',
+                                             '2f6e_A', '2fb5_A', '2fb5_B', '2gqt_A', '2hu9_A',
+                                             '2hu9_B', '2igi_A', '2in8_A', '2jlq_A', '2op6_A',
+                                             '2osa_A', '2ovj_A', '2p9x_A', '2p9x_D', '2pag_A',
+                                             '2po4_A', '2qp2_A', '2qsa_A', '2rbk_A', '2xqu_A',
+                                             '2y20_A', '2yxn_A', '2z0a_B', '2z4u_A', '2zzd_E',
+                                             '3bec_A', '3bk5_A', '3bpj_B', '3bpj_C', '3bzl_D',
+                                             '3dff_A', '3dha_A', '3djl_A', '3dqy_A', '3e9v_A',
+                                             '3ebh_A', '3ehg_A', '3emi_A', '3f4m_A', '3fpu_A',
+                                             '3fyb_A', '3g28_A', '3gqh_A', '3gwi_A', '3hvv_A',
+                                             '3im1_A', '3kby_A', '3kby_B', '3kz5_B', '3kz5_E',
+                                             '3l9a_X', '3lkt_Q', '3lui_B', '3ni2_A', '3nrw_A',
+                                             '3o6p_A', '3tdt_A', '3ti2_A', '3u7t_A', '3vjz_A',
+                                             '3wur_B', '3wwh_A', '4b6i_D', '4bt9_A', '4bt9_B',
+                                             '4dlh_B', '4dol_A', '4eo1_A', '4geh_A', '4geh_C',
+                                             '4ke2_B', '4ke2_C', '4mmj_A', '4n67_A', '4ndt_A',
+                                             '4oxw_A', '4p3x_A', '4qmd_A', '4qmd_B', '4s39_A',
+                                             '4v1g_B', '4wrp_A', '4wrp_B', '4wzg_A', '4xb6_C',
+                                             '4xb6_D', '4xb6_E', '4xb6_F', '4xb6_H', '4za9_A',
+                                             '4zac_D', '4zds_A', '4zds_B', '5a0d_B', '5b42_A',
+                                             '5eqz_A', '5exe_C', '5fbf_A', '5g5g_B', '5hkq_I',
+                                             '5jbg_A', '5jx1_A', '5kts_A', '5muy_A', '5muy_B',
+                                             '5nir_A', '5ori_A', '5osw_A', '5wvo_C', '5y4z_A',
+                                             '5z42_A', '6e33_A', '6mdw_A', '6mdx_A', '6mi3_B',
+                                             '6o19_A', '6ono_C', '6onu_C', '6sup_A', '6vjg_A',
+                                             '6yud_B', '7asg_A', '7ned_A', '7rm7_A', '7s58_D',
+                                             '7snb_A', '7ubj_A', '7ubk_B', '7zkk_B'],
+                    'classification_bounds_deg': [[-90.0, -30.0], [-77.0, -17.0]]},
+ 'diagnostics': {'converged': True,
+                 'objective': 52.14000042334586,
+                 'message': 'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL',
+                 'iterations': 32},
+ 'fit_chains': 194}
 
 def _sequence(sequence):
     if not isinstance(sequence, str) or not sequence or set(sequence) - set(AMINO_ACIDS):
@@ -614,9 +676,15 @@ def load_published(name='doig1994_figure2_reference'):
     return load_doig_example(name)
 
 def load_fitted(path=None):
-    """Load a converged fitted LR NPZ, retaining its training identity and diagnostics."""
-    path = Path(path) if path is not None else Path(__file__).parent.parent / 'data/lifson_roig_fitted.npz'
-    model, diagnostics = load_parameters(path)
+    """Load embedded or external fitted LR weights with their training diagnostics."""
+    if path is None:
+        meta = deepcopy(_FITTED_METADATA)
+        if meta['schema'] != SCHEMA or meta['amino_acids'] != AMINO_ACIDS:
+            raise ValueError('incompatible LR parameter schema')
+        model = LRModel(_FITTED_LOG_V, _FITTED_LOG_W, meta['mode'], meta['model_metadata'])
+        diagnostics = meta['diagnostics']
+    else:
+        model, diagnostics = load_parameters(path)
     if model.metadata.get('origin') not in ('fitted', 'train194_adaptation'):
         raise ValueError('expected fitted LR weights, not illustrative or unspecified parameters')
     if not model.metadata.get('converged') or diagnostics.get('converged') is False:

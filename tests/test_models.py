@@ -1,5 +1,4 @@
 import importlib.util
-from importlib.resources import files
 import itertools
 import json
 import os
@@ -11,13 +10,78 @@ import pytest
 from scipy.integrate import quad
 from scipy.special import logsumexp
 
-from backbone_elasticity import elastic, fitting, two_state
+from backbone_elasticity import available_models, elastic, fitting, load_model, two_state
 from backbone_elasticity.sequence_prior import ALPHABET, IsingPairs
 
 
 @pytest.fixture(scope='module')
 def models():
-    return json.loads(files('backbone_elasticity').joinpath('data/models.json').read_text(encoding='utf-8'))
+    return {kind: load_model(name) for name, kind in available_models().items()}
+
+
+@pytest.mark.parametrize(('name', 'kind', 'count'), [
+    ('no-curvature', 'local4', 4),
+    ('single-state', 'product6', 6),
+    ('curvature-sum', 'sum6', 6),
+    ('minimum-curvature', 'min6', 6),
+    ('linear-shape', 'linear8', 8),
+    ('anisotropic-free', 'aniso8_free', 8),
+    ('anisotropic', 'aniso8_psd', 8),
+    ('two-state', 'state2_local', 20),
+    ('two-state-sequence', 'state2_chain', 40),
+])
+def test_public_fitted_model_loading(name, kind, count):
+    fitted = load_model(name)
+    assert available_models()[name] == kind
+    assert fitted == load_model(kind)
+    assert fitted['model'] == kind
+    assert fitted['parameter_count'] == count
+    assert fitted['training_count'] == 9894
+    assert len(fitted['raw'] if 'raw' in fitted else fitted['beta']) == count
+    if name == 'two-state':
+        assert load_model() == fitted
+
+    original = load_model(kind)
+    vector = 'raw' if 'raw' in fitted else 'beta'
+    matrix = 'component_beta' if 'component_beta' in fitted else 'gram'
+    fitted[vector][0] += 1.
+    fitted[matrix][0][0] += 1.
+    fitted['model'] = 'changed'
+    assert load_model(name) == original
+    assert load_model(kind) == original
+
+
+def test_available_models_returns_copy():
+    original = available_models()
+    changed = available_models()
+    changed.clear()
+    assert available_models() == original
+
+
+@pytest.mark.parametrize('as_string', [False, True])
+def test_custom_parameter_file(tmp_path, as_string):
+    fitted = {'model': 'product6', 'beta': [1., -2., 3., -4., 5., -6.],
+              'metadata': {'values': [[1, 2], [3, 4]], 'enabled': True, 'optional': None}}
+    path = tmp_path / 'custom.json'
+    path.write_text(json.dumps(fitted), encoding='utf-8')
+    argument = str(path) if as_string else path
+    loaded = load_model(argument)
+    assert loaded == fitted
+    loaded['metadata']['values'][0][0] = 99
+    assert load_model(argument) == fitted
+
+
+@pytest.mark.parametrize('payload', [[], {'beta': [1., 2.]}])
+def test_custom_parameter_file_requires_fitted_model(tmp_path, payload):
+    path = tmp_path / 'invalid.json'
+    path.write_text(json.dumps(payload), encoding='utf-8')
+    with pytest.raises(ValueError, match='must contain one fitted model'):
+        load_model(path)
+
+
+def test_unknown_model_or_parameter_file(tmp_path):
+    with pytest.raises(ValueError, match='Unknown model or parameter file'):
+        load_model(tmp_path / 'missing.json')
 
 
 def enumerate_prior(sequence, j0, fields, coupling):
