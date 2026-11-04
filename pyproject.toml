@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protein-backbone-elasticity"
+version = "0.1.0"
+description = "Conditional torsion statistics from discrete protein backbone elasticity"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Yiquan Wang"}, {name = "Mingyu Bian"}, {name = "Jiayuan Ma"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+fit = ["torch>=2.2"]
+md = ["openmm==8.3.1", "mdtraj>=1.10"]
+test = ["pytest>=7"]
+
+[project.scripts]
+backbone-elasticity = "backbone_elasticity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+backbone_elasticity = ["data/*.json", "data/*.csv", "data/*.npz"]
+"backbone_elasticity.references" = ["*.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

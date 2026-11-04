@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite this software and the associated molecular dynamics dataset.
+title: Protein Backbone Elasticity
+type: software
+version: 0.1.0
+authors:
+  - family-names: Wang
+    given-names: Yiquan
+  - family-names: Bian
+    given-names: Mingyu
+  - family-names: Ma
+    given-names: Jiayuan
+repository-code: https://github.com/wyqmath/protein-backbone-elasticity
+references:
+  - type: data
+    title: Molecular Dynamics Trajectories of Fs, (AAQAA)3 and HP35
+    doi: 10.5281/zenodo.23895045
+    authors:
+      - family-names: Wang
+        given-names: Yiquan
+      - family-names: Bian
+        given-names: Mingyu
+      - family-names: Ma
+        given-names: Jiayuan
+    year: 2026

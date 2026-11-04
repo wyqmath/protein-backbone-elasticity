@@ -1,0 +1,205 @@
+"""Command-line access to frozen models and trajectory analysis."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+
+from .parameters import available_models, load_model
+
+
+def _plain(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, dict):
+        return {str(k): _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    return value
+
+
+def _features(path):
+    path = Path(path)
+    if path.suffix.lower() == ".npz":
+        with np.load(path, allow_pickle=False) as saved:
+            data = {key: saved[key] for key in saved.files}
+    else:
+        with path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        if not rows:
+            raise ValueError("The input table is empty")
+        data = {}
+        for key in rows[0]:
+            values = [row[key] for row in rows]
+            if key in ("sequence", "protein_id", "group", "sequence_group"):
+                data[key] = np.asarray(values, dtype=str)
+            elif key in ("window_index", "j0", "replica", "source_frame"):
+                data[key] = np.asarray(values, dtype=np.int64)
+            else:
+                data[key] = np.asarray(values, dtype=float)
+    for key in ("x_left", "x_right"):
+        if key not in data:
+            raise ValueError("The input requires x_left and x_right columns")
+    count = len(data["x_left"])
+    if not count or np.asarray(data["x_left"]).ndim != 1 or data["x_right"].shape != (count,):
+        raise ValueError("Bending inputs must be nonempty aligned vectors")
+    return data
+
+
+def _write_json(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(_plain(data), stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def _predict(fitted, data, order, sequence, device):
+    from .elastic import predict
+
+    count = len(data["x_left"])
+    is_sequence = fitted["model"] == "state2_chain"
+    sequences = data.get("sequence")
+    if sequence:
+        sequences = np.full(count, sequence)
+    if is_sequence and sequences is None:
+        raise ValueError("The sequence model requires full sequence and window_index")
+    indices = data.get("j0", data.get("window_index"))
+    if is_sequence and indices is None:
+        raise ValueError("The sequence model requires zero-based window_index")
+    groups = np.unique(sequences) if is_sequence else [None]
+    result = {}
+    for full_sequence in groups:
+        selected = np.ones(count, bool) if full_sequence is None else sequences == full_sequence
+        answer = predict(
+            fitted, data["x_left"][selected], data["x_right"][selected],
+            order=order, tau=None if "tau" not in data else data["tau"][selected],
+            sequence=None if full_sequence is None else str(full_sequence),
+            window_index=None if indices is None else indices[selected], device=device,
+        )
+        for key, value in answer.items():
+            if value is None:
+                continue
+            value = np.asarray(value)
+            if key == "grid":
+                result[key] = value
+            else:
+                if key not in result:
+                    result[key] = np.empty((count,) + value.shape[1:], dtype=value.dtype)
+                result[key][selected] = value
+    result["p_negative"] = result["mass"][:, result["grid"] < 0].sum(axis=1)
+    return result
+
+
+def _summaries(data, answer):
+    from .statistics import group_means, summarize
+
+    if "tau" not in data or "nll" not in answer:
+        raise ValueError("Evaluation requires observed tau in radians")
+    pnegative = answer["p_negative"]
+    negative = np.asarray(data["tau"]) < 0
+    direction = -np.log(np.maximum(np.where(negative, pnegative, 1 - pnegative), np.finfo(float).tiny))
+    values = {
+        "negative_log_density": answer["nll"],
+        "direction_loss": direction,
+        "within_direction_loss": answer["nll"] - direction,
+        "observed_negative": negative.astype(float),
+        "predicted_negative": pnegative,
+    }
+    if "lengths" in data:
+        from .geometry import helix_mask
+
+        mask = helix_mask(
+            np.asarray(data["lengths"])[:, None, :],
+            data["x_left"][:, None], data["x_right"][:, None], answer["grid"][None, :],
+        )
+        values["predicted_helix"] = np.sum(answer["mass"] * mask, axis=1)
+        observed = data.get("h", data.get("helix"))
+        if observed is not None:
+            values["observed_helix"] = np.asarray(observed, float)
+    weight = data.get("weight")
+    result = {"observations": len(data["tau"]), "row_weighted": summarize(values, weight)}
+    if "protein_id" in data:
+        per_chain = group_means(values, data["protein_id"], weight)
+        result["per_chain"] = per_chain
+        result["chain_equal"] = {
+            key: float(np.mean([row[key] for row in per_chain.values()])) for key in values
+        }
+        if "observed_helix" in values:
+            result["chain_equal"]["helix_fraction_mae"] = float(np.mean([
+                abs(row["predicted_helix"] - row["observed_helix"]) for row in per_chain.values()
+            ]))
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("models", help="List frozen model names")
+    trajectory = sub.add_parser("score-trajectory", help="Score a saved protein trajectory")
+    trajectory.add_argument("input", type=Path)
+    trajectory.add_argument("--model", action="append")
+    trajectory.add_argument("--output", type=Path, required=True)
+    trajectory.add_argument("--stride", type=int, default=10)
+    trajectory.add_argument("--start-ns", type=float, default=5.0)
+    trajectory.add_argument("--stop-ns", type=float, default=500.0)
+    trajectory.add_argument("--order", type=int, default=1024)
+    trajectory.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    for command in ("predict", "evaluate", "fit"):
+        option = sub.add_parser(command)
+        option.add_argument("input", type=Path)
+        option.add_argument("--model", default="two-state")
+        option.add_argument("--output", type=Path, required=True)
+        option.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+        if command != "fit":
+            option.add_argument("--order", type=int, default=1024)
+            option.add_argument("--sequence")
+        else:
+            option.add_argument("--maxiter", type=int, default=500)
+    args = parser.parse_args(argv)
+    if args.command == "models":
+        output = {name: load_model(name)["parameter_count"] for name in available_models()}
+        print(json.dumps(output, indent=2))
+        return 0
+    if args.output.exists():
+        parser.error("Output already exists: " + str(args.output))
+    try:
+        if args.command == "score-trajectory":
+            from .analysis import analyze_trajectory
+
+            fits = {name: load_model(name) for name in (args.model or ["single-state", "two-state"])}
+            result = analyze_trajectory(
+                args.input, fits, stride=args.stride, start_ns=args.start_ns,
+                stop_ns=args.stop_ns, order=args.order, device=args.device,
+            )
+            _write_json(args.output, result)
+            print(str(args.output))
+            return 0
+        data = _features(args.input)
+        if args.command == "fit":
+            from .fitting import fit_model
+
+            name = available_models().get(args.model, args.model)
+            fitted = fit_model(name, data, maxiter=args.maxiter, device=args.device)
+            _write_json(args.output, fitted)
+        else:
+            fitted = load_model(args.model)
+            answer = _predict(fitted, data, args.order, args.sequence, args.device)
+            if args.command == "predict":
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                with args.output.open("xb") as stream:
+                    np.savez_compressed(stream, **answer)
+            else:
+                _write_json(args.output, _summaries(data, answer))
+    except (ValueError, OSError, ImportError) as exc:
+        parser.error(str(exc))
+    print(str(args.output))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

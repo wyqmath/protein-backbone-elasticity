@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "coordinates": {
+    "units": "nanometers",
+    "torsion": "radians",
+    "bends": "turning angle divided by pi",
+    "geometry_rmsd": "Angstrom"
+  },
+  "elastic_parameters": {
+    "fit_chains": 194,
+    "test_chains": 1744,
+    "training_groups": 139,
+    "test_groups": 1317,
+    "fitting_observations": 9894,
+    "rows_per_fit_chain": 51,
+    "sampling_seed": 20261025,
+    "split_seed": 20261026,
+    "regularization": 0.0001,
+    "quadrature_points": 1024
+  },
+  "atlas": {
+    "title": "ATLAS: protein flexibility description from atomistic molecular dynamics simulations",
+    "doi": "10.1093/nar/gkad1084",
+    "url": "https://www.dsimb.inserm.fr/ATLAS/",
+    "feature_stride": 20,
+    "maximum_frames_per_repeat": 1000,
+    "replicas": [
+      1,
+      2,
+      3
+    ],
+    "fitting_time_ns": [
+      5,
+      100
+    ],
+    "test_time_ns": [
+      0,
+      100
+    ]
+  },
+  "controlled_trajectories": {
+    "doi": "10.5281/zenodo.23895045",
+    "url": "https://zenodo.org/records/23895045",
+    "trajectories": 72,
+    "production_ns": 500,
+    "stored_frame_interval_ps": 10,
+    "analysis_time_ns": [
+      5,
+      500
+    ],
+    "analysis_stride": 10,
+    "access": "public",
+    "license": "CC0"
+  },
+  "software_repository": "https://github.com/wyqmath/protein-backbone-elasticity"
+}

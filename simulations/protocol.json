@@ -1,0 +1,1709 @@
+{
+  "schema": 2,
+  "production_ns": 500,
+  "stages_ns": [
+    100,
+    500
+  ],
+  "temperature_K": 300,
+  "pressure_bar": 1,
+  "friction_per_ps": 1,
+  "dt_ps": 0.002,
+  "cutoff_nm": 1.2,
+  "switch_nm": 1.0,
+  "padding_nm": 1.2,
+  "report_ps": 10,
+  "chunk_ns": 1,
+  "pilot_ns": 0.2,
+  "production_discard_ns": 5,
+  "time_blocks_ns": 5,
+  "analysis_intervals_ns": {
+    "100": [
+      5,
+      100
+    ],
+    "500": [
+      5,
+      500
+    ]
+  },
+  "forcefield_files": {
+    "amber99_explicit": [
+      "amber99sbildn.xml",
+      "tip3p.xml"
+    ],
+    "charmm36m_2024_explicit": [
+      "charmm36_2024.xml",
+      "charmm36_2024/water.xml"
+    ]
+  },
+  "equilibration": {
+    "restraint_k_kj_mol_nm2": 1000,
+    "restrained_nvt_ns": 0.1,
+    "restrained_npt_ns": 0.5,
+    "unrestrained_npt_ns": 1.0
+  },
+  "switching_convention": "OpenMM potential switch 1.0-1.2 nm, both conditions",
+  "paired_start_interpretation": "Both conditions and all repeats share the same complete protein PDB/NPZ; stochastic trajectory seeds differ",
+  "original_worker_commit": "68e126700b89425d5ab1469c7d59fef8369efb84",
+  "data_doi": "10.5281/zenodo.23895045",
+  "replay_policy": "Fresh preparation produces a new stochastic realization. Published inherited16 trajectories require original native checkpoints, serialized System/Integrator/Topology and compatible runtime for exact continuation. These restarts are separate from Zenodo.",
+  "tasks": [
+    {
+      "task_id": 0,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "low_helix",
+      "repeat": 1,
+      "seed": 16240000,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 0,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start01_repeat01.zip"
+    },
+    {
+      "task_id": 1,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "low_helix",
+      "repeat": 2,
+      "seed": 16240100,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 1,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start01_repeat02.zip"
+    },
+    {
+      "task_id": 2,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "low_helix",
+      "repeat": 3,
+      "seed": 251025200,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start01_repeat03.zip"
+    },
+    {
+      "task_id": 3,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "middle_helix",
+      "repeat": 1,
+      "seed": 16240200,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 2,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start02_repeat01.zip"
+    },
+    {
+      "task_id": 4,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "middle_helix",
+      "repeat": 2,
+      "seed": 16240300,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 3,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start02_repeat02.zip"
+    },
+    {
+      "task_id": 5,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "middle_helix",
+      "repeat": 3,
+      "seed": 251025500,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start02_repeat03.zip"
+    },
+    {
+      "task_id": 6,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "high_helix",
+      "repeat": 1,
+      "seed": 16240400,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 4,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start03_repeat01.zip"
+    },
+    {
+      "task_id": 7,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "high_helix",
+      "repeat": 2,
+      "seed": 16240500,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 5,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start03_repeat02.zip"
+    },
+    {
+      "task_id": 8,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "high_helix",
+      "repeat": 3,
+      "seed": 251025800,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start03_repeat03.zip"
+    },
+    {
+      "task_id": 9,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "new_source_01",
+      "repeat": 1,
+      "seed": 16242200,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 0,
+        "source_batch": "md"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start04_repeat01.zip"
+    },
+    {
+      "task_id": 10,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "new_source_01",
+      "repeat": 2,
+      "seed": 16242300,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 1,
+        "source_batch": "md"
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start04_repeat02.zip"
+    },
+    {
+      "task_id": 11,
+      "system": "fs",
+      "condition": "amber99_explicit",
+      "start_id": "new_source_01",
+      "repeat": 3,
+      "seed": 251026100,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_AMBER99SB-ILDN_start04_repeat03.zip"
+    },
+    {
+      "task_id": 12,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "low_helix",
+      "repeat": 1,
+      "seed": 16240600,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 6,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start01_repeat01.zip"
+    },
+    {
+      "task_id": 13,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "low_helix",
+      "repeat": 2,
+      "seed": 16240700,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 7,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start01_repeat02.zip"
+    },
+    {
+      "task_id": 14,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "low_helix",
+      "repeat": 3,
+      "seed": 251026400,
+      "topology_pdb": "starts/fs/low_helix/topology.pdb",
+      "start_npz": "starts/fs/low_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/low_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_CHARMM36_start01_repeat03.zip"
+    },
+    {
+      "task_id": 15,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "middle_helix",
+      "repeat": 1,
+      "seed": 16240800,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 8,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start02_repeat01.zip"
+    },
+    {
+      "task_id": 16,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "middle_helix",
+      "repeat": 2,
+      "seed": 16240900,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 9,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start02_repeat02.zip"
+    },
+    {
+      "task_id": 17,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "middle_helix",
+      "repeat": 3,
+      "seed": 251026700,
+      "topology_pdb": "starts/fs/middle_helix/topology.pdb",
+      "start_npz": "starts/fs/middle_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/middle_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_CHARMM36_start02_repeat03.zip"
+    },
+    {
+      "task_id": 18,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "high_helix",
+      "repeat": 1,
+      "seed": 16241000,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 10,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start03_repeat01.zip"
+    },
+    {
+      "task_id": 19,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "high_helix",
+      "repeat": 2,
+      "seed": 16241100,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 11,
+        "source_batch": "explicit_16_16_20261024_a1"
+      },
+      "archive_name": "Fs_CHARMM36_start03_repeat02.zip"
+    },
+    {
+      "task_id": 20,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "high_helix",
+      "repeat": 3,
+      "seed": 251027000,
+      "topology_pdb": "starts/fs/high_helix/topology.pdb",
+      "start_npz": "starts/fs/high_helix/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/high_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_CHARMM36_start03_repeat03.zip"
+    },
+    {
+      "task_id": 21,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "new_source_01",
+      "repeat": 1,
+      "seed": 16242400,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 2,
+        "source_batch": "md"
+      },
+      "archive_name": "Fs_CHARMM36_start04_repeat01.zip"
+    },
+    {
+      "task_id": 22,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "new_source_01",
+      "repeat": 2,
+      "seed": 16242500,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "inherited16",
+        "source_task_id": 3,
+        "source_batch": "md"
+      },
+      "archive_name": "Fs_CHARMM36_start04_repeat02.zip"
+    },
+    {
+      "task_id": 23,
+      "system": "fs",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "new_source_01",
+      "repeat": 3,
+      "seed": 251027300,
+      "topology_pdb": "starts/fs/new_source_01/topology.pdb",
+      "start_npz": "starts/fs/new_source_01/start.npz",
+      "sequence": "AAAAAAAARAAAARAAAARAA",
+      "n_residues": 21,
+      "protein_atom_count": 264,
+      "caps": [
+        "ACE",
+        "NME"
+      ],
+      "source_metadata": "starts/fs/new_source_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "Fs_CHARMM36_start04_repeat03.zip"
+    },
+    {
+      "task_id": 24,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "right_helix",
+      "repeat": 1,
+      "seed": 251027400,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start01_repeat01.zip"
+    },
+    {
+      "task_id": 25,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "right_helix",
+      "repeat": 2,
+      "seed": 251027500,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start01_repeat02.zip"
+    },
+    {
+      "task_id": 26,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "right_helix",
+      "repeat": 3,
+      "seed": 251027600,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start01_repeat03.zip"
+    },
+    {
+      "task_id": 27,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "extended",
+      "repeat": 1,
+      "seed": 251027700,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start02_repeat01.zip"
+    },
+    {
+      "task_id": 28,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "extended",
+      "repeat": 2,
+      "seed": 251027800,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start02_repeat02.zip"
+    },
+    {
+      "task_id": 29,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "extended",
+      "repeat": 3,
+      "seed": 251027900,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start02_repeat03.zip"
+    },
+    {
+      "task_id": 30,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 1,
+      "seed": 251028000,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start03_repeat01.zip"
+    },
+    {
+      "task_id": 31,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 2,
+      "seed": 251028100,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start03_repeat02.zip"
+    },
+    {
+      "task_id": 32,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 3,
+      "seed": 251028200,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start03_repeat03.zip"
+    },
+    {
+      "task_id": 33,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "central_bend",
+      "repeat": 1,
+      "seed": 251028300,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start04_repeat01.zip"
+    },
+    {
+      "task_id": 34,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "central_bend",
+      "repeat": 2,
+      "seed": 251028400,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start04_repeat02.zip"
+    },
+    {
+      "task_id": 35,
+      "system": "aaqaa",
+      "condition": "amber99_explicit",
+      "start_id": "central_bend",
+      "repeat": 3,
+      "seed": 251028500,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_AMBER99SB-ILDN_start04_repeat03.zip"
+    },
+    {
+      "task_id": 36,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "right_helix",
+      "repeat": 1,
+      "seed": 251028600,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start01_repeat01.zip"
+    },
+    {
+      "task_id": 37,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "right_helix",
+      "repeat": 2,
+      "seed": 251028700,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start01_repeat02.zip"
+    },
+    {
+      "task_id": 38,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "right_helix",
+      "repeat": 3,
+      "seed": 251028800,
+      "topology_pdb": "starts/aaqaa/right_helix/topology.pdb",
+      "start_npz": "starts/aaqaa/right_helix/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/right_helix/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start01_repeat03.zip"
+    },
+    {
+      "task_id": 39,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "extended",
+      "repeat": 1,
+      "seed": 251028900,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start02_repeat01.zip"
+    },
+    {
+      "task_id": 40,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "extended",
+      "repeat": 2,
+      "seed": 251029000,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start02_repeat02.zip"
+    },
+    {
+      "task_id": 41,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "extended",
+      "repeat": 3,
+      "seed": 251029100,
+      "topology_pdb": "starts/aaqaa/extended/topology.pdb",
+      "start_npz": "starts/aaqaa/extended/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/extended/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start02_repeat03.zip"
+    },
+    {
+      "task_id": 42,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 1,
+      "seed": 251029200,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start03_repeat01.zip"
+    },
+    {
+      "task_id": 43,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 2,
+      "seed": 251029300,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start03_repeat02.zip"
+    },
+    {
+      "task_id": 44,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "local_relaxation",
+      "repeat": 3,
+      "seed": 251029400,
+      "topology_pdb": "starts/aaqaa/local_relaxation/topology.pdb",
+      "start_npz": "starts/aaqaa/local_relaxation/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/local_relaxation/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start03_repeat03.zip"
+    },
+    {
+      "task_id": 45,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "central_bend",
+      "repeat": 1,
+      "seed": 251029500,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start04_repeat01.zip"
+    },
+    {
+      "task_id": 46,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "central_bend",
+      "repeat": 2,
+      "seed": 251029600,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start04_repeat02.zip"
+    },
+    {
+      "task_id": 47,
+      "system": "aaqaa",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "central_bend",
+      "repeat": 3,
+      "seed": 251029700,
+      "topology_pdb": "starts/aaqaa/central_bend/topology.pdb",
+      "start_npz": "starts/aaqaa/central_bend/start.npz",
+      "sequence": "AAQAAAAQAAAAQAA",
+      "n_residues": 15,
+      "protein_atom_count": 180,
+      "caps": [
+        "ACE",
+        "NHE"
+      ],
+      "source_metadata": "starts/aaqaa/central_bend/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "AAQAA3_CHARMM36_start04_repeat03.zip"
+    },
+    {
+      "task_id": 48,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 1,
+      "seed": 251029800,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start01_repeat01.zip"
+    },
+    {
+      "task_id": 49,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 2,
+      "seed": 251029900,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start01_repeat02.zip"
+    },
+    {
+      "task_id": 50,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 3,
+      "seed": 251030000,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start01_repeat03.zip"
+    },
+    {
+      "task_id": 51,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 1,
+      "seed": 251030100,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start02_repeat01.zip"
+    },
+    {
+      "task_id": 52,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 2,
+      "seed": 251030200,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start02_repeat02.zip"
+    },
+    {
+      "task_id": 53,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 3,
+      "seed": 251030300,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start02_repeat03.zip"
+    },
+    {
+      "task_id": 54,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 1,
+      "seed": 251030400,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start03_repeat01.zip"
+    },
+    {
+      "task_id": 55,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 2,
+      "seed": 251030500,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start03_repeat02.zip"
+    },
+    {
+      "task_id": 56,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 3,
+      "seed": 251030600,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start03_repeat03.zip"
+    },
+    {
+      "task_id": 57,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 1,
+      "seed": 251030700,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start04_repeat01.zip"
+    },
+    {
+      "task_id": 58,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 2,
+      "seed": 251030800,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start04_repeat02.zip"
+    },
+    {
+      "task_id": 59,
+      "system": "hp35",
+      "condition": "amber99_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 3,
+      "seed": 251030900,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_AMBER99SB-ILDN_start04_repeat03.zip"
+    },
+    {
+      "task_id": 60,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 1,
+      "seed": 251031000,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start01_repeat01.zip"
+    },
+    {
+      "task_id": 61,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 2,
+      "seed": 251031100,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start01_repeat02.zip"
+    },
+    {
+      "task_id": 62,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_00",
+      "repeat": 3,
+      "seed": 251031200,
+      "topology_pdb": "starts/hp35/source_derived_00/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_00/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_00/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start01_repeat03.zip"
+    },
+    {
+      "task_id": 63,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 1,
+      "seed": 251031300,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start02_repeat01.zip"
+    },
+    {
+      "task_id": 64,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 2,
+      "seed": 251031400,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start02_repeat02.zip"
+    },
+    {
+      "task_id": 65,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_01",
+      "repeat": 3,
+      "seed": 251031500,
+      "topology_pdb": "starts/hp35/source_derived_01/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_01/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_01/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start02_repeat03.zip"
+    },
+    {
+      "task_id": 66,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 1,
+      "seed": 251031600,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start03_repeat01.zip"
+    },
+    {
+      "task_id": 67,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 2,
+      "seed": 251031700,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start03_repeat02.zip"
+    },
+    {
+      "task_id": 68,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_02",
+      "repeat": 3,
+      "seed": 251031800,
+      "topology_pdb": "starts/hp35/source_derived_02/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_02/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_02/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start03_repeat03.zip"
+    },
+    {
+      "task_id": 69,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 1,
+      "seed": 251031900,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start04_repeat01.zip"
+    },
+    {
+      "task_id": 70,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 2,
+      "seed": 251032000,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start04_repeat02.zip"
+    },
+    {
+      "task_id": 71,
+      "system": "hp35",
+      "condition": "charmm36m_2024_explicit",
+      "start_id": "source_derived_03",
+      "repeat": 3,
+      "seed": 251032100,
+      "topology_pdb": "starts/hp35/source_derived_03/topology.pdb",
+      "start_npz": "starts/hp35/source_derived_03/start.npz",
+      "sequence": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "n_residues": 35,
+      "protein_atom_count": 582,
+      "caps": [],
+      "source_metadata": "starts/hp35/source_derived_03/source.json",
+      "published_lineage": {
+        "kind": "fresh",
+        "source_task_id": null,
+        "source_batch": null
+      },
+      "archive_name": "HP35_CHARMM36_start04_repeat03.zip"
+    }
+  ]
+}
