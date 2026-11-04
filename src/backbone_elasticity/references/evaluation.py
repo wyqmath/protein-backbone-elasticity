@@ -230,7 +230,7 @@ class SequenceCache:
 
 def _weights(weights, n):
     value = np.ones(n) if weights is None else np.asarray(weights, float)
-    if value.shape != (n,) or not np.isfinite(value).all() or np.any(value < 0) or not value.sum() > 0:
+    if value.shape != (n,) or not np.isfinite(value).all() or np.any(value < 0) or not np.isfinite(value.sum()) or not value.sum() > 0:
         raise ValueError("weights must be nonnegative finite [N] with positive total")
     return value / value.sum()
 
@@ -250,12 +250,13 @@ def balanced_observation_weights(positions, replicas=None):
         raise ValueError("replicas must have the same shape as positions")
     _, index = np.unique(positions, return_inverse=True)
     weight = np.zeros(len(positions))
-    for pos in np.unique(index):
+    unique_positions = np.unique(index)
+    for pos in unique_positions:
         rows = np.flatnonzero(index == pos)
         reps = np.unique(replicas[rows])
         for rep in reps:
             selected = rows[replicas[rows] == rep]
-            weight[selected] = 1 / (len(np.unique(index)) * len(reps) * len(selected))
+            weight[selected] = 1 / (len(unique_positions) * len(reps) * len(selected))
     return weight
 
 
@@ -335,10 +336,14 @@ def generated_bend_cells(ca_batches, *, left_edges, right_edges, units="angstrom
         raise ValueError("chunk_size must be a positive integer")
     edges = fine_bend_edges(left_edges, right_edges)
     results, conformation_counts = [], []
+    chain_shape = None
     for batch in batches:
         ca = np.asarray(batch)
         if ca.ndim != 3 or ca.shape[1] < 4 or ca.shape[2] != 3 or not len(ca):
             raise ValueError("Each generated batch must be nonempty [F,L>=4,3]")
+        if chain_shape is not None and ca.shape[1:] != chain_shape:
+            raise ValueError("Both batches must describe the same residue chain")
+        chain_shape = ca.shape[1:]
         counts = np.zeros((100, 36), dtype=np.int64)
         sums = np.zeros((100, len(MOMENTS)))
         for start in range(0, len(ca), chunk_size):
@@ -534,7 +539,10 @@ def compare_bend_cells(observed, generated, *, conditional_predictions=None):
     for prediction in conditional.values():
         if np.asarray(prediction["joint"]).shape != (100, 36) or np.asarray(prediction["sums"]).shape != (100, len(MOMENTS)):
             raise ValueError("conditional predictions require joint[100,36], sums[100,11]")
-        if not np.allclose(np.asarray(prediction["joint"]).sum(axis=1), observed["mass"], atol=2e-7, rtol=0):
+        joint = np.asarray(prediction["joint"])
+        if not np.isfinite(joint).all() or np.any(joint < 0):
+            raise ValueError("conditional joint masses must be finite and nonnegative")
+        if not np.allclose(joint.sum(axis=1), observed["mass"], atol=2e-7, rtol=0):
             raise ValueError("conditional predictions must use the same observed row weights")
         for axis in ("left", "right"):
             if not np.array_equal(prediction["fine_edges"][axis], observed["fine_edges"][axis]):
