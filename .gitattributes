@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.npz -text -diff
 *.pdb -text -diff
-third_party/COPYING* -text -diff
+THIRD_PARTY_LICENSES.txt -text -diff

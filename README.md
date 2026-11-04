@@ -2,7 +2,7 @@
 
 Code for protein backbone elastic models, trajectory analysis and comparisons with FB5-HMM, TorusDBN and Lifson–Roig. The 72 trajectories are available on [Zenodo](https://doi.org/10.5281/zenodo.23895045).
 
-All code and its packaged input data are in `backbone_elasticity/`. The `data/` directory contains the fitted parameters, ATLAS chain lists, training features and simulation inputs. Tests are in `tests/` and third-party licenses are in `licenses/`.
+All code and its packaged input data are in `backbone_elasticity/`. The `data/` directory contains the fitted parameters, ATLAS chain lists, training features and simulation inputs. Tests are in `tests/`.
 
 ## Install
 
@@ -52,3 +52,7 @@ backbone-elasticity simulate --output-root outputs/md --task 0 --platform CUDA -
 ```
 
 Run `python -m pytest -q` to check the installation.
+
+## Acknowledgments
+
+We thank the authors of [FB5-HMM](https://doi.org/10.1371/journal.pcbi.0020131), [TorusDBN](https://doi.org/10.1073/pnas.0801715105) and [Lifson–Roig theory](https://doi.org/10.1063/1.1731802), and the ATLAS team for providing the molecular dynamics data. The native sampling interfaces adapt [BackboneDBN](https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/) code by Wouter Boomsma and Thomas Hamelryck under LGPL-3.0-or-later. The separately downloaded BackboneDBN library also includes Cephes routines by Stephen L. Moshier. The corresponding license texts and notice are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
