@@ -36,6 +36,19 @@ ATLAS features can be extracted with `backbone-elasticity prepare-atlas`. The su
 
 For reference models, `backbone-elasticity download-references` acquires published FB5-HMM and TorusDBN parameters and BackboneDBN source. `backbone-elasticity build-references --build /path/to/new/build --output /path/to/bin` builds native samplers on Linux or WSL with C/C++, GNU Fortran, make and Boost headers. The fitted Lifson–Roig weights are included. Continuous angular log densities and 36-bin comparison scores use different measures.
 
+```python
+from backbone_elasticity.references import fb5, torus, lifson_roig
+
+fb5_model = fb5.load_published()
+torus_model = torus.load_published()
+lr_model, diagnostics = lifson_roig.load_fitted()
+```
+
 `backbone-elasticity simulate` starts or resumes a simulation using OpenMM 8.3.1. The packaged protocol contains 72 task definitions, seeds and initial-structure sources. Fresh runs create new stochastic realizations; resume uses the existing native checkpoint.
+
+```sh
+backbone-elasticity simulate --output-root outputs/md --task 0 --platform CUDA --fresh --code-version "$(git rev-parse HEAD)"
+backbone-elasticity simulate --output-root outputs/md --task 0 --platform CUDA --resume
+```
 
 Run `python -m pytest -q` to check the installation.
