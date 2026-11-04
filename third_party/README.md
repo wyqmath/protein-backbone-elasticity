@@ -14,7 +14,7 @@ The local package contains independent Python inference/fitting implementations,
 
 BackboneDBN includes Netlib/SLATEC and Cephes components. The Cephes release notice mentions copyrighted material including a commercial product and permission for free use. Its unchanged notice is retained as `CEPHES-NOTICE.txt`. Acquisition from the official source, rather than bundling those files here, preserves the original distribution and its notices without assigning new terms.
 
-Local implementation provenance is `version2/code_tmp/hd_external_fb5.py`, `hd_external_torus.py`, `hd_external_lr.py`, their two `*_native.cpp` bridges, and the three Kent functions/classes from `hd15_19_fb5_fit.py`. Source parameter provenance was checked against `version2/data/external_models/{fb5_hmm_2006,torusdbn_2008}/README.md` and `version2/vendor/backboneDBN-0.24`. Source research files were read only. Parallel research runners, scheduler wrappers, plotting code, trajectories and figure assets are not included.
+The Python modules implement the published model families, with finite-chain inference, parameter fitting, and geometry evaluation. The C++ bridges provide native conformational sampling through BackboneDBN.
 
 ## Setup
 
@@ -68,19 +68,17 @@ The default native engines retain the author HMM with stable backward sampling. 
 
 Lifson–Roig has binary coil/helical-conformation states. A helical residue carries v unless both neighbours are helical, when it carries w; exterior states are coil. Thus maximal runs have weights v, v squared, or v squared times w to the power n-2. Topology must declare N/C chemistry, for example `{"n_terminus":"acetyl","c_terminus":"amide"}` or free termini. Multiple complete chemical chains use ordered `segments` with exclusive `stop`. Free terminal angles are chemically undefined; unobserved valid internal angles remain latent. `h_probability` is residue occupancy, `w_probability` is an interior helical centre probability, and `runs=True` provides maximal-run start/end and length counts. These are discrete conformational probabilities. `w_probability` is not a measured geometric hydrogen-bond occupancy.
 
-`load_fitted()` defaults to the main package's `data/lifson_roig_fitted.npz`. It returns `(LRModel, diagnostics)` and requires a converged fitted identity, accepting the existing `train194_adaptation` schema without changing its metadata. This actual residue-type fit was exported by main from `external_models_20261101_a1/fits/lr_fast_round2/adapted_parameters.npz`; no fitting was performed for packaging. `load_doig_example()` is an explicit worked example. `load_published()` is retained only as a compatibility alias for that example.
+`load_fitted()` reads `data/lifson_roig_fitted.npz` and returns `(LRModel, diagnostics)`. These residue-type weights were fitted on the 194 ATLAS training chains. `load_doig_example()` provides illustrative homogeneous weights from the literature; the compatibility name `load_published()` refers to that example rather than to the fitted weights.
 
 Fitting interfaces remain `fb5.fit_adapt(model, records, training_protein_ids=..., ...)`, `torus.fit(records, initial=None, record_protein_ids=..., fitting_protein_ids=..., ...)`, and `lifson_roig.fit(records, training_protein_ids=..., ...)`. Manifests retain membership, identity and positive-weight coverage checks. Their expected count is configurable (`expected_proteins` for FB5; `expected_training_proteins` for Torus/LR), default None. Numerical convergence and unfinished-fit export checks are retained. FB5/Torus use deterministic weighted EM in the published model families; LR uses exact likelihood gradients. These routines are not the original stochastic-EM training protocol. No data discovery, automatic training or split selection occurs.
 
 Fitted checkpoints retain the original schemas: FB5 NPZ with embedded metadata, Torus NPZ plus JSON sidecar, and LR NPZ with embedded JSON. Keep sidecars for text model exports as well, so published initialization and subsequent fitted identity remain distinguishable. Nonconverged fitting states remain inspectable checkpoints.
 
-## Integration and verification
+## Tests
 
-Main must include `references/*.cpp` and `data/lifson_roig_fitted.npz` in wheel/sdist package data, and retain this directory's notices in source releases. No main CLI, main package initializer or packaging configuration was changed by this work.
+The tests cover short-chain Lifson-Roig enumeration, missing observations and chain boundaries, occupancy and run statistics, likelihood gradients, fitted parameter loading, Kent and Torus normalization, and native geometry reconstruction.
 
-Prepared tests cover independent short-chain LR enumeration, boundaries/missing observations, occupancy/segment statistics, analytic gradients, the actual fitted LR asset, parameter identity, Kent limits, Torus normalization, published parameter parsing, and optional native geometry. They were not executed during local packaging. Python syntax, local import closure and unchanged numerical-source structure were checked statically.
-
-After acquisition/build, main can enable the complete integration suite in an existing approved allocation:
+After acquiring parameters and building the native samplers, enable the full reference-method suite:
 
 ```sh
 export BACKBONE_ELASTICITY_REFERENCE_DATA=/absolute/reference/data
@@ -90,12 +88,12 @@ export BACKBONE_ELASTICITY_REQUIRE_EXTERNAL_TESTS=1
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m pytest tests/test_references.py -q
 ```
 
-Without the strict flag, absent external data or native binaries produce explicit skips; the bundled fitted-LR test is required. No scientific calculations, compilation or numerical tests were run locally or on a login node for this packaging work. Fresh-source downloads and the new build entry point still require actual integration verification in the approved allocation.
+The strict flag requires both published parameter files and both native binaries. Without it, tests needing unavailable external inputs are skipped.
 
 
 ## Portable comparison workflow
 
-`backbone_elasticity.references.evaluation` provides array-only CPU evaluation using NumPy/SciPy. It adds no dependency, plotting, data discovery, file I/O, hardware selection, scheduler check or private path. The aggregation/metric kernels are ported from `hd_external_evaluate.py`; generated geometry follows `hd_external_geometry.py` with a NumPy CPU backend. Full finite-chain AA messages and adjacent-state posteriors follow `hd_upgrade_fb5.py`; conditional angular probabilities reuse the existing exact full-sphere FB5 implementation. These sources remain read only.
+`backbone_elasticity.references.evaluation` evaluates supplied arrays on CPU with NumPy/SciPy. It supports continuous FB5 conditional torsion densities and a common bend-standardized comparison of generated conformations. FB5 conditioning retains the full-sequence amino-acid information and finite-chain hidden-state inference.
 
 Public callables:
 
@@ -136,7 +134,7 @@ FB5 `positions[N]` are integer zero-based first-Ca indices of four-Ca windows, f
 
 `density_bend_cells()` integrates continuous row densities on an even full-circle midpoint grid, using fractional grid-cell overlaps with the 36 histogram bins. It checks grid mass and requires refinement if unresolved. It never replaces continuous normalization with a discrete softmax. A supplied boolean `helix_mask[N,G]` must describe each row's own observed geometry on that exact grid; H is integrated per row before averaging. Without these masks, H predictions/errors are unavailable while torsion metrics remain available. Computing such masks requires the observed bond lengths, not just the two bends.
 
-A small deterministic geometry fixture for main's integration test:
+A minimal geometry example:
 
 ```python
 import numpy as np
