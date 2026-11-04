@@ -51,7 +51,7 @@ def build_native(source, build, output, *, jobs=1, compiler="g++", fortran="gfor
     if os.name == "nt":
         raise RuntimeError("Use Linux or WSL for the POSIX BackboneDBN C++ runtime")
     if not (source / "configure").is_file():
-        raise FileNotFoundError("Acquire BackboneDBN 0.24 using scripts/fetch_reference_data.py")
+        raise FileNotFoundError("Acquire BackboneDBN 0.24 using backbone-elasticity download-references")
     plan = build_plan(source, build, output, jobs=jobs, compiler=compiler,
                       fortran=fortran, configure_args=configure_args)
     build.mkdir(parents=True, exist_ok=False)

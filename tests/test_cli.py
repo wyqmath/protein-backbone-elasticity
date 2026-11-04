@@ -1,8 +1,34 @@
 import json
 
 import numpy as np
+import pytest
 
 from backbone_elasticity.cli import main
+
+
+@pytest.mark.parametrize("command", [
+    "download-trajectories", "download-references", "prepare-atlas",
+    "simulate", "build-references",
+])
+def test_command_help(command, capsys):
+    with pytest.raises(SystemExit) as result:
+        main([command, "--help"])
+    assert result.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+
+def test_trajectory_download_command(tmp_path, monkeypatch):
+    from backbone_elasticity import data_access
+
+    calls = []
+
+    def fetch(data_root, *, names, download_all, overwrite):
+        calls.append((data_root, names, download_all, overwrite))
+        return []
+
+    monkeypatch.setattr(data_access, "fetch", fetch)
+    main(["download-trajectories", "--data-root", str(tmp_path), "--name", "trajectory.zip"])
+    assert calls == [(tmp_path, ["trajectory.zip"], False, False)]
 
 
 def test_predict_and_evaluate_files(tmp_path):

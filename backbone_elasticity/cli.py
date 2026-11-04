@@ -1,7 +1,9 @@
 import argparse
 import csv
+from importlib import import_module
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 
@@ -135,9 +137,22 @@ def _summaries(data, answer):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    commands = {
+        "download-trajectories": ("data_access", "trajectories_main", "Download published trajectories"),
+        "download-references": ("data_access", "reference_main", "Download reference-model inputs"),
+        "prepare-atlas": ("data_access", "atlas_main", "Prepare ATLAS features"),
+        "simulate": ("simulation.run", "main", "Start or resume a simulation"),
+        "build-references": ("references.runtime", "main", "Build reference-model samplers"),
+    }
+    if argv and argv[0] in commands:
+        module, function, _ = commands[argv[0]]
+        return getattr(import_module("." + module, __package__), function)(argv[1:])
     parser = argparse.ArgumentParser(description='Predict and evaluate protein backbone torsion distributions.')
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("models", help="List frozen model names")
+    for name, (_, _, help_text) in commands.items():
+        sub.add_parser(name, help=help_text)
     trajectory = sub.add_parser("score-trajectory", help="Score a saved protein trajectory")
     trajectory.add_argument("input", type=Path)
     trajectory.add_argument("--model", action="append")

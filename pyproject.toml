@@ -23,10 +23,15 @@ backbone-elasticity = "backbone_elasticity.cli:main"
 license-files = ["licenses/COPYING", "licenses/COPYING.LESSER", "licenses/CEPHES-NOTICE.txt"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["backbone_elasticity*"]
 
 [tool.setuptools.package-data]
-backbone_elasticity = ["data/*.json", "data/*.csv", "data/*.npz"]
+backbone_elasticity = [
+  "data/*.json", "data/*.csv", "data/*.npz",
+  "data/simulation/*.json", "data/simulation/starts/*/*/*.pdb",
+  "data/simulation/starts/*/*/*.npz"
+]
 "backbone_elasticity.references" = ["*.cpp"]
 
 [tool.pytest.ini_options]

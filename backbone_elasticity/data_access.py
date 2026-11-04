@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -10,10 +12,17 @@ import tempfile
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
+import numpy as np
+
+from .atlas import cohort, extract_chain, sample_features
+
+
 FB5_URL = "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.0020131.sd001&type=supplementary"
 UPSTREAM = "https://downloads.sourceforge.net/project/phaistos/BackboneDBN/{version}/backboneDBN-{version}.tar.gz"
 FB5_NAME = "journal.pcbi.0020131.sd001.txt"
 TORUS_NAME = "parameters_torus_2008.txt"
+RECORD_ID = "23895045"
+API = "https://zenodo.org/api/records/" + RECORD_ID
 
 
 def default_cache():
@@ -27,7 +36,6 @@ def download(url, destination):
 
 
 def extract_source(archive, destination, version):
-    """Extract regular files/directories under one known root; reject links and traversal."""
     expected = f"backboneDBN-{version}"
     with tarfile.open(archive, "r:gz") as bundle:
         for member in bundle:
@@ -116,7 +124,7 @@ def acquire(args):
                       "receipt": str(cache / name), "acquired": sorted(selected)}, indent=2))
 
 
-def main(argv=None):
+def reference_main(argv=None):
     parser = argparse.ArgumentParser(description='Download reference-model parameters and BackboneDBN source.')
     parser.add_argument("--only", choices=("all", "fb5", "torus", "library"), default="all")
     parser.add_argument("--cache-dir", type=Path, default=default_cache())
@@ -127,5 +135,87 @@ def main(argv=None):
     acquire(parser.parse_args(argv))
 
 
-if __name__ == "__main__":
-    main()
+def _get(url):
+    return urlopen(Request(url, headers={"User-Agent": "protein-backbone-elasticity/trajectory-fetch"}), timeout=120)
+
+
+def fetch(data_root, *, names=(), download_all=False, overwrite=False):
+    with _get(API) as response:
+        record = json.load(response)
+    files = {f["key"]: f for f in record["files"] if f["key"].endswith(".zip")}
+    chosen = list(files) if download_all else list(names)
+    unknown = set(chosen)-files.keys()
+    if unknown:
+        raise ValueError("Unknown trajectory ZIPs: " + ", ".join(sorted(unknown)))
+    root = Path(data_root)
+    if chosen:
+        root.mkdir(parents=True, exist_ok=True)
+    for name in chosen:
+        if Path(name).name != name or "/" in name or "\\" in name:
+            raise ValueError("Unsafe filename")
+        metadata = files[name]
+        checksum = metadata["checksum"]
+        algorithm, expected = checksum.split(":", 1)
+        if algorithm != "md5":
+            raise ValueError("Unsupported Zenodo checksum algorithm: " + algorithm)
+        target = root / name
+        if target.exists() and not overwrite:
+            digest = hashlib.md5()
+            with target.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024*1024), b""):
+                    digest.update(block)
+            if target.stat().st_size == metadata["size"] and digest.hexdigest() == expected:
+                continue
+            raise FileExistsError(f"Existing file differs from Zenodo: {target}; use --overwrite")
+        partial = root / (name + ".part")
+        digest = hashlib.md5()
+        size = 0
+        link = metadata["links"].get("self") or metadata["links"]["download"]
+        with _get(link) as response, partial.open("wb") as stream:
+            while True:
+                block = response.read(1024*1024)
+                if not block:
+                    break
+                stream.write(block)
+                digest.update(block)
+                size += len(block)
+        if size != metadata["size"] or digest.hexdigest() != expected:
+            raise ValueError(f"Incomplete or corrupt download retained at {partial}")
+        partial.replace(target)
+    return [{"name": k, "bytes": v["size"], "checksum": v["checksum"]} for k, v in sorted(files.items())]
+
+
+def trajectories_main(argv=None):
+    parser = argparse.ArgumentParser(description='List or download Zenodo trajectory archives.')
+    parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--name", action="append", default=[])
+    parser.add_argument("--all", action="store_true", dest="download_all")
+    parser.add_argument("--overwrite", action="store_true")
+    args = parser.parse_args(argv)
+    files = fetch(args.data_root, names=args.name, download_all=args.download_all, overwrite=args.overwrite)
+    print(json.dumps(files, indent=2))
+
+
+def atlas_main(argv=None):
+    parser = argparse.ArgumentParser(description='Prepare features from the ATLAS training or test cohort.')
+    parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--split", choices=("train", "test"), default="test")
+    parser.add_argument("--protein", action="append")
+    args = parser.parse_args(argv)
+    entries = cohort(args.split)
+    if args.protein:
+        entries = [row for row in entries if row["protein"] in args.protein]
+        if len(entries) != len(set(args.protein)):
+            parser.error("A requested protein is outside the selected cohort")
+    for row in entries:
+        target = args.output / (row["protein"] + ".npz")
+        if target.exists():
+            raise FileExistsError(target)
+        values = extract_chain(args.data_root, row["protein"], group=row["group"])
+        sample = sample_features(values, cap=51 if args.split == "train" else 4000,
+                                 training=args.split == "train")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            np.savez_compressed(stream, **sample)
+        print(str(target), flush=True)

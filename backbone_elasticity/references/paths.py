@@ -16,6 +16,6 @@ def reference_file(name):
     path = data_directory() / name
     if not path.is_file():
         raise FileNotFoundError(
-            f"Missing reference parameters: {path}. Run scripts/fetch_reference_data.py "
+            f"Missing reference parameters: {path}. Run backbone-elasticity download-references "
             "or pass an explicit parameter path to load_published().")
     return path

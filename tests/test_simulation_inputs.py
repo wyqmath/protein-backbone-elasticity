@@ -1,14 +1,12 @@
-import importlib.util
 import json
 from pathlib import Path
 
 
 def test_simulation_inputs_and_existing_manifest_resume(tmp_path, monkeypatch):
-    simulations = Path(__file__).resolve().parents[1] / "simulations"
-    monkeypatch.syspath_prepend(str(simulations))
-    spec = importlib.util.spec_from_file_location("portable_simulation_run", simulations / "run.py")
-    entry = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(entry)
+    from backbone_elasticity.simulation import run as entry
+
+    simulation_data = Path(entry.__file__).resolve().parents[1] / "data" / "simulation"
+    protocol = json.loads((simulation_data / "protocol.json").read_text(encoding="utf-8"))
     calls = []
 
     def inspect_run(argv):
@@ -24,9 +22,12 @@ def test_simulation_inputs_and_existing_manifest_resume(tmp_path, monkeypatch):
     assert entry.main(common + ["--fresh", "--code-version", "test-version"]) == 0
     manifest_path = output / "run_manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    assert len(manifest["tasks"]) == 72
+    assert Path(manifest["repo_root"]) == Path(__file__).resolve().parents[1]
+    assert len(manifest["tasks"]) == len(protocol["tasks"]) == 72
     assert len(manifest["initial_structure_sources"]) == 12
-    for task in manifest["tasks"]:
+    for task, original in zip(manifest["tasks"], protocol["tasks"]):
+        for key in ("topology_pdb", "start_npz"):
+            assert Path(task[key]) == (simulation_data / original[key]).resolve()
         entry.runner.validate(manifest, task["task_id"])
         assert Path(task["topology_pdb"]).is_file()
         assert Path(task["start_npz"]).is_file()
