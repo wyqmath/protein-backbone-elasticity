@@ -7,7 +7,9 @@ from . import runner
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Start a new simulation or resume an existing run.')
+    parser = argparse.ArgumentParser(
+        prog="backbone-elasticity simulate",
+        description="Start a new simulation or resume an existing run.")
     parser.add_argument("--protocol", type=Path, default=Path(__file__).resolve().parents[1] / "data" / "simulation" / "protocol.json")
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--task", type=int, required=True)

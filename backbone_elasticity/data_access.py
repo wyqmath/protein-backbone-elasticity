@@ -125,7 +125,9 @@ def acquire(args):
 
 
 def reference_main(argv=None):
-    parser = argparse.ArgumentParser(description='Download reference-model parameters and BackboneDBN source.')
+    parser = argparse.ArgumentParser(
+        prog="backbone-elasticity download-references",
+        description="Download reference-model parameters and BackboneDBN source.")
     parser.add_argument("--only", choices=("all", "fb5", "torus", "library"), default="all")
     parser.add_argument("--cache-dir", type=Path, default=default_cache())
     parser.add_argument("--data-dir", type=Path)
@@ -186,7 +188,9 @@ def fetch(data_root, *, names=(), download_all=False, overwrite=False):
 
 
 def trajectories_main(argv=None):
-    parser = argparse.ArgumentParser(description='List or download Zenodo trajectory archives.')
+    parser = argparse.ArgumentParser(
+        prog="backbone-elasticity download-trajectories",
+        description="List or download Zenodo trajectory archives.")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--name", action="append", default=[])
     parser.add_argument("--all", action="store_true", dest="download_all")
@@ -197,7 +201,9 @@ def trajectories_main(argv=None):
 
 
 def atlas_main(argv=None):
-    parser = argparse.ArgumentParser(description='Prepare features from the ATLAS training or test cohort.')
+    parser = argparse.ArgumentParser(
+        prog="backbone-elasticity prepare-atlas",
+        description="Prepare features from the ATLAS training or test cohort.")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=("train", "test"), default="test")

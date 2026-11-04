@@ -14,7 +14,7 @@ def test_command_help(command, capsys):
     with pytest.raises(SystemExit) as result:
         main([command, "--help"])
     assert result.value.code == 0
-    assert "usage:" in capsys.readouterr().out
+    assert "usage: backbone-elasticity " + command in capsys.readouterr().out
 
 
 def test_trajectory_download_command(tmp_path, monkeypatch):
