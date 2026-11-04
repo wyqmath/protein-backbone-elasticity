@@ -158,23 +158,13 @@ class TwoStateObjective:
 
 
 def fit_model(kind, training, *, initial=None, maxiter=500, device='cpu'):
-    """Fit weighted rows and return the original beta/raw/model saved format.
+    """Fit normalized weighted rows and return a saved beta/raw model mapping.
 
-    training is a mapping with equal-length 1-D x_left, x_right (bends/pi
-    in [0,1]), tau (radians in [-pi,pi]), and optional nonnegative weight
-    (default uniform). Weights are normalized once over all supplied rows.
-    state2_chain also needs sequence (one complete string or one per row)
-    and integral j0 or window_index (zero-based four-Cα start in the full
-    sequence). j0 takes precedence if both are present: exported window_index
-    may be a compressed index across gaps.
-    No further keys are required, and unrelated metadata is ignored.
-
-    initial is a saved beta/model or raw/model mapping, or a two-state
-    raw vector of length 19 (before the prior) or 20/40 (complete model).
-    With no initial, single-state fits start at zero; two-state fits start
-    at identical positive stiffnesses and opposite sine offsets of 0.25.
-    Two-state optimization needs the optional Torch dependency; single-state
-    CPU optimization uses NumPy/SciPy. No files are read or written.
+    Inputs are aligned x_left/x_right (bends/pi), tau (radians), and optional
+    nonnegative weight arrays. The sequence model also requires full sequences
+    and zero-based window starts; j0 takes precedence over window_index.
+    initial accepts a saved model or a two-state raw parameter vector.
+    Two-state optimization requires Torch; single-state CPU fitting uses SciPy.
     """
     if kind not in elastic.MODELS+('state2_local', 'state2_chain'):
         raise ValueError('Unknown elastic model: '+str(kind))

@@ -57,6 +57,12 @@ The sequence-dependent model requires the full amino-acid sequence and the zero-
 
 The frozen fitting sample contains 9894 observations from 194 ATLAS chains, with 51 observations per chain and equal row weights. The accompanying lists identify the 1744 test chains and the sequence groups used in the split. The fitted parameters are stored at full precision in `src/backbone_elasticity/data/models.json`.
 
+To extract features from a local ATLAS trajectory collection, supply its root directory. Each protein directory must contain its PDB topology and three `*_prod_R1_fit.xtc` to `*_prod_R3_fit.xtc` trajectories. This extraction requires the `md` dependencies.
+
+```sh
+python scripts/prepare_atlas.py --data-root /path/to/atlas --split test --output outputs/atlas_test
+```
+
 ```sh
 backbone-elasticity fit src/backbone_elasticity/data/atlas_training.npz --model single-state --output outputs/refitted.json
 backbone-elasticity evaluate src/backbone_elasticity/data/atlas_training.npz --model outputs/refitted.json --output outputs/refitted_scores.json
@@ -68,11 +74,30 @@ Fitting also accepts an NPZ file with aligned `x_left`, `x_right`, `tau`, and op
 
 The Zenodo archives retain the original saved protein coordinates in nanometers at 10 ps intervals. Analysis uses the complete eligible internal four-C-alpha windows. The published controlled-trajectory comparison uses `5 < time <= 500 ns` and a 0.1 ns evaluation stride. Each trajectory remains identifiable by protein system, force-field protocol, starting conformation, and repeat.
 
-The `simulations` directory contains starting structures, protocol settings, random seeds, and the OpenMM execution code. Native checkpoints preserve state continuity when a simulation is resumed. Published trajectories provide the inputs for reproducing the analysis.
+List the available archives, download a selected trajectory, and score it with the frozen coefficients.
+
+```sh
+python scripts/fetch_trajectories.py --data-root data/trajectories
+python scripts/fetch_trajectories.py --data-root data/trajectories --name Fs_AMBER99SB-ILDN_start01_repeat01.zip
+backbone-elasticity score-trajectory data/trajectories/Fs_AMBER99SB-ILDN_start01_repeat01.zip --model single-state --model two-state --stride 10 --output outputs/fs_scores.json
+```
+
+The `simulations` directory contains starting structures, protocol settings, random seeds, and the OpenMM execution code. Native checkpoints preserve state continuity when a simulation is resumed. See [simulation instructions](simulations/README.md) for task selection and fresh or resumed runs.
 
 ## Reference methods
 
 FB5-HMM, TorusDBN, and Lifson-Roig are available under `backbone_elasticity.references`. Their parameter sources and upstream components are documented in `third_party`. Published generative parameters and fitted Lifson-Roig weights retain their respective identities.
+
+[Reference-method instructions](third_party/README.md) cover published parameter acquisition, native sampling, fitting, continuous FB5-HMM evaluation, and the shared 36-interval comparison. The three reference methods retain their original geometric or helix-coil definitions.
+
+## Tests
+
+```sh
+python -m pip install -e '.[test]'
+python -m pytest -q
+```
+
+Tests cover normalization, likelihoods, fitted-parameter identities, geometry, trajectory selection, atomic features, and command-line examples. Tests that use published reference parameters or native samplers require the setup and environment variables documented in `third_party/README.md`.
 
 ## Coordinate conventions
 
