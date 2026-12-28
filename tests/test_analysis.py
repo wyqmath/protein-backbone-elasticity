@@ -11,7 +11,7 @@ def test_uniform_density_direction_and_helix_integrals(monkeypatch):
         return dict(grid=grid, mass=np.full((len(x_left), order), 1/order),
                     nll=np.full(len(x_left), np.log(2*np.pi)))
     monkeypatch.setattr(analysis.elastic, "predict", predict)
-    monkeypatch.setattr(analysis.geometry, "helix_mask", lambda length, x, xp, tau: np.broadcast_to(tau < 0, (len(x), order)))
+    monkeypatch.setattr(analysis.geometry, "helix_grid", lambda length, x, xp, tau: np.broadcast_to(tau < 0, (len(x), order)))
     scores = analysis.score_windows({}, np.array([.3,.4]), np.array([.4,.3]), np.array([-1.,1.]),
                                     np.full((2,3), 3.8), np.array([True,False]), order=order)
     values = dict(zip(analysis.METRICS, scores.T))
@@ -98,7 +98,7 @@ def test_trajectory_summary_keeps_every_valid_internal_window(monkeypatch):
         grid = -np.pi+(np.arange(8)+.5)*np.pi/4
         return dict(grid=grid,mass=np.full((len(x_left),8),1/8),nll=np.full(len(x_left),np.log(2*np.pi)))
     monkeypatch.setattr(analysis.elastic, "predict", predict)
-    monkeypatch.setattr(analysis.geometry, "helix_mask", lambda length,x,xp,tau: np.zeros((len(x),8),dtype=bool))
+    monkeypatch.setattr(analysis.geometry, "helix_grid", lambda length,x,xp,tau: np.zeros((len(x),8),dtype=bool))
     result = analysis.analyze_trajectory(trajectory, {"uniform":{}}, order=8, batch_size=2)
     assert windows_seen == [0,1,0]
     assert result["valid_observations"] == 3

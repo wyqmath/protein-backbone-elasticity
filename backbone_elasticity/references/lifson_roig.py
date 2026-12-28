@@ -334,18 +334,15 @@ def infer(model, sequence, *, topology, record=None, states=None, runs=False):
     return result
 
 def log_partition(model, sequence, *, topology):
-    """Unconditional finite-chain logZ, with chemically valid native states."""
     return infer(model, sequence, topology=topology)['log_z']
 
 def log_likelihood(model, record):
-    """Marginal mass of the observed binary conformations for one whole record."""
     sequence, topology = (record['sequence'], record.get('topology'))
     prior = log_partition(model, sequence, topology=topology)
     observed = infer(model, sequence, topology=topology, record=record)['log_z']
     return float(observed - prior)
 
 def state_log_probability(model, sequence, states, *, topology):
-    """Native state log mass (unknown=-1 marginalized), without angle conversion."""
     observed = infer(model, sequence, topology=topology, states=states)['log_z']
     return float(observed - log_partition(model, sequence, topology=topology))
 
@@ -387,7 +384,6 @@ def sample(model, sequence, n_samples, *, topology, record=None, states=None, se
     return out
 
 def record_nll_gradient(model, record):
-    """One-record NLL and exact dNLL/d[log_v,log_w], before record weighting."""
     sequence, topology = (record['sequence'], record.get('topology'))
     prior = infer(model, sequence, topology=topology)
     post = infer(model, sequence, topology=topology, record=record)
@@ -425,7 +421,6 @@ def save_parameters(model, path, *, diagnostics=None, extra_arrays=None, overwri
             os.unlink(temporary)
 
 def load_parameters(path):
-    """Load published/exported/adaptation checkpoint; return (LRModel, diagnostics)."""
     with np.load(path, allow_pickle=False) as archive:
         meta = json.loads(str(archive['metadata_json'].item()))
         if meta['schema'] != SCHEMA or meta['amino_acids'] != AMINO_ACIDS:
@@ -434,14 +429,12 @@ def load_parameters(path):
     return (model, meta.get('diagnostics', {}))
 
 class FitConvergenceError(RuntimeError):
-    """Fit did not meet declared convergence; diagnostics and model remain inspectable."""
 
     def __init__(self, model, diagnostics):
         self.model, self.diagnostics = (model, diagnostics)
         super().__init__('LR adaptation did not converge: ' + diagnostics['message'])
 
 def _grouped_statistics(log_v, log_w, segments, emissions):
-    """Original segment DP and site derivatives, shared by both objective paths."""
     z, v, w = (0.0, np.zeros(len(log_v)), np.zeros(len(log_v)))
     for start, stop in segments:
         one = _infer_segment(log_v[start:stop], log_w[start:stop], emissions[start:stop])
@@ -672,11 +665,9 @@ def export_parameters(model, path, *, sequence=None, topology=None, diagnostics=
     save_parameters(model, path, diagnostics=diagnostics, extra_arrays=arrays, overwrite=overwrite)
 
 def load_published(name='doig1994_figure2_reference'):
-    """Compatibility alias for the illustrative Doig example; not pretrained weights."""
     return load_doig_example(name)
 
 def load_fitted(path=None):
-    """Load embedded or external fitted LR weights with their training diagnostics."""
     if path is None:
         meta = deepcopy(_FITTED_METADATA)
         if meta['schema'] != SCHEMA or meta['amino_acids'] != AMINO_ACIDS:
@@ -692,5 +683,4 @@ def load_fitted(path=None):
     return (model, diagnostics)
 
 def forward_backward(model, sequence, *, topology, record=None, states=None, runs=False):
-    """Exact occupancy and optional maximal-segment statistics; angles are radians."""
     return infer(model, sequence, topology=topology, record=record, states=states, runs=runs)

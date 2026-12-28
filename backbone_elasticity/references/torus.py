@@ -82,7 +82,6 @@ class TorusParameters:
         return copy.deepcopy(self)
 
 def _read_upstream(path):
-    """Parse public labels without constructing a mutating upstream TorusNode."""
     result = {}
     lines = Path(path).read_text(encoding='utf-8').splitlines()
     index = 0
@@ -125,7 +124,6 @@ def _log_i0(x):
     return np.abs(x) + np.log(i0e(x))
 
 def _a_over_r(r):
-    """I1(r)/(r I0(r)), including its continuous value 1/2 at zero."""
     r = np.asarray(r, dtype=float)
     return np.divide(i1e(r), r * i0e(r), out=np.full_like(r, 0.5), where=r > 1e-12)
 
@@ -167,7 +165,6 @@ def _normalizer_cached(k_tuple, rtol):
     return (float(math.log(4 * np.pi) + scale + math.log(mass)), integral[1:] / mass, relative_error)
 
 def normalizer(kappa, *, rtol=2e-10):
-    """Return (log Z, d log Z/d[k1,k2,k3], quadrature relative error estimate)."""
     if not 1e-13 <= rtol <= 0.0001:
         raise ValueError('rtol must lie in [1e-13,1e-4]')
     logz, gradient, error = _normalizer_cached(tuple(np.asarray(kappa, float)), float(rtol))
@@ -177,7 +174,6 @@ def log_normalizers(model, *, rtol=2e-10):
     return np.asarray([normalizer(k, rtol=rtol)[0] for k in model.kappa])
 
 def angle_log_likelihoods(model, angles, mask=None, *, rtol=2e-10):
-    """N by 55 log densities, integrating each masked coordinate separately."""
     a = np.asarray(angles, dtype=float)
     if a.ndim != 2 or a.shape[1] != 2:
         raise ValueError('angles must be N by 2')
@@ -280,7 +276,6 @@ def records_from_dihedrals(sequence, phi, psi, omega=None, *, peptide_connected,
     return records
 
 def _signed_dihedral(points):
-    """Standard projected-bond atan2; NaN for undefined/collinear geometry."""
     b0 = points[..., 0, :] - points[..., 1, :]
     b1 = points[..., 2, :] - points[..., 1, :]
     b2 = points[..., 3, :] - points[..., 2, :]
@@ -318,7 +313,6 @@ def _log_emissions(model, r, rtol):
     return value
 
 def emission_log_likelihoods(model, record, *, rtol=2e-10):
-    """L by 55 joint emission log likelihoods, with SS marginalized."""
     return _log_emissions(model, _record(record), rtol)
 
 def hidden_inference(model, log_emissions, *, transitions=True):
@@ -370,7 +364,6 @@ def score(model, records, *, conditional_on_sequence=False, rtol=2e-10):
     return {'weighted_log_likelihood': total, 'per_record': per_record, 'conditional_on_sequence': bool(conditional_on_sequence)}
 
 def _angular_stats(model, r, gamma):
-    """State occupancy and six raw circular moments, conditional on observations."""
     m, a = (r['mask'], r['angles'])
     moments = np.zeros((STATES, 6))
     occupancy = np.zeros(STATES)
@@ -476,7 +469,6 @@ def _maximization(model, stats, *, rtol, mstep_maxiter, mstep_gtol, max_kappa):
     return (new, diagnostics)
 
 def save_parameters(model, path, *, diagnostics=None):
-    """Exclusive .npz + .json write. Caller supplies a new path; no pickle."""
     path = Path(path)
     if path.suffix != '.npz':
         raise ValueError('Parameter path must end in .npz')
@@ -489,7 +481,6 @@ def save_parameters(model, path, *, diagnostics=None):
     return path
 
 def load_parameters(path):
-    """Read a checkpoint/export NPZ; upstream text is handled by load_published."""
     path = Path(path)
     metadata = json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))
     if metadata['schema'] != SCHEMA:
@@ -598,7 +589,6 @@ def fit(records, initial=None, *, record_protein_ids, fitting_protein_ids, expec
 adapt = fit
 
 def _stationary(transition):
-    """A normalized stationary distribution, including reducible chains."""
     matrix = np.vstack((transition.T - np.eye(STATES), np.ones(STATES)))
     rhs = np.r_[np.zeros(STATES), 1.0]
     from scipy.optimize import lsq_linear

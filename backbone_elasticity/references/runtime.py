@@ -31,7 +31,6 @@ def torus_build_command(upstream_source, upstream_build, output, *, compiler="g+
 
 def build_plan(source, build, output, *, jobs=1, compiler="g++", fortran="gfortran",
                configure_args=()):
-    """Return (argv, cwd) pairs without running a compiler or creating directories."""
     if isinstance(jobs, bool) or not isinstance(jobs, int) or jobs < 1:
         raise ValueError("jobs must be a positive integer")
     source, build, output = (Path(x).absolute() for x in (source, build, output))
@@ -46,7 +45,6 @@ def build_plan(source, build, output, *, jobs=1, compiler="g++", fortran="gfortr
 
 def build_native(source, build, output, *, jobs=1, compiler="g++", fortran="gfortran",
                  configure_args=()):
-    """Explicit execution; callers choose permitted compute resources. No scheduler calls."""
     source, build, output = (Path(x).absolute() for x in (source, build, output))
     if os.name == "nt":
         raise RuntimeError("Use Linux or WSL for the POSIX BackboneDBN C++ runtime")

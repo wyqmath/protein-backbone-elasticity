@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.special import logsumexp
 
-MODELS = ('local4', 'product6', 'sum6', 'min6', 'linear8', 'aniso8_free', 'aniso8_psd')
+MODELS = ('local4', 'product6', 'sum6', 'min6', 'linear8', 'aniso8_free', 'aniso8_psd', 'smooth20')
 PARAMETERS = ('a0', 'b0', 'c0', 'd0', 'a1', 'b1', 'c2', 'd2')
 LAMBDA = 1e-4
 
@@ -14,7 +14,6 @@ def harmonics(tau):
 
 
 def circle(order=1024):
-    """Midpoint grid on [-pi,pi), with four circular harmonics."""
     if isinstance(order, (bool, np.bool_)) or not isinstance(order, (int, np.integer)) or order < 32:
         raise ValueError('Circle order must be an integer >=32')
     grid = -np.pi + (np.arange(order)+.5)*(2*np.pi/order)
@@ -40,10 +39,12 @@ def _torsions(tau, n):
 
 
 def features(x_left, x_right, model):
-    """Return [rows,4,parameters] raw coefficient design."""
     if model not in MODELS:
         raise ValueError('Unknown elastic model: '+str(model))
     left, right = _rows(x_left, x_right)
+    if model == 'smooth20':
+        terms = np.column_stack((np.ones_like(left), left, right, left*right, right**2))
+        return (np.eye(4)[None, :, :, None]*terms[:, None, None, :]).reshape(len(left), 4, 20)
     p = 4 if model == 'local4' else 6 if model in ('product6', 'sum6', 'min6') else 8
     design = np.zeros((len(left), 4, p))
     design[:, :4, :4] = np.eye(4)
@@ -67,7 +68,6 @@ def coefficients(fitted, x_left, x_right):
 
 
 def psd_margin(beta, gradient=False):
-    """Smallest eigenvalue of [[a1,-2*d2],[-2*d2,a1+4*c2]]."""
     b = np.asarray(beta, float)
     if b.shape != (8,) or not np.isfinite(b).all():
         raise ValueError('PSD model has exactly eight finite raw coefficients')
@@ -92,13 +92,7 @@ def stiffness(beta):
 
 def predict(fitted, x_left, x_right, *, order=1024, tau=None, sequence=None,
             window_index=None, device='cpu'):
-    """Return grid[Q], midpoint mass[N,Q], and observed density nll[N] or None.
-
-    Density per radian equals mass/(2*pi/order). Bends are one-dimensional
-    arrays divided by pi; tau is in radians. Chain models need complete
-    sequence string(s) and one zero-based four-Cα window_index per row.
-    """
-    if fitted['model'] in ('state2_local', 'state2_chain'):
+    if fitted['model'] in ('state2_local', 'state2_noz', 'state2_chain'):
         from .two_state import predict as predict_states
         return predict_states(fitted, x_left, x_right, order=order, tau=tau,
                               sequence=sequence, window_index=window_index, device=device)
@@ -132,5 +126,4 @@ def predict(fitted, x_left, x_right, *, order=1024, tau=None, sequence=None,
 
 
 def probabilities(fitted, x_left, x_right, order=1024, device='cpu'):
-    """Return midpoint masses [rows,order]."""
     return predict(fitted, x_left, x_right, order=order, device=device)['mass']

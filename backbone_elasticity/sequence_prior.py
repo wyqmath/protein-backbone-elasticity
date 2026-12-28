@@ -5,14 +5,6 @@ STATES = (-1, 1)
 
 
 class IsingPairs:
-    """Fixed input rows; construct another instance for candidate sequences.
-
-    Inputs are copied. j0 must be integral and its pair must lie in the chain.
-    j0=-1 is accepted to expose the first edge for boundary checks; ordinary
-    four-CA observations use nonnegative j0. No four-residue truncation occurs.
-    unknown_records contains (unique_sequence_index, zero_based_site, symbol),
-    once per unknown site, not once per repeated observation.
-    """
 
     def __init__(self, sequences_per_row, j0_rows):
         import operator
@@ -91,7 +83,6 @@ class IsingPairs:
 
     @staticmethod
     def _message(previous, derivative, codes, fields, coupling, with_jac):
-        """One inclusive normalized log message and its normalized sensitivity."""
         import numpy as np
 
         local = fields[codes]
@@ -124,13 +115,6 @@ class IsingPairs:
         return value, sensitivity
 
     def evaluate(self, fields20, J, with_jac=True):
-        """Return (log_pair, jac_log_pair) as read-only float64 NumPy arrays.
-
-        Shapes: (n,2,2), (n,2,2,21). With with_jac=False the second result is
-        None and sensitivities are skipped, unless the exact point is cached.
-        J may be zero or negative. Cache is a single exact parameter point,
-        private to this fixed-input instance; no source or disk cache is used.
-        """
         import numpy as np
 
         fields20 = np.asarray(fields20, dtype=np.float64)
@@ -199,15 +183,6 @@ class IsingPairs:
         return log_pair, jac
 
     def differentiable_log_pair(self, fields_tensor20, J_tensor):
-        """First-order torch wrapper using a saved analytic Jacobian.
-
-        Both inputs must be real floating tensors on the same device. Fields
-        have shape (20,), J has one element (its shape is preserved in backward).
-        Output is (n,2,2) on that device with the promoted input dtype. Forward
-        does NumPy float64 CPU message passing; no long-chain autograd graph is
-        constructed. Backward contracts the saved Jacobian on the input device.
-        Higher derivatives are intentionally unsupported.
-        """
         import torch
         from torch.autograd.function import once_differentiable
 

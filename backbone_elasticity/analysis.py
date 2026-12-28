@@ -22,12 +22,6 @@ def _numpy(value):
 
 def score_windows(fit, x_left, x_right, tau, lengths, h, *, sequence=None,
                   window_index=None, order=1024, device="cpu"):
-    """One row per valid window; density NLL in radians, bends normalized by pi.
-
-    Direction is tau < 0 versus tau >= 0. Within-direction NLL is total density
-    NLL minus the Bernoulli direction NLL. Predicted helix mass integrates the
-    existing 0.5-A proper-rotation template mask over the supplied midpoint grid.
-    """
     if order < 2 or order % 2:
         raise ValueError("Use an even quadrature order >= 2 for the two half-circles")
     prediction = elastic.predict(fit, x_left, x_right, order=order, tau=tau,
@@ -49,14 +43,14 @@ def score_windows(fit, x_left, x_right, tau, lengths, h, *, sequence=None,
     negative = np.asarray(tau) < 0
     half = grid < 0
     pn = mass[:, half].sum(axis=1)
-    direction = -np.log(np.maximum(np.where(negative, pn, 1-pn), np.finfo(float).tiny))
+    direction = -np.log(np.maximum(np.where(negative, pn, mass[:, ~half].sum(axis=1)), np.finfo(float).tiny))
     ph = np.empty(len(tau))
     for lo in range(0, len(tau), 128):
         hi = min(lo + 128, len(tau))
-        masks = _numpy(geometry.helix_mask(np.asarray(lengths)[lo:hi, None, :], np.asarray(x_left)[lo:hi, None],
-                                           np.asarray(x_right)[lo:hi, None], grid[None, :]))
+        masks = _numpy(geometry.helix_grid(np.asarray(lengths)[lo:hi], np.asarray(x_left)[lo:hi],
+                                          np.asarray(x_right)[lo:hi], grid))
         if masks.shape != mass[lo:hi].shape:
-            raise ValueError("geometry.helix_mask must return [observations, quadrature]")
+            raise ValueError("geometry.helix_grid must return [observations, quadrature]")
         ph[lo:hi] = np.sum(mass[lo:hi] * masks, axis=1)
     c, s = np.cos(tau), np.sin(tau)
     pc, ps = mass @ np.cos(grid), mass @ np.sin(grid)
@@ -65,6 +59,34 @@ def score_windows(fit, x_left, x_right, tau, lengths, h, *, sequence=None,
                             (pn-negative)**2, (ph-h)**2, c, s, pc, ps,
                             negative*c, negative*s, (~negative)*c, (~negative)*s,
                             nc, ns, pc-nc, ps-ns))
+
+
+def score_local_models(rows, fits, *, order=1024, device="cpu"):
+    grid, _ = elastic.circle(order)
+    if order % 2:
+        raise ValueError("Use an even quadrature order for torsion signs")
+    weights = np.asarray(rows["weight"], float)
+    if np.any(weights < 0) or not np.isclose(weights.sum(), 1.):
+        raise ValueError("Scoring weights must be nonnegative and sum to one")
+    totals = {name: np.zeros(4) for name in fits}
+    for start in range(0, len(weights), 128):
+        s = slice(start, start + 128)
+        x, y, tau = (rows[k][s] for k in ("x_left", "x_right", "tau"))
+        mask = geometry.helix_grid(rows["lengths"][s], x, y, grid)
+        for name, fit in fits.items():
+            pred = elastic.predict(fit, x, y, order=order, tau=tau, device=device)
+            mass = pred["mass"]
+            pn = mass[:, :order//2].sum(axis=1)
+            ps = np.where(tau < 0, pn, mass[:, order//2:].sum(axis=1))
+            sign = -np.log(np.maximum(ps, np.finfo(float).tiny))
+            totals[name] += np.stack((pred["nll"], sign, pn, (mass*mask).sum(axis=1))) @ weights[s]
+    negative = weights @ (rows["tau"] < 0)
+    helix = weights @ rows["h"]
+    return {name: dict(nll=loss, direction_nll=sign, within_direction_nll=loss-sign,
+                       observed_negative=negative, predicted_negative=pn,
+                       observed_helix=helix, predicted_helix=ph,
+                       negative_error_pp=100*abs(pn-negative), helix_error_pp=100*abs(ph-helix))
+            for name, (loss, sign, pn, ph) in totals.items()}
 
 
 def _finish(identity, model, index, count, weight, sums):
@@ -86,12 +108,6 @@ def _finish(identity, model, index, count, weight, sums):
 
 def analyze_trajectory(source, fits, *, data_root=None, output=None, stride=1,
                        start_ns=5.0, stop_ns=500.0, order=1024, device="cpu", batch_size=128):
-    """Return JSON-compatible trajectory and window summaries; optionally save.
-
-    ``fits`` maps model names to already fixed parameter dictionaries. All models
-    see the same geometry-valid observations. ``output`` is a user-owned directory.
-    No cross-trajectory or cross-repeat aggregation is implicit.
-    """
     if not fits or batch_size < 1:
         raise ValueError("Supply fixed fits and a positive batch_size")
     trajectory = source if isinstance(source, Trajectory) else Trajectory(source, data_root=data_root)

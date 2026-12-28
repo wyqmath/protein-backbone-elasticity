@@ -37,13 +37,6 @@ class TrajectoryChunk:
 
 
 class Trajectory:
-    """One extracted archive directory or one ZIP; at most one chunk in memory.
-
-    ``data_root`` resolves a relative source. Metadata reads never load frames.
-    ``iter_chunks`` yields selected arrays and zero-based original frame indices.
-    Exposure is overlap of each retained *original* report interval with the time
-    cut. With stride > 1 it is sampled exposure, not reconstructed full exposure.
-    """
     def __init__(self, source, *, data_root=None):
         self.path = Path(data_root or ".") / Path(source)
         with self._container() as container:
@@ -93,11 +86,6 @@ class Trajectory:
                 return handle.read().decode("utf-8")
 
     def iter_chunks(self, *, start_ns=5.0, stop_ns=500.0, stride=1):
-        """Yield frames with start_ns < production time <= stop_ns.
-
-        Time is strictly increasing across committed chunks. Invalid coordinate
-        values are retained for the geometry/atomic validity masks to reject.
-        """
         if isinstance(stride, bool) or not isinstance(stride, (int, np.integer)) or stride < 1:
             raise ValueError("stride must be a positive integer")
         if not np.isfinite([start_ns, stop_ns]).all() or not 0 <= start_ns < stop_ns:
@@ -138,7 +126,6 @@ class Trajectory:
 
 
 def discover(data_root):
-    """Find archives and extracted trajectory roots, excluding partial downloads."""
     root = Path(data_root)
     if root.is_file() or (root / "trajectory.json").is_file():
         return [root]

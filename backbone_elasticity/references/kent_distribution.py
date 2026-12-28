@@ -58,7 +58,6 @@ class _KentNormalizer:
         return self._finish(integral, k, b, s, upper)
 
     def reference(self, k, b):
-        """Independent adaptive rule, with an explicit I0-layer breakpoint."""
         s, upper = self._domain(k, b)
         layer = math.sqrt(s / (2 * b)) if b > 0 else upper
         points = sorted({min(upper, 1.0), min(upper, layer)})
@@ -118,7 +117,6 @@ class _KentNormalizer:
         return dict(normalizer_selfcheck_max_abs_error=max(errors), stress_kappa_max=1000000.0, stress_rho_max=2 * 499999.9 / 1000000.0)
 
 def _rotation(angles):
-    """R=Rx Ry Rz and its explicit derivatives; ROW axes use A=A0 @ R."""
     ca, cb, cc = np.cos(angles)
     sa, sb, sc = np.sin(angles)
     rx = np.array(((1, 0, 0), (0, ca, -sa), (0, sa, ca)), float)

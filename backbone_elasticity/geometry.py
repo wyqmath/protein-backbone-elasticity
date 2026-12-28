@@ -4,14 +4,12 @@ import numpy as np
 
 
 def ideal_helix():
-    """Four Cα positions in Å: radius 2.3, rise 1.5, rotation 100 degrees."""
     i = np.arange(4, dtype=float)
     return np.column_stack((2.3*np.cos(np.deg2rad(100)*i),
                             2.3*np.sin(np.deg2rad(100)*i), 1.5*i))
 
 
 def proper_rmsd(coords):
-    """RMSD in Å after translation and proper rotation (reflections excluded)."""
     coords = np.asarray(coords, dtype=float)
     if coords.shape[-2:] != (4, 3):
         raise ValueError('Expected [..., 4, 3] coordinates in Angstrom')
@@ -31,11 +29,6 @@ def proper_rmsd(coords):
 
 
 def four_coordinates(lengths, x_left, x_right, tau):
-    """Build [...,4,3] coordinates using Å lengths and the signed Frenet convention.
-
-    All leading dimensions broadcast. For N rows and Q torsions use
-    lengths[:,None,:], x_left[:,None], x_right[:,None], tau[None,:].
-    """
     lengths = np.asarray(lengths, dtype=float)
     if lengths.ndim < 1 or lengths.shape[-1] != 3:
         raise ValueError('Expected [..., 3] bond lengths in Angstrom')
@@ -60,11 +53,6 @@ def four_coordinates(lengths, x_left, x_right, tau):
 
 
 def helix_mask(lengths, x_left, x_right, tau):
-    """Broadcastable proper-four-Cα RMSD <=0.5 Å at fixed lengths and bends.
-
-    This is the geometric event alone; apply observe()['valid'] separately
-    when integrating predictions for observed windows.
-    """
     lengths = np.asarray(lengths, dtype=float)
     if lengths.ndim < 1 or lengths.shape[-1] != 3:
         raise ValueError('Expected [..., 3] bond lengths in Angstrom')
@@ -81,13 +69,6 @@ def helix_mask(lengths, x_left, x_right, tau):
 
 
 def observe(ca, *, units='nm', device='cpu'):
-    """Observe [frames,residues,3] Cα chains (at least four residues).
-
-    Returns [frames,residues-3] x_left/x_right (turn/pi), tau (radians),
-    valid, h, rmsd (Å), and lengths [...,3] (Å). Valid windows have each
-    length strictly between 2.5 and 4.5 Å and bends in (1e-6,pi-1e-6).
-    Input chains must already be continuous across periodic boundaries.
-    """
     if str(device) != 'cpu':
         raise ValueError('Geometry uses the NumPy CPU backend; use device="cpu"')
     unit = str(units).lower()
@@ -119,3 +100,38 @@ def observe(ca, *, units='nm', device='cpu'):
     return dict(x_left=bend[:, :-1]/np.pi, x_right=bend[:, 1:]/np.pi,
                 tau=tau, valid=valid, h=(rmsd <= .5) & valid,
                 rmsd=rmsd, lengths=lengths)
+
+
+def helix_grid(lengths, x, y, grid):
+    lengths = np.asarray(lengths, dtype=float)
+    template = ideal_helix()
+    template -= template.mean(axis=0)
+    l0, l1, l2 = lengths.T
+    x, y = np.pi*np.asarray(x), np.pi*np.asarray(y)
+    a, b = -l0*np.cos(x), l1+l2*np.cos(y)
+    v, w = l0*np.sin(x), l2*np.sin(y)
+    U = a[:, None]*template[0]+l1[:, None]*template[2]+b[:, None]*template[3]
+    V, W = v[:, None]*template[0], w[:, None]*template[3]
+    UV, UW, VW = np.cross(U, V), np.cross(U, W), np.cross(V, W)
+
+    def dot(A, B):
+        return np.sum(A*B, axis=1)[:, None]
+
+    ct, st = np.cos(grid)[None, :], np.sin(grid)[None, :]
+    norm0 = (a*a+l1*l1+b*b+v*v+w*w-((a+l1+b)**2+v*v+w*w)/4)
+    norm = norm0[:, None]-.5*(v*w)[:, None]*ct
+    z = .5*(norm+np.sum(template*template)-4*.5**2)
+    f = dot(U, U)+dot(V, V)+dot(W, W)+2*dot(V, W)*ct
+    j = dot(UV, UV)+dot(UW, UW)+2*dot(UV, UW)*ct+dot(VW, VW)*st**2
+    det = dot(U, VW)*st
+    p = (z*z-f)**2-8*det*z-4*j
+    d1 = z*(z*z-f)-2*det
+    d2 = 3*z*z-f
+    yes = (p <= 0) | (d1 <= 0) | (d2 <= 0) | (z <= 0)
+    scale = np.maximum(1., np.abs(z)+np.sqrt(np.maximum(f, 0)))
+    near = ((abs(p) <= 1.e-10*scale**4) | (abs(d1) <= 1.e-10*scale**3)
+            | (abs(d2) <= 1.e-10*scale**2) | (abs(z) <= 1.e-10*scale))
+    if near.any():
+        i, k = np.where(near)
+        yes[i, k] = helix_mask(lengths[i], x[i]/np.pi, y[i]/np.pi, grid[k])
+    return yes

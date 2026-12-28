@@ -1,7 +1,3 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
-// Copyright (C) 2006-2008 Wouter Boomsma.
-// Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/
-// Modified bridge: stable normalization/sampling and corrected backbone geometry.
 #include <algorithm>
 #include <cerrno>
 #include <cmath>
@@ -99,7 +95,6 @@ void require_complete_parameters(Parameters &p) {
         for (unsigned j=0; j<ek[h].size(); ++j)
             if (ek[h][j]<0) throw std::runtime_error("Negative envelope concentration");
     }
-    // Construction of the legacy TorusNode now cannot generate/write caches.
 }
 
 double wrap(double x) { return std::remainder(x, 2*M_PI); }
@@ -117,8 +112,6 @@ struct AngularState {
         std::vector<double> terms(ek.size());
         double maximum = -std::numeric_limits<double>::infinity();
         for (unsigned j=0; j<ek.size(); ++j) {
-            // Cache transcendental constants without reassociating the original
-            // additions/subtractions: rejection decisions must remain bitwise.
             terms[j] = log_ep[j]+ek[j]*std::cos(y-em[j])-log_i0_ek[j]-log_two_pi;
             maximum = std::max(maximum, terms[j]);
         }
@@ -127,7 +120,6 @@ struct AngularState {
         return maximum+std::log(mass);
     }
     void certify() {
-        // log marginal derivative <= k2+|k3|. Mixture derivative <= max ek.
         const unsigned grid=16384;
         double maximum = -std::numeric_limits<double>::infinity();
         for (unsigned i=0; i<grid; ++i) {
@@ -140,9 +132,6 @@ struct AngularState {
     }
 };
 
-// This CRTP extension uses the original HMM directly but avoids constructing
-// TorusNode, whose constructor recomputes an approximate normalizer even when
-// supplied a valid exact cache. It introduces no new statistical parameters.
 class ControlledDBN : public BackboneDBN<ControlledDBN> {
     boost::variate_generator<RandomNumberEngine&, boost::uniform_real<> > uniform;
     std::vector<AngularState> distributions;
@@ -154,7 +143,6 @@ class ControlledDBN : public BackboneDBN<ControlledDBN> {
 
     double vm(double k, double mean) {
         if (k<=1e-5) {
-            // Exact uniform-proposal rejection for small k; k=0 is uniform.
             for (;;) {
                 double x = (2*uniform()-1)*M_PI;
                 if (std::log(uniform()) <= k*(std::cos(x)-1)) return wrap(x+mean);
@@ -223,9 +211,6 @@ public:
         return BackboneDBN<ControlledDBN>::_get_emission_log(pos,h,backup);
     }
     double forward_log(int start, int end, bool backup=false) {
-        // In this bridge parameters never change. Full AA-only messages depend
-        // on AA observations, not the sampled hidden/SS/cis/angle values.
-        // Keep SS latent (marginalized), and invalidate on any other request.
         bool cacheable=start==0 && end==this->size() && !backup &&
             this->aaNode->fixed && !this->ssNode->fixed &&
             !this->hiddenNode->fixed && !cisNode->fixed;
@@ -244,8 +229,6 @@ public:
         forward_cached=false;
         double ll=BackboneDBN<ControlledDBN>::forward_log(start,end,backup);
         if (!finite_number(ll)) throw std::runtime_error("Zero probability in controlled forward pass");
-        // Upstream's backtrack converts unscaled log messages with exp().
-        // Center every row before that conversion, retaining the true ll.
         for (int i=0; i<end-start; ++i) {
             double maximum=*std::max_element(this->fw[i],this->fw[i]+states);
             if (!finite_number(maximum)) throw std::runtime_error("Unreachable forward row");
@@ -330,11 +313,6 @@ std::vector<Vector_3D> author_backbone(const std::vector<int> &aa,
                 const Vector_3D displacement(length*std::cos(M_PI-angle),
                     length*std::cos(M_PI-dihedral)*std::sin(M_PI-angle),
                     length*std::sin(M_PI-dihedral)*std::sin(M_PI-angle));
-                // The preceding bond can belong to residue i-1. For example,
-                // placing N_Gly after Phe sees the actual CA_Phe-C_Phe bond
-                // (1.525 A), not Gly's 1.516 A CA-C constant. Dividing by the
-                // latter makes bc/nbc nonunit and changes the sampled torsion.
-                // Normalize actual placed coordinates so the basis is a rotation.
                 const Vector_3D bc=(v1-v2).normalize();
                 const Vector_3D normal=crossProduct(v1-v3,bc).normalize();
                 const Vector_3D nbc=crossProduct(bc,normal).normalize();
@@ -525,7 +503,11 @@ int run(int argc,char **argv) {
         std::string key=argv[i];
         if (key=="--help") {
             std::cout<<"--parameters FILE --sequence AA --seed UINT32 --count N --out-prefix PREFIX"
-                     <<" [--engine controlled|upstream] [--probe-angles TEXT_TWO_COLUMNS]\n";
+                     <<" [--engine controlled|upstream] [--probe-angles TEXT_TWO_COLUMNS]\n\n"
+                     <<"SPDX-License-Identifier: LGPL-3.0-or-later\n"
+                     <<"Copyright (C) 2006-2008 Wouter Boomsma.\n"
+                     <<"Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/\n"
+                     <<"Modified bridge: stable normalization/sampling and corrected backbone geometry.\n";
             return 0;
         }
         if (++i==argc) throw std::runtime_error("Missing option value");
@@ -559,7 +541,7 @@ int run(int argc,char **argv) {
     }
     return 0;
 }
-} // namespace
+}
 
 int main(int argc,char **argv) {
     try { return run(argc,argv); }

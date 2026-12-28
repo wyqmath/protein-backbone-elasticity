@@ -41,10 +41,19 @@ def _features(path):
                 data[key] = np.asarray(values, dtype=np.int64)
             else:
                 data[key] = np.asarray(values, dtype=float)
+        lengths = ("length_1", "length_2", "length_3")
+        if any(k in data for k in lengths):
+            if not all(k in data for k in lengths):
+                raise ValueError("Supply all three bond lengths in angstroms")
+            data["lengths"] = np.column_stack([data.pop(k) for k in lengths])
     for key in ("x_left", "x_right"):
         if key not in data:
             raise ValueError("The input requires x_left and x_right columns")
     count = len(data["x_left"])
+    if "lengths" in data:
+        lengths = data["lengths"]
+        if lengths.shape != (count, 3) or not np.isfinite(lengths).all() or (lengths <= 0).any():
+            raise ValueError("Supply three positive, finite bond lengths per row")
     if not count or np.asarray(data["x_left"]).ndim != 1 or data["x_right"].shape != (count,):
         raise ValueError("Bending inputs must be nonempty aligned vectors")
     return data
@@ -61,6 +70,8 @@ def _write_json(path, data):
 def _predict(fitted, data, order, sequence, device):
     from .elastic import predict
 
+    if order % 2:
+        raise ValueError("Use an even quadrature order for torsion signs")
     count = len(data["x_left"])
     is_sequence = fitted["model"] == "state2_chain"
     sequences = data.get("sequence")
@@ -92,6 +103,20 @@ def _predict(fitted, data, order, sequence, device):
                     result[key] = np.empty((count,) + value.shape[1:], dtype=value.dtype)
                 result[key][selected] = value
     result["p_negative"] = result["mass"][:, result["grid"] < 0].sum(axis=1)
+    result["p_nonnegative"] = result["mass"][:, result["grid"] >= 0].sum(axis=1)
+    if "tau" in data:
+        result["density_at_tau"] = np.exp(-result["nll"])
+    if "lengths" in data:
+        from .geometry import helix_grid, helix_mask
+
+        lengths, x, y = data["lengths"], data["x_left"], data["x_right"]
+        result["p_helix"] = np.empty(count)
+        for start in range(0, count, 128):
+            s = slice(start, start + 128)
+            mask = helix_grid(lengths[s], x[s], y[s], result["grid"])
+            result["p_helix"][s] = np.sum(result["mass"][s]*mask, axis=1)
+        if "tau" in data:
+            result["observed_helix"] = helix_mask(lengths, x, y, data["tau"])
     return result
 
 
@@ -102,7 +127,7 @@ def _summaries(data, answer):
         raise ValueError("Evaluation requires observed tau in radians")
     pnegative = answer["p_negative"]
     negative = np.asarray(data["tau"]) < 0
-    direction = -np.log(np.maximum(np.where(negative, pnegative, 1 - pnegative), np.finfo(float).tiny))
+    direction = -np.log(np.maximum(np.where(negative, pnegative, answer["p_nonnegative"]), np.finfo(float).tiny))
     values = {
         "negative_log_density": answer["nll"],
         "direction_loss": direction,
@@ -110,17 +135,10 @@ def _summaries(data, answer):
         "observed_negative": negative.astype(float),
         "predicted_negative": pnegative,
     }
-    if "lengths" in data:
-        from .geometry import helix_mask
-
-        mask = helix_mask(
-            np.asarray(data["lengths"])[:, None, :],
-            data["x_left"][:, None], data["x_right"][:, None], answer["grid"][None, :],
-        )
-        values["predicted_helix"] = np.sum(answer["mass"] * mask, axis=1)
-        observed = data.get("h", data.get("helix"))
-        if observed is not None:
-            values["observed_helix"] = np.asarray(observed, float)
+    if "p_helix" in answer:
+        values["predicted_helix"] = answer["p_helix"]
+        observed = data.get("h", data.get("helix", answer["observed_helix"]))
+        values["observed_helix"] = np.asarray(observed, float)
     weight = data.get("weight")
     result = {"observations": len(data["tau"]), "row_weighted": summarize(values, weight)}
     if "protein_id" in data:
@@ -153,6 +171,11 @@ def main(argv=None):
     sub.add_parser("models", help="List frozen model names")
     for name, (_, _, help_text) in commands.items():
         sub.add_parser(name, help=help_text)
+    cv = sub.add_parser("cross-validate", help="Score held-out ATLAS sequence groups")
+    cv.add_argument("input", type=Path, help="Features from prepare-atlas --split cv")
+    cv.add_argument("--output", type=Path, required=True)
+    cv.add_argument("--refit", action="store_true", help="Refit all four models on the training folds")
+    cv.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     trajectory = sub.add_parser("score-trajectory", help="Score a saved protein trajectory")
     trajectory.add_argument("input", type=Path)
     trajectory.add_argument("--model", action="append")
@@ -162,6 +185,7 @@ def main(argv=None):
     trajectory.add_argument("--stop-ns", type=float, default=500.0)
     trajectory.add_argument("--order", type=int, default=1024)
     trajectory.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    scoring = [cv, trajectory]
     for command in ("predict", "evaluate", "fit"):
         option = sub.add_parser(command)
         option.add_argument("input", type=Path)
@@ -171,8 +195,11 @@ def main(argv=None):
         if command != "fit":
             option.add_argument("--order", type=int, default=1024)
             option.add_argument("--sequence")
+            scoring.append(option)
         else:
             option.add_argument("--maxiter", type=int, default=500)
+    for command in scoring:
+        command.add_argument("--fold", type=int, choices=range(1, 6), help="Held-out ATLAS fold")
     args = parser.parse_args(argv)
     if args.command == "models":
         output = {name: load_model(name)["parameter_count"] for name in available_models()}
@@ -181,14 +208,23 @@ def main(argv=None):
     if args.output.exists():
         parser.error("Output already exists: " + str(args.output))
     try:
+        if args.command == "cross-validate":
+            from .atlas import cross_validate
+
+            result = cross_validate(args.input, fold=args.fold, refit=args.refit, device=args.device)
+            _write_json(args.output, result)
+            print(str(args.output))
+            return 0
         if args.command == "score-trajectory":
             from .analysis import analyze_trajectory
 
-            fits = {name: load_model(name) for name in (args.model or ["single-state", "two-state"])}
+            fits = {name: load_model(name, fold=args.fold) for name in (args.model or ["single-state", "two-state"])}
             result = analyze_trajectory(
                 args.input, fits, stride=args.stride, start_ns=args.start_ns,
                 stop_ns=args.stop_ns, order=args.order, device=args.device,
             )
+            if args.fold is not None:
+                result["fit_fold"] = args.fold
             _write_json(args.output, result)
             print(str(args.output))
             return 0
@@ -200,7 +236,7 @@ def main(argv=None):
             fitted = fit_model(name, data, maxiter=args.maxiter, device=args.device)
             _write_json(args.output, fitted)
         else:
-            fitted = load_model(args.model)
+            fitted = load_model(args.model, fold=args.fold)
             answer = _predict(fitted, data, args.order, args.sequence, args.device)
             if args.command == "predict":
                 args.output.parent.mkdir(parents=True, exist_ok=True)

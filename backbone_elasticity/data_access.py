@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from .atlas import cohort, extract_chain, sample_features
+from .atlas import cohort, extract_chain, fold_samples, sample_features
 
 
 FB5_URL = "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.0020131.sd001&type=supplementary"
@@ -203,13 +203,14 @@ def trajectories_main(argv=None):
 def atlas_main(argv=None):
     parser = argparse.ArgumentParser(
         prog="backbone-elasticity prepare-atlas",
-        description="Prepare features from the ATLAS training or test cohort.")
+        description="Prepare ATLAS features for a fixed split or fivefold cross-validation.")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--split", choices=("train", "test"), default="test")
+    parser.add_argument("--split", choices=("train", "test", "cv"), default="test")
     parser.add_argument("--protein", action="append")
     args = parser.parse_args(argv)
     entries = cohort(args.split)
+    indices = {row["protein"]: i for i, row in enumerate(entries)}
     if args.protein:
         entries = [row for row in entries if row["protein"] in args.protein]
         if len(entries) != len(set(args.protein)):
@@ -219,8 +220,17 @@ def atlas_main(argv=None):
         if target.exists():
             raise FileExistsError(target)
         values = extract_chain(args.data_root, row["protein"], group=row["group"])
-        sample = sample_features(values, cap=51 if args.split == "train" else 4000,
-                                 training=args.split == "train")
+        if args.split == "cv":
+            sample = fold_samples(values, indices[row["protein"]])
+        else:
+            train = args.split == "train"
+            sample = sample_features(values, cap=51 if train else 4000, training=train)
+            if not train:
+                keep = sample["time_ns"] > 5
+                sample = {key: value[keep] for key, value in sample.items()}
+                if not keep.any():
+                    raise ValueError("No observations after 5 ns for " + row["protein"])
+                sample["weight"] /= sample["weight"].sum()
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("xb") as stream:
             np.savez_compressed(stream, **sample)

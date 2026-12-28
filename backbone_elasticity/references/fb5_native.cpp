@@ -1,7 +1,3 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
-// Copyright (C) 2006-2008 Wouter Boomsma, Thomas Hamelryck.
-// Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/
-// Modified bridge: stable normalization/sampling and corrected backbone geometry.
 #include <algorithm>
 #include <cerrno>
 #include <cmath>
@@ -292,7 +288,11 @@ int run(int argc, char **argv) {
         if (key=="--help") {
             std::cout << "--parameters FILE --sequence AA --count N --seed UINT32 --out PREFIX "
                       << "[--sampler author_full|upstream] [--fixed-state 0..74] "
-                      << "[--mode audit --angles FILE]\n";
+                      << "[--mode audit --angles FILE]\n\n"
+                      << "SPDX-License-Identifier: LGPL-3.0-or-later\n"
+                      << "Copyright (C) 2006-2008 Wouter Boomsma, Thomas Hamelryck.\n"
+                      << "Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/\n"
+                      << "Modified bridge: stable normalization/sampling and corrected backbone geometry.\n";
             return 0;
         }
         require(i+1<argc, "Missing option value");
@@ -336,8 +336,6 @@ int run(int argc, char **argv) {
     if (mode=="audit") { audit(model, angles_input, output+".json"); return 0; }
     double log_aa=model.forward_log(0, length);
     require(std::isfinite(log_aa), "AA sequence has zero probability");
-    // Geometry and SS are unfixed: forward depends ONLY on observed AA.
-    // fw is reusable across independent hidden paths; no MCMC/Gibbs warmup.
     std::vector<std::unique_ptr<AuthorFull> > kernels;
     for (int h=0;h<K;++h)
         kernels.emplace_back(new AuthorFull(params.k[h], params.b[h], params, h, rng));
@@ -355,7 +353,6 @@ int run(int argc, char **argv) {
             const int h=model.hiddenNode->seq[i];
             require(h>=0 && h<K, "Invalid hidden state");
             hidden[i]=h;
-            // Explicit RNG avoids any library-global RNG ownership ambiguity.
             ss[i]=DiscreteSampler::sample(params.ss[h], NULL, &rng);
             if (sampler=="author_full") kernels[h]->sample(&angles[2*i]);
             else {

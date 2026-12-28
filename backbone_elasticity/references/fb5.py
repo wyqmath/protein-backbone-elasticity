@@ -26,7 +26,6 @@ def _normalize(p):
     return p / p.sum(-1, keepdims=True)
 
 def validate_model(model):
-    """Validate without repairing or mutating fitted parameters."""
     shapes = dict(initial=(75,), transition=(75, 75), aa=(75, 20), ss=(75, 3), concentration=(75,), beta=(75,), axes=(75, 3, 3))
     if model.get('alphabet') != ALPHABET or model.get('support') != 'full_sphere':
         raise ValueError('expected canonical 75-state, full-sphere FB5 model')
@@ -141,13 +140,11 @@ def _log_kernel(model, vectors):
     return model['concentration'] * (dots[..., 0] - 1) + model['beta'] * (dots[..., 1] ** 2 - dots[..., 2] ** 2)
 
 def log_normalizers(model, normalizer=None, shifted=False):
-    """Exact log C, or log C-kappa for stable concentrated-state arithmetic."""
     norm = normalizer or _KentNormalizer()
     values = np.array([norm.evaluate(float(k), float(b))[0] for k, b in zip(model['concentration'], model['beta'])])
     return values if shifted else values + model['concentration']
 
 class PartialAngleQuadratureError(FloatingPointError):
-    """Partial-angle integration failure with reproducible state/angle context."""
 
     def __init__(self, message, context):
         super().__init__(message)
@@ -192,7 +189,6 @@ def _partial_peak_partition(coefficients, observed):
     return (anchor, np.array(sorted(points)))
 
 def _refined_partial_state(model, state, angle, observed, tol):
-    """Resolve a difficult state by peak-partitioned, centered quadrature."""
     coefficients = _partial_harmonics(model, state, angle, observed)
     a, b, c, d = coefficients
     anchor, points = _partial_peak_partition(coefficients, observed)
@@ -348,7 +344,6 @@ def angular_log_emissions(model, angles, mask=None, *, angle_convention='paper',
     return (out, first, second) if return_moments else out
 
 def log_emissions(model, record, *, angle_convention='paper', measure='sphere', normalizer=None):
-    """Joint amino-acid and observed-geometry log emission; SS sums to one."""
     r = _record(record, angle_convention)
     indices = [ALPHABET.index(a) for a in r['sequence']]
     with np.errstate(divide='ignore'):
@@ -382,14 +377,12 @@ def infer_hidden(model, record, *, angle_convention='paper', measure='sphere'):
     return forward_backward(model, log_emissions(model, record, angle_convention=angle_convention, measure=measure))
 
 def conditional_log_likelihood(model, record, *, angle_convention='paper', measure='angles'):
-    """log p(observed angles | AA), using the SAME emissions and boundaries."""
     joint = infer_hidden(model, record, angle_convention=angle_convention, measure=measure)['log_likelihood']
     with np.errstate(divide='ignore'):
         aa = np.log(model['aa'][:, [ALPHABET.index(a) for a in record['sequence']]].T)
     return joint - forward_backward(model, aa)['log_likelihood']
 
 def sample_hidden(model, sequence, count=1, seed=0, record=None):
-    """Independent forward-backtrack draws, optionally conditioned on geometry."""
     rng = np.random.default_rng(seed)
     if not isinstance(count, (int, np.integer)) or count < 1:
         raise ValueError('count must be a positive integer')
@@ -433,7 +426,6 @@ def ca_coordinates(angles, bond_length=3.8):
     return xyz
 
 def angles_from_ca(coordinates):
-    """Independent signed geometric extraction, returning angles and masks."""
     xyz = np.asarray(coordinates, float)
     if xyz.ndim < 2 or xyz.shape[-1] != 3 or (not np.isfinite(xyz).all()):
         raise ValueError('expected finite [...,L,3] coordinates')
@@ -536,7 +528,6 @@ def _categorical_mle(counts, previous):
     return np.divide(counts, total, out=previous.copy(), where=total > 0)
 
 def _kent_initial_coordinates(kappa, beta):
-    """Accept roundoff from our own bounded update, preserving the same bounds."""
     kappa, beta = (float(kappa), float(beta))
     lower, upper = _K_BOUNDS
     epsilon = 32 * np.finfo(float).eps
@@ -785,7 +776,6 @@ def export_upstream(model, path, *, diagnostics=None):
     return path
 
 def export_adapted(model, diagnostics, path):
-    """Export a converged adaptation with an enforced training manifest."""
     if not diagnostics.get('converged') or diagnostics.get('status') != 'converged' or (not model.get('metadata', {}).get('adaptation_converged')):
         raise RuntimeError('adaptation has not converged; use save_checkpoint for unfinished work')
     if not diagnostics.get('split_enforced') or not diagnostics['training']['protein_ids']:

@@ -24,7 +24,6 @@ def split_edges(specification):
     return edges
 
 def cells_of(x, y, edges):
-    """Half-open intervals, right side at a shared edge; include outer 1."""
     ix = np.searchsorted(edges['left'], x, side='right') - 1
     iy = np.searchsorted(edges['right'], y, side='right') - 1
     return np.minimum(ix, 9) * 10 + np.minimum(iy, 9)
@@ -53,7 +52,6 @@ def empirical(data):
     return dict(mass=mass, joint=joint, sums=sums, row_count=np.bincount(fine, minlength=100))
 
 def distributions(observed, prediction, native, support, standardized, batch=None):
-    """Return coarse conditional distributions and strict target coverage."""
     target_mass = observed['mass'] * support
     total = float(target_mass.sum())
     obs_joint = sum_coarse(observed['joint'] * support[:, None])
@@ -115,7 +113,6 @@ def distributions(observed, prediction, native, support, standardized, batch=Non
     return dict(observed_prob=observed_prob, predicted_prob=probability, observed_moments=observed_moments, predicted_moments=moments, weight=weights, target_mass=total, support_mass=supported_mass, support_fraction=coverage, supported_cell=supported_cell, native_count=native_n, prior_fraction=prior_fraction, weight_ess=weight_ess, native_zero_tau_bins=zero_bins, observed_zero_native_bin_mass=zero_bin_observed_mass)
 
 def metric_values(view):
-    """Cell errors are formed first, then observed cell weights form a score."""
     op, pp = (view['observed_prob'], view['predicted_prob'])
     om, pm = (view['observed_moments'], view['predicted_moments'])
     values = np.full((25, len(METRICS)), np.nan)
@@ -145,7 +142,6 @@ def metric_values(view):
     return (values, protein, extras)
 
 def shared_support(observed_mass, native_predictions):
-    """Use the same intersection in evaluation and implementation checks."""
     common = observed_mass > 0
     for prediction in native_predictions.values():
         common &= np.all(prediction['mass'] > 0, axis=0)
@@ -162,7 +158,6 @@ def _positions(j0, length):
     return raw.astype(np.int64, copy=False)
 
 class SequenceCache:
-    """Sequence-only messages and lazy per-edge joint posteriors for one chain."""
 
     def __init__(self, model, sequence, *, edge_cache_size=128):
         from . import fb5
@@ -215,7 +210,6 @@ class SequenceCache:
         return w
 
     def pair_weights(self, positions, *, aa_on=True, pair_on=True, log=False):
-        """[N,75,75] W before bending; pair_off = gamma_L outer gamma_R."""
         j0 = _positions(positions, self.length)
         if not len(j0):
             return np.empty((0, 75, 75))
@@ -235,12 +229,10 @@ def _weights(weights, n):
 
 
 def fine_bend_edges(left_edges, right_edges):
-    """Split each of the five supplied [0,1] bend intervals at its midpoint."""
     return split_edges({"edges": {"left": left_edges, "right": right_edges}})
 
 
 def balanced_observation_weights(positions, replicas=None):
-    """Equal positions, then equal represented replicas, then equal rows."""
     positions = np.asarray(positions)
     if positions.ndim != 1 or not len(positions):
         raise ValueError("positions must be a nonempty [N] label array")
@@ -260,7 +252,6 @@ def balanced_observation_weights(positions, replicas=None):
 
 
 def observed_bend_cells(x_left, x_right, tau, h, *, left_edges, right_edges, weights=None):
-    """Observed radians tau, bends/pi and binary geometric H; no time or data selection."""
     arrays = [np.asarray(value, float) for value in (x_left, x_right, tau, h)]
     if arrays[0].ndim != 1 or not len(arrays[0]) or any(a.shape != arrays[0].shape or not np.isfinite(a).all() for a in arrays):
         raise ValueError("x_left/x_right/tau/h must be matching nonempty finite [N] arrays")
@@ -278,7 +269,6 @@ def observed_bend_cells(x_left, x_right, tau, h, *, left_edges, right_edges, wei
 
 
 def observe_ca(ca, *, units="angstrom", peptide_connected=None):
-    """Generated [F,L>=4,3] geometry; H is proper four-Ca RMSD <=0.5 Angstrom."""
     points = np.asarray(ca, float)
     if points.ndim != 3 or points.shape[1] < 4 or points.shape[-1] != 3:
         raise ValueError("ca must have shape [conformations,residues>=4,3]")
@@ -327,7 +317,6 @@ def observe_ca(ca, *, units="angstrom", peptide_connected=None):
 
 def generated_bend_cells(ca_batches, *, left_edges, right_edges, units="angstrom",
                          peptide_connected=None, chunk_size=256):
-    """Two independently generated batches; pool integer counts, preserving batch axes."""
     batches = list(ca_batches)
     if len(batches) != 2:
         raise ValueError("Supply exactly two independently generated batches")
@@ -370,7 +359,6 @@ def generated_bend_cells(ca_batches, *, left_edges, right_edges, units="angstrom
 
 
 class FB5TorsionConditional:
-    """Full-sequence AA context and two bends; right state is H[first-Ca+2]."""
     def __init__(self, model, sequence, *, cache_size=128):
         from .kent_distribution import _KentNormalizer
         self.model = deepcopy(model)
@@ -392,7 +380,6 @@ class FB5TorsionConditional:
         return self.marginals[key]
 
     def predict(self, x_left, x_right, positions, tau, *, paired=False, batch_size=16):
-        """tau [G] gives [N,G] per-radian density; paired tau [N] gives [N]."""
         x, y, t = (np.asarray(a, float) for a in (x_left, x_right, tau))
         positions = _positions(positions, self.sequence.length)
         if x.ndim != 1 or not len(x) or y.shape != x.shape or positions.shape != x.shape:
@@ -432,13 +419,11 @@ class FB5TorsionConditional:
 
 def fb5_conditional_torsion_density(model, sequence, x_left, x_right, positions, tau,
                                    *, paired=False, batch_size=16):
-    """Direct normalized continuous density; use FB5TorsionConditional for repeated calls."""
     return FB5TorsionConditional(model, sequence).predict(x_left, x_right, positions, tau,
                                                         paired=paired, batch_size=batch_size)
 
 
 def score_fb5_torsions(model, sequence, x_left, x_right, positions, tau, *, weights=None):
-    """Mean negative log continuous density (nats per radian), evaluated at observed tau."""
     answer = fb5_conditional_torsion_density(model, sequence, x_left, x_right, positions, tau, paired=True)
     weight = _weights(weights, len(answer["log_density"]))
     nll = -answer["log_density"]
@@ -447,7 +432,6 @@ def score_fb5_torsions(model, sequence, x_left, x_right, positions, tau, *, weig
 
 
 def density_bend_cells(observed, density, *, grid=None, helix_mask=None, normalization_tolerance=2e-7):
-    """Integrate continuous row densities before cell mixing; never renormalize a grid."""
     density = np.asarray(density, float)
     rows = observed["rows"]
     if density.ndim != 2 or density.shape[0] != len(rows["tau"]) or density.shape[1] < 8 or density.shape[1] % 2:
@@ -526,7 +510,6 @@ def _validate_native(prediction, observed):
 
 
 def compare_bend_cells(observed, generated, *, conditional_predictions=None):
-    """Original common/full, standardized/native 36-bin comparisons for every variant."""
     conditional = dict(conditional_predictions or {})
     generated = dict(generated)
     if set(conditional) & set(generated) or not (conditional or generated):
@@ -579,7 +562,6 @@ def compare_bend_cells(observed, generated, *, conditional_predictions=None):
 def compare_generated_ca(x_left, x_right, tau, h, generated_batches, *, left_edges,
                          right_edges, weights=None, units="angstrom", chunk_size=256,
                          conditional_predictions=None):
-    """End-to-end array entry: generated_batches maps variant names to two Ca batches."""
     observed = observed_bend_cells(x_left, x_right, tau, h, left_edges=left_edges,
                                    right_edges=right_edges, weights=weights)
     generated = {name: generated_bend_cells(batches, left_edges=left_edges,

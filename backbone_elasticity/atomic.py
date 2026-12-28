@@ -5,11 +5,6 @@ AA = set("ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TR
 
 
 def backbone_plan(mapping, *, bonds=None):
-    """Original atom identities preserve CHARMM cap mergers.
-
-    Optional bonds are protein-index pairs from the actual topology. Otherwise
-    use contiguous original peptide/cap connectivity and original N-bound H names.
-    """
     atoms = sorted(mapping["atoms"], key=lambda a: a["protein_index"])
     if [a["protein_index"] for a in atoms] != list(range(len(atoms))):
         raise ValueError("Protein mapping must be contiguous and ordered")
@@ -65,7 +60,6 @@ def backbone_plan(mapping, *, bonds=None):
 
 
 def dihedrals(xyz_nm, indices):
-    """Conventional signed atom dihedrals; absent/degenerate entries are NaN."""
     xyz = np.asarray(xyz_nm, dtype=float)
     indices = np.asarray(indices, dtype=int).reshape(-1, 4)
     result = np.full((len(xyz), len(indices)), np.nan)
@@ -104,7 +98,6 @@ def hydrogen_bonds(xyz_nm, plan):
 
 
 def hbond_occupancy(features, plan, *, weights=None):
-    """A residue pair is occupied if any of its valid triples is occupied."""
     groups = defaultdict(list)
     for i, t in enumerate(plan["hbond_triples"]):
         groups[(t["acceptor_position"], t["donor_position"])].append(i)
@@ -140,7 +133,6 @@ def material_angle(xyz_nm, ca_indices, n_indices, *, valid=None):
 
 
 def material_moments(x_left, x_right, material_d_rad, *, weights=None):
-    """Normalized [r,r2,r cos d,r sin d,r2 cos d,r2 sin d,cos d,sin d]."""
     r = np.asarray(x_left, dtype=float)*np.asarray(x_right, dtype=float)
     d = np.asarray(material_d_rad, dtype=float)
     weight = np.ones_like(r) if weights is None else np.broadcast_to(weights, r.shape)
@@ -153,11 +145,6 @@ def material_moments(x_left, x_right, material_d_rad, *, weights=None):
 
 
 def bend_match(x_left, x_right, tau, *, tolerance=.02):
-    """Match negative cases to nearest nonnegative controls, with replacement.
-
-    Max-norm distance uses the two bends divided by pi. Inputs describe one
-    window in one system/forcefield pool. Returned original indices keep identity.
-    """
     from scipy.spatial import cKDTree
     if not np.isfinite(tolerance) or tolerance < 0:
         raise ValueError("tolerance must be finite and nonnegative")
@@ -200,11 +187,6 @@ def describe_pair(case, control, kind, weights=None):
 
 
 def projection(moment):
-    """Project r*cos(d) and r*sin(d) on span{1,r}, where r=x_left*x_right.
-
-    Residual fraction is the remaining squared norm divided by E[r squared].
-    The supplied eight moments are normalized over the same material samples.
-    """
     r, r2, rc, rs, r2c, r2s, c, s = moment
     gram = np.array([[1., r], [r, r2]])
     inverse = np.linalg.pinv(gram, rcond=1e-12)
@@ -222,11 +204,6 @@ material_projection = projection
 
 
 def iter_atomic(source, *, data_root=None, start_ns=5.0, stop_ns=500.0, stride=1, bonds=None):
-    """Stream atomic features with original frame, time and repeat identities.
-
-    ``bonds`` optionally supplies actual protein connectivity. CA windows are
-    evaluated by the shared geometry API; no elastic model is duplicated here.
-    """
     from .trajectories import Trajectory
     from . import geometry
     trajectory = source if isinstance(source, Trajectory) else Trajectory(source, data_root=data_root)

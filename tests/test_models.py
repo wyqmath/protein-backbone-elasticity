@@ -27,6 +27,8 @@ def models():
     ('linear-shape', 'linear8', 8),
     ('anisotropic-free', 'aniso8_free', 8),
     ('anisotropic', 'aniso8_psd', 8),
+    ('smooth-angular', 'smooth20', 20),
+    ('bend-weighted', 'state2_noz', 20),
     ('two-state', 'state2_local', 20),
     ('two-state-sequence', 'state2_chain', 40),
 ])
@@ -45,7 +47,8 @@ def test_public_fitted_model_loading(name, kind, count):
     vector = 'raw' if 'raw' in fitted else 'beta'
     matrix = 'component_beta' if 'component_beta' in fitted else 'gram'
     fitted[vector][0] += 1.
-    fitted[matrix][0][0] += 1.
+    if matrix in fitted:
+        fitted[matrix][0][0] += 1.
     fitted['model'] = 'changed'
     assert load_model(name) == original
     assert load_model(kind) == original
@@ -97,6 +100,8 @@ def enumerate_prior(sequence, j0, fields, coupling):
 
 def scalar_coefficients(fit, x, y):
     beta = fit['beta']
+    if fit['model'] == 'smooth20':
+        return np.reshape(beta, (4, 5)) @ [1., x, y, x*y, y*y]
     cf = np.array(beta[:4], float)
     if len(beta) >= 6:
         summary = {'sum6': x+y, 'min6': min(x, y)}.get(fit['model'], x*y)
@@ -185,6 +190,15 @@ def test_frozen_two_state_against_full_pair_partition(models, kind):
         node = np.exp(np.array([-h, h])-np.logaddexp(-h, h))
         pair = node[:, None]*node[None, :]
 
+    log_z = np.zeros(2)
+    if kind == 'state2_noz':
+        for b in range(2):
+            c = beta[b, :4] + beta[b, 4:]*[x*y, x*y, y*y, y*y]
+            shift = sum(abs(c))
+            value = quad(lambda t: np.exp(scalar_score(c, t)-shift), -np.pi, np.pi,
+                         epsabs=1e-13, epsrel=1e-11)[0]
+            log_z[b] = np.log(value)+shift
+
     def components(t):
         result = np.zeros(2)
         for a, b in itertools.product(range(2), repeat=2):
@@ -194,7 +208,7 @@ def test_frozen_two_state_against_full_pair_partition(models, kind):
             cf[:2] += beta[b, 4:6]*x*y
             cf[2:] += beta[b, 6:8]*y*y
             bend = (beta[b, 4]*x*x+(beta[b, 4]+2*beta[b, 6])*y*y)/2
-            result[b] += pair[a, b]*np.exp(scalar_score(cf, t)-bend-rb)
+            result[b] += pair[a, b]*np.exp(scalar_score(cf, t)-bend-rb-log_z[b])
         return result
 
     partitions = np.array([quad(lambda t: components(t)[s], -np.pi, np.pi,
@@ -227,9 +241,9 @@ def test_identical_state_limit_and_partition_weight():
 
 def balanced_training():
     grid = -np.pi+(np.arange(32)+.5)*2*np.pi/32
-    return dict(x_left=np.repeat([.15, .4, .7], 32),
-                x_right=np.repeat([.2, .65, .85], 32),
-                tau=np.tile(grid, 3), weight=np.repeat([1., 2., 3.], 32))
+    return dict(x_left=np.repeat([.15, .4, .7, .4, .15, .7], 32),
+                x_right=np.repeat([.2, .65, .85, .2, .85, .65], 32),
+                tau=np.tile(grid, 6), weight=np.repeat([1., 2., 3., 2., 3., 1.], 32))
 
 
 @pytest.mark.parametrize('kind', elastic.MODELS)
@@ -283,7 +297,7 @@ def test_two_state_objective_gradient_and_fit_schema(models, kind):
         assert_allclose(gradient[j], numeric, atol=2e-6, rtol=2e-6)
     fit = fitting.fit_model(kind, data, maxiter=1)
     assert fit['model'] == kind
-    assert len(fit['raw']) == (20 if kind == 'state2_local' else 40)
+    assert len(fit['raw']) == (20 if kind in two_state.LOCAL else 40)
     assert fit['state_order'] == ['spin_minus', 'spin_plus']
     assert fit['training_count'] == 3
     assert fit['status'] in ('COMPLETE', 'NOT_CONVERGED')
@@ -372,7 +386,7 @@ def test_original_single_kernel_regression(models):
         assert_allclose(elastic.coefficients(models[kind], x, y), original.coefficients(models[kind], x, y), atol=0., rtol=0.)
 
 
-@pytest.mark.parametrize('kind', two_state.MODELS)
+@pytest.mark.parametrize('kind', ['state2_local', 'state2_chain'])
 def test_original_two_state_kernel_regression(models, kind):
     torch = pytest.importorskip('torch')
     original = load_original('hd_upgrade_states.py')

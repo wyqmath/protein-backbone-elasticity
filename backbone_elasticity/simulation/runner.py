@@ -108,7 +108,6 @@ def prefix_signature(top, count):
 
 
 def read_input_pdb(app, path):
-    """Undo PDBFile's NHE->NH2 alias without changing atoms, order or bonds."""
     pdb = app.PDBFile(str(path))
     for residue in pdb.topology.residues():
         if residue.name == 'NH2':
@@ -195,7 +194,6 @@ def peptide_info(top, task):
 
 
 def charmm_cap_topology(app, old):
-    """Rename/regroup only: ACE/CT3 or ACE/CT2, with exact ordered chemistry."""
     residues = list(old.residues())
     if residues[0].name != 'ACE':
         if any(r.name in CAPS for r in residues):
@@ -379,7 +377,6 @@ class Worker:
             raise ValueError("Committed production protocol/origin/step/time mismatch")
 
     def audit_system(self, system, integrator, topology, metadata):
-        """Inspect original serialized objects, without rebuilding the Hamiltonian."""
         mm, u = self.mm, self.unit
         for key, value in PHYSICAL_PROTOCOL.items():
             if not math.isclose(float(metadata['protocol'][key]), value, rel_tol=0, abs_tol=1e-10):

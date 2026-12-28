@@ -1,5 +1,4 @@
 import csv
-import json
 from importlib.resources import files
 from pathlib import Path
 
@@ -7,15 +6,16 @@ import numpy as np
 
 
 def cohort(split="test"):
+    if split == "cv":
+        return sorted(cohort("train") + cohort("test"), key=lambda row: row["protein"])
     if split not in ("train", "test"):
-        raise ValueError("Choose the train or test cohort")
+        raise ValueError("Choose train, test or cv")
     path = files("backbone_elasticity").joinpath("data/atlas_" + split + "_chains.csv")
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
 def balanced_sample(indices, replicas, positions, times, cap, seed=20261025):
-    """Balance repeat and window quotas, then stratify times within windows."""
     if isinstance(cap, bool) or int(cap) != cap or cap < 1:
         raise ValueError("cap must be a positive integer")
     rng = np.random.default_rng(seed)
@@ -170,3 +170,70 @@ def sample_features(features, *, cap=4000, seed=20261025, training=False):
         result[key] = np.full(len(indices), str(features[key]))
     result["weight"] = np.full(len(indices), 1 / len(indices)) if len(indices) else np.array([])
     return result
+
+
+def fold_samples(features, index):
+    seed = 20261226 + index
+    fit = sample_features(features, cap=51, seed=seed, training=True)
+    score = sample_features(features, cap=4000, seed=seed, training=True)
+    if len(fit["tau"]) != 51 or len(score["tau"]) != 4000:
+        raise ValueError("Insufficient valid observations after 5 ns")
+    windows, pos = np.unique(score["window_index"], return_inverse=True)
+    pairs = 3*pos + score["replica"] - 1
+    counts = np.bincount(pairs, minlength=3*len(windows))
+    repeats = (counts.reshape(-1, 3) > 0).sum(axis=1)
+    score["weight"] = 1 / (len(windows)*repeats[pos]*counts[pairs])
+    fields = ("x_left", "x_right", "tau", "weight")
+    sample = {"fit_" + k: fit[k] for k in fields}
+    sample.update({"score_" + k: score[k] for k in (*fields, "lengths", "h")})
+    sample["protein"] = features["protein_id"]
+    return sample
+
+
+def _fold_rows(root, entry, prefix):
+    name = entry["protein"]
+    with np.load(Path(root) / (name + ".npz"), allow_pickle=False) as data:
+        if str(data["protein"]) != name:
+            raise ValueError(f"Unexpected protein in {name}.npz")
+        return {k.removeprefix(prefix): data[k] for k in data.files if k.startswith(prefix)}
+
+
+def _fold_models(root, fold, entries, refit, device):
+    from .parameters import LOCAL_MODELS, load_model
+
+    if not refit:
+        return {name: load_model(name, fold=fold) for name in LOCAL_MODELS}
+    from .fitting import fit_local_models
+
+    rows = [_fold_rows(root, entry, "fit_") for entry in entries if int(entry["fold"]) != fold]
+    training = {key: np.concatenate([part[key] for part in rows]) for key in rows[0]}
+    return fit_local_models(training, device=device)
+
+
+def cross_validate(root, *, fold=None, refit=False, device="cpu"):
+    from .analysis import score_local_models
+    from .parameters import LOCAL_MODELS
+    from .statistics import group_means
+
+    entries = cohort("cv")
+    if fold is not None and fold not in range(1, 6):
+        raise ValueError("Choose an ATLAS fold from 1 to 5")
+    folds = range(1, 6) if fold is None else [fold]
+    results = []
+    for current in folds:
+        fits = _fold_models(root, current, entries, refit, device)
+        for entry in entries:
+            if int(entry["fold"]) != current:
+                continue
+            sample = _fold_rows(root, entry, "score_")
+            scores = score_local_models(sample, fits, device=device)
+            results.append(dict(protein=entry["protein"], group=entry["group"], fold=current,
+                                scores=scores))
+    groups = [r["group"] for r in results]
+    summary = {}
+    for name in LOCAL_MODELS:
+        metrics = {key: [r["scores"][name][key] for r in results]
+                   for key in results[0]["scores"][name]}
+        by_group = group_means(metrics, groups)
+        summary[name] = {k: float(np.mean([row[k] for row in by_group.values()])) for k in metrics}
+    return dict(chains=len(results), groups=len(set(groups)), refit=refit, summary=summary, rows=results)
