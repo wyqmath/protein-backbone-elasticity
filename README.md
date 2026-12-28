@@ -76,6 +76,21 @@ backbone-elasticity simulate --output-root outputs/md --task 0 --platform CUDA -
 
 Run `python -m pytest -q` to check the installation.
 
+## Citation
+
+```bibtex
+@misc{wang2026discrete,
+  title         = {{Discrete Backbone Elasticity and Curvature-Dependent Torsion Statistics in Proteins}},
+  author        = {Wang, Yiquan and Bian, Mingyu and Ma, Jiayuan},
+  year          = {2026},
+  eprint        = {2611.06363},
+  archivePrefix = {arXiv},
+  primaryClass  = {q-bio.BM},
+  doi           = {10.48550/arXiv.2611.06363},
+  url           = {https://arxiv.org/abs/2611.06363}
+}
+```
+
 ## Acknowledgments
 
 We thank the ATLAS team for the trajectories and the authors of [FB5-HMM](https://doi.org/10.1371/journal.pcbi.0020131), [TorusDBN](https://doi.org/10.1073/pnas.0801715105), [Lifson–Roig theory](https://doi.org/10.1063/1.1731802) and [BackboneDBN](https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/) for the reference models and software.
