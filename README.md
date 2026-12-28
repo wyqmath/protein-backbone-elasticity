@@ -2,7 +2,7 @@
 
 Four consecutive Cα atoms define two bends and a torsion. In a fluctuating protein, nearly identical bends can occur in both helical and nonhelical conformations. We model the interaction between adjacent bends with an elastic potential that gives a conditional probability distribution for the torsion. Integrating this distribution over angles compatible with a helix gives the local helix probability. A single elastic response captures the preferred torsion sign in helix-rich regions but spreads the probability over too wide a range of angles. Weighting two elastic responses by bending energy and torsional free energy narrows the helical peak. We compare four local models across 1,938 ATLAS chains using fivefold cross-validation by sequence group and transfer the fitted parameters to 72 independent simulations of Fs, (AAQAA)₃ and HP35 under AMBER99SB-ILDN and CHARMM36m.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23895045.svg)](https://doi.org/10.5281/zenodo.23895045)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.06363-b31b1b.svg)](https://arxiv.org/abs/2611.06363) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23895045.svg)](https://doi.org/10.5281/zenodo.23895045)
 
 ![From all-atom trajectories to coarse-grained torsion ensembles and helix probabilities](figures/figure1.jpg)
 
@@ -78,4 +78,4 @@ Run `python -m pytest -q` to check the installation.
 
 ## Acknowledgments
 
-We thank the authors of [FB5-HMM](https://doi.org/10.1371/journal.pcbi.0020131), [TorusDBN](https://doi.org/10.1073/pnas.0801715105) and [Lifson–Roig theory](https://doi.org/10.1063/1.1731802), and the ATLAS team for providing the molecular dynamics data. The native sampling interfaces adapt [BackboneDBN](https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/) code by Wouter Boomsma and Thomas Hamelryck under [LGPL-3.0-or-later](https://www.gnu.org/licenses/lgpl-3.0.html). The separately downloaded BackboneDBN library also includes Cephes routines by Stephen L. Moshier.
+We thank the ATLAS team for the trajectories and the authors of [FB5-HMM](https://doi.org/10.1371/journal.pcbi.0020131), [TorusDBN](https://doi.org/10.1073/pnas.0801715105), [Lifson–Roig theory](https://doi.org/10.1063/1.1731802) and [BackboneDBN](https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/) for the reference models and software.

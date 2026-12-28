@@ -503,11 +503,15 @@ int run(int argc,char **argv) {
         std::string key=argv[i];
         if (key=="--help") {
             std::cout<<"--parameters FILE --sequence AA --seed UINT32 --count N --out-prefix PREFIX"
-                     <<" [--engine controlled|upstream] [--probe-angles TEXT_TWO_COLUMNS]\n\n"
-                     <<"SPDX-License-Identifier: LGPL-3.0-or-later\n"
+                     <<" [--engine controlled|upstream] [--probe-angles TEXT_TWO_COLUMNS]\n";
+            return 0;
+        }
+        if (key=="--license") {
+            std::cout<<"SPDX-License-Identifier: LGPL-3.0-or-later\n"
                      <<"Copyright (C) 2006-2008 Wouter Boomsma.\n"
                      <<"Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/\n"
-                     <<"Modified bridge: stable normalization/sampling and corrected backbone geometry.\n";
+                     <<"Modified in 2026 for sampling, normalization and backbone geometry.\n"
+                     <<"https://www.gnu.org/licenses/lgpl-3.0.html\n";
             return 0;
         }
         if (++i==argc) throw std::runtime_error("Missing option value");

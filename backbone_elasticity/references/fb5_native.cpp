@@ -288,11 +288,15 @@ int run(int argc, char **argv) {
         if (key=="--help") {
             std::cout << "--parameters FILE --sequence AA --count N --seed UINT32 --out PREFIX "
                       << "[--sampler author_full|upstream] [--fixed-state 0..74] "
-                      << "[--mode audit --angles FILE]\n\n"
-                      << "SPDX-License-Identifier: LGPL-3.0-or-later\n"
+                      << "[--mode audit --angles FILE]\n";
+            return 0;
+        }
+        if (key=="--license") {
+            std::cout << "SPDX-License-Identifier: LGPL-3.0-or-later\n"
                       << "Copyright (C) 2006-2008 Wouter Boomsma, Thomas Hamelryck.\n"
                       << "Adapted from BackboneDBN 0.24: https://sourceforge.net/projects/phaistos/files/BackboneDBN/0.24/\n"
-                      << "Modified bridge: stable normalization/sampling and corrected backbone geometry.\n";
+                      << "Modified in 2026 for sampling, normalization and backbone geometry.\n"
+                      << "https://www.gnu.org/licenses/lgpl-3.0.html\n";
             return 0;
         }
         require(i+1<argc, "Missing option value");
